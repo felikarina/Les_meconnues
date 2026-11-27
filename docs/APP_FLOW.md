@@ -1,0 +1,110 @@
+# APP_FLOW · Les méconnues
+
+> Routes, écrans, et ce que fait chaque clic.
+
+## 1. Plan des routes
+
+| Route | Écran | Accès | Exigences |
+| --- | --- | --- | --- |
+| `/` | Liste des femmes (accueil) | Public | EX-01, EX-02, EX-04, EX-06 |
+| `/femme/[id]/` | Détail d'une femme | Public | EX-03, EX-04 |
+| `/proposer/` | Proposer une femme | Public | EX-05 |
+
+> Sur GitHub Pages, les routes sont préfixées par le nom du dépôt (`base` configuré dans `astro.config.mjs`, TRD ADR-004). Les pages de détail sont générées au build depuis `femmes.json` (TRD ADR-001) ; les propositions locales n'ont pas de route dédiée, elles apparaissent dans la liste de l'accueil.
+
+## 2. Parcours principaux
+
+### 2.1 Découvrir et filtrer
+
+1. La visiteuse ouvre l'app : elle voit la liste des femmes du JSON, le compteur de favoris et les filtres.
+2. Elle filtre sur la catégorie « Sciences » et tape « marie » dans la recherche : la liste se restreint, le nombre de résultats est annoncé.
+3. Elle ouvre la fiche d'une femme : page de détail avec son portrait, adresse partageable.
+4. Elle ajoute la fiche à ses favoris : le compteur s'incrémente.
+5. Après un rechargement : filtres, favoris et compteur sont inchangés.
+
+### 2.2 Proposer une femme
+
+1. Elle ouvre « Proposer » depuis l'accueil.
+2. Elle remplit nom, catégorie et portrait, puis valide.
+3. La proposition apparaît dans la liste de l'accueil et reste après un rechargement.
+
+## 3. Écrans
+
+### 3.1 Accueil · Liste des femmes
+
+- **Rôle** : découvrir les femmes recensées et trouver des portraits (EX-01, EX-02).
+- **Zones, dans l'ordre de lecture** :
+  1. En-tête : `h1` « Elles, oubliées », sous-titre « Des femmes qu'on a oublié de raconter », compteur de favoris (EX-04).
+  2. Filtres : recherche texte par titre, sélection de catégorie, bouton « Réinitialiser » (EX-02).
+  3. Liste des femmes : cartes cliquables vers le détail, avec catégorie et période ; chaque carte porte son bouton favori (EX-04).
+  4. Lien « Proposer une femme oubliée » vers `/proposer/` (EX-05).
+  5. Zone de messages `role="status"`, partagée par toutes les actions.
+
+| Action | Résultat |
+| --- | --- |
+| Clic sur une carte | Navigation vers `/femme/[id]/` (EX-03) |
+| Recherche texte ou changement de catégorie | Liste filtrée en combinant les deux critères (RM-04, RM-05), message « X femmes affichées » annoncé aux lecteurs d'écran |
+| Clic sur « Réinitialiser » | Filtres vidés, liste complète réaffichée |
+| Clic sur un bouton favori | Favori ajouté ou retiré, état du bouton annoncé (« Ajoutée aux favoris » / « Retirée des favoris »), compteur mis à jour (EX-04) |
+| Liste vide au chargement | Message clair affiché (EX-01) |
+| Filtre sans résultat | Message dédié affiché |
+
+**États à prévoir**
+
+- Liste vide (JSON vide et aucune proposition) : « Aucune femme recensée pour l'instant. »
+- Filtre sans résultat : « Aucune femme ne correspond à cette recherche. »
+- Stockage indisponible : l'app fonctionne, et une note discrète indique que favoris et propositions ne seront pas conservés.
+
+**Accessibilité**
+
+- Un seul `h1`, puis `h2` pour « Filtrer » et « Les femmes ».
+- Ordre de tabulation : filtres, liste, lien « Proposer ».
+- Chaque bouton favori a un nom accessible contenant le nom de la femme : « Ajouter Alice Guy aux favoris ».
+- Le nombre de résultats est annoncé dans une région `role="status"` (EX-02).
+
+### 3.2 Détail d'une femme
+
+- **Rôle** : lire le portrait d'une femme et le partager (EX-03).
+- **Zones, dans l'ordre de lecture** :
+  1. Fil d'Ariane : accueil puis nom de la femme.
+  2. `h1` : nom de la femme ; catégorie et période en dessous.
+  3. Portrait complet.
+  4. Bouton favori, cohérent avec l'état vu dans la liste (EX-04).
+  5. Lien de retour vers la liste.
+
+| Action | Résultat |
+| --- | --- |
+| Ouverture directe de l'URL | La page existe statiquement, avec un `title` « [Nom] · Elles, oubliées » et une meta description tirée du portrait (EX-03) |
+| Clic sur le bouton favori | Ajout ou retrait annoncé, compteur cohérent au retour sur l'accueil (EX-04) |
+| Identifiant inconnu (fiche retirée du JSON) | Page 404 du site avec un lien de retour à l'accueil |
+
+**Accessibilité**
+
+- Le fil d'Ariane est balisé (`aria-label="Fil d'Ariane"`), la page courante en `aria-current="page"`.
+- Un seul `h1` par page, le nom de la femme.
+
+### 3.3 Proposer une femme
+
+- **Rôle** : enrichir la liste avec une femme oubliée (EX-05).
+- **Zones, dans l'ordre de lecture** :
+  1. Fil d'Ariane : accueil puis « Proposer ».
+  2. `h1` « Proposer une femme oubliée ».
+  3. Formulaire : Nom (RD-01), Catégorie (liste déroulante, RD-02), Portrait (zone de texte, RD-03), Période (facultatif, RD-04), bouton « Envoyer la proposition ».
+  4. Zone de messages `role="status"`.
+
+| Action | Résultat |
+| --- | --- |
+| Envoi avec un champ invalide | Erreur sous chaque champ fautif, reliée par `aria-describedby` et `aria-invalid`, focus sur le premier champ en erreur |
+| Envoi valide | Proposition ajoutée en tête de la liste de l'accueil, message « Proposition enregistrée », redirection vers l'accueil |
+| Lien « Annuler » | Retour à l'accueil sans enregistrer |
+
+**États à prévoir**
+
+- Stockage indisponible : l'app fonctionne, la proposition reste en mémoire pour la session, et une note discrète indique qu'elle ne sera pas conservée.
+- Doublon de nom (RD-05) : erreur sous le champ nom, « Une fiche porte déjà ce nom ».
+
+**Accessibilité**
+
+- Chaque champ a un label visible ; les champs obligatoires sont indiqués dans le label, pas par la seule couleur.
+- Le compteur de caractères du portrait est annoncé (500 maximum).
+- Un seul `h1`, puis `h2` par groupe de champs si le formulaire s'étoffe.

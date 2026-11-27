@@ -1,0 +1,115 @@
+# TRD · Les méconnues
+
+> Technical Requirements Document : le *comment*. **Source de vérité pour les choix techniques.**
+> Une nouvelle décision technique = un nouvel ADR au §5, jamais une modification silencieuse.
+> Se rapporte au PRD « Elles, oubliées » (exigences EX-01 à EX-07).
+
+## 1. Stack
+
+| Couche | Choix | Version |
+| --- | --- | --- |
+| Framework | Astro (génération de site statique) | 5.x |
+| Bundler / dev server | Vite (intégré à Astro) | 6.x |
+| Front | HTML, CSS et JS natifs dans les composants Astro | — |
+| Back | Aucun en V1 : données dans un JSON embarqué, état dans le `localStorage` | — |
+| Hébergement | GitHub Pages (déploiement via GitHub Actions) | — |
+
+## 2. Commandes
+
+| Usage | Commande |
+| --- | --- |
+| Installer les dépendances | `npm install` |
+| Lancer en local | `npm run dev` |
+| Build de production | `npm run build` (sortie dans `dist/`) |
+| Prévisualiser le build | `npm run preview` |
+| Tests | `npm test` (Vitest, hors navigateur) |
+| Lint | `npm run lint` (ESLint + Prettier) |
+
+## 3. Architecture
+
+```text
+elles-oubliees/
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── data/
+│   │   └── femmes.json        liste de référence (RD-06)
+│   ├── layouts/
+│   │   └── BaseLayout.astro   head commun, h1 unique, skip link
+│   ├── components/
+│   │   ├── CarteFemme.astro   une fiche dans la liste
+│   │   ├── Filtres.astro      catégorie + recherche (EX-02)
+│   │   ├── Favori.astro       bouton favori + compteur (EX-04)
+│   │   └── FormulaireProposition.astro (EX-05)
+│   ├── pages/
+│   │   ├── index.astro        liste (EX-01)
+│   │   ├── femme/[id].astro   détail généré statiquement (EX-03)
+│   │   └── proposer.astro     formulaire (EX-05)
+│   ├── scripts/
+│   │   ├── filtres.js         filtrage combiné côté client
+│   │   ├── favoris.js         lecture/écriture localStorage
+│   │   └── proposition.js     validation et stockage local
+│   └── styles/
+│       ├── tokens.css         couleurs, espacements, tailles
+│       └── global.css         reset et styles communs
+└── docs/                      PRD, TRD, BACKEND_SCHEMA.md
+```
+
+- Tout s'exécute côté client : le site est entièrement statique, aucune requête n'est envoyée à un serveur. Astro génère les pages de détail au build depuis `femmes.json` (EX-03) ; le filtrage (EX-02), les favoris (EX-04) et les propositions (EX-05) sont gérés en JS natif au chargement de la page.
+- Un composant d'affichage n'a pas le droit d'écrire dans le `localStorage` ni de manipuler les données : il reçoit des données en props et délègue aux scripts de `src/scripts/`. Les écritures passent uniquement par `favoris.js` et `proposition.js`.
+
+## 4. Conventions
+
+- Nommage : fichiers en kebab-case, classes CSS en BEM (`.carte-femme__titre`), fonctions JS en camelCase.
+- Commits : `type(EX-xxx): description`, par exemple `feat(EX-04): persistance des favoris`.
+- Langue du code et des commentaires : français.
+- Chaque composant Astro porte son style dans une balise `<style>` scopée ; `tokens.css` contient les variables partagées.
+
+## 5. Décisions techniques (ADR)
+
+### ADR-001 · Astro plutôt qu'un site multi-pages écrit à la main
+
+- **Contexte** : EX-03 exige une page de détail par femme, avec une adresse partageable et des métadonnées propres ; la liste de référence est un JSON.
+- **Décision** : utiliser Astro pour générer statiquement `femme/[id].astro` depuis le JSON, avec `getStaticPaths`.
+- **Alternatives écartées** : une seule page avec routage par fragment (`#/femme/x`), plus simple mais des URLs moins propres et un référencement faible ; un SPA (React, Vue), inutilement lourd pour un site de lecture.
+- **Conséquences** : chaque fiche a une vraie URL, un `title` et une meta description au build ; en revanche les propositions locales (EX-05) n'ont pas de page de détail générée, elles restent dans la liste côté client.
+
+### ADR-002 · État utilisateur dans le `localStorage`
+
+- **Contexte** : EX-04 et EX-05 exigent que favoris et propositions survivent à un rechargement, sans backend.
+- **Décision** : deux clés dédiées, `elles-oubliees:favoris` (liste d'identifiants) et `elles-oubliees:propositions` (tableau conforme à RD-06), lues au chargement et écrites à chaque changement ; si le stockage est indisponible, l'app fonctionne et le signale discrètement.
+- **Alternatives écartées** : cookies, inadaptés et envoyés au serveur ; IndexedDB, surdimensionné pour quelques dizaines d'entrées.
+- **Conséquences** : données liées au navigateur, perdues si l'utilisatrice les efface (risque assumé au PRD §9) ; le schéma est décrit dans `docs/BACKEND_SCHEMA.md`.
+
+### ADR-003 · Hydratation minimale, JS natif
+
+- **Contexte** : éco-conception (page sous 150 Ko) et accessibilité RGAA.
+- **Décision** : aucun framework d'interface ; scripts vanilla modulaires chargés avec `defer` seulement sur les pages qui en ont besoin. Les annonces aux lecteurs d'écran passent par des régions `role="status"`.
+- **Alternatives écartées** : intégrer React ou Preact dans Astro via des îlots, inutile sans état complexe partagé.
+- **Conséquences** : bundle très léger et sans dépendance à l'exécution ; plus de code manuel pour la gestion du focus et des attributs ARIA.
+
+### ADR-004 · Déploiement GitHub Pages par GitHub Actions
+
+- **Contexte** : EX-07 demande une publication gratuite et documentée dans le README.
+- **Décision** : workflow GitHub Actions officiel d'Astro (`withastro/action`) qui build et publie `dist/` sur GitHub Pages à chaque push sur `main`. `site` et `base` sont configurés dans `astro.config.mjs`.
+- **Alternatives écartées** : branche `gh-pages` manuelle, source d'oublis ; Netlify, équivalent mais GitHub Pages suffit et reste dans le dépôt.
+- **Conséquences** : déploiement automatique et reproductible ; les URLs doivent respecter `base` (sous-chemin du dépôt).
+
+## 6. Sécurité
+
+- Aucun secret : le projet n'en a pas, tout est statique et côté client.
+- Toute entrée du formulaire (EX-05) est validée côté client (RD-01 à RD-05) ; il n'y a pas de serveur, la validation sert la qualité des données locales.
+- Aucun `innerHTML` avec des données externes : rendu par `textContent` et création de nœuds.
+- Politique de référence stricte : pas de scripts tiers, pas de police distante, pas d'appel réseau.
+
+## 7. Tests
+
+- Tests unitaires Vitest sur les modules purs : `filtres.js` (combinaison, accents, casse), `favoris.js` (ajout, retrait, compteur), `proposition.js` (validation RD-01 à RD-05).
+- Tests d'accessibilité avec axe-core lancés sur les pages du build (`npm run build && npm run preview` puis script d'audit) ; objectif Lighthouse accessibilité ≥ 95 (PRD §7).
+- Vérification manuelle à chaque livraison : parcours EX-01 à EX-07 au clavier, à 320 px et à 1440 px de large, et après rechargement.
+
+## 8. Déploiement
+
+- GitHub Pages, via le workflow Actions d'Astro, déclenché par chaque push sur `main`.
+- Avant chaque mise en ligne : `npm run lint` et `npm test` doivent passer, le build doit réussir, et un correcteur humain relit les fiches ajoutées au JSON.
+- Le README à la racine donne l'adresse publique de l'app et les commandes de démarrage (EX-07).

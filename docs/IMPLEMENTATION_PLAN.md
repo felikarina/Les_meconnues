@@ -1,0 +1,42 @@
+# IMPLEMENTATION_PLAN · Les méconnues
+
+> Phases, lots, gates et Definition of Done. L'agent travaille un lot à la fois, et un lot n'est fini que lorsque sa Definition of Done est remplie.
+
+## 1. Phases
+
+| Phase | Objectif | Gate pour passer à la suite |
+| --- | --- | --- |
+| 0 · Fondations | Projet Astro initialisé, docs remplies, tokens en place, `femmes.json` rédigé | Le site se lance (`npm run dev`) ; PRD et TRD relus |
+| 1 · MVP | Les exigences « Haute » du PRD (EX-01 à EX-05 et EX-07) | Toutes passent leurs critères d'acceptation |
+| 2 · Finitions | Responsive complet, audit RGAA, éco-conception, performance | Aucune non-conformité bloquante |
+| 3 · Mise en ligne | Déploiement GitHub Pages et README | Validation humaine avant publication |
+
+## 2. Lots
+
+| Lot | Phase | Contenu | Exigences | Statut |
+| --- | --- | --- | --- | --- |
+| L0.1 | 0 | Initialiser le projet Astro, configurer `site` et `base`, mettre en place `tokens.css` et `global.css`, écrire `femmes.json` (10 à 20 fiches) et le README (EX-07) | RD-06 | À faire |
+| L0.2 | 0 | Créer `BaseLayout.astro` (head commun, skip link, un seul `h1`) et les pages vides | — | À faire |
+| L1.1 | 1 | Accueil : liste des femmes depuis le JSON, message si liste vide | EX-01, RM-01, RD-06 | À faire |
+| L1.2 | 1 | Filtres combinables (recherche + catégorie) et annonce du nombre de résultats | EX-02, RM-04, RM-05 | À faire |
+| L1.3 | 1 | Pages de détail générées au build (`getStaticPaths`), title et meta description | EX-03, TRD ADR-001 | À faire |
+| L1.4 | 1 | Favoris : boutons, compteur, persistance `localStorage` | EX-04, RD-01 (favoris), TRD ADR-002 | À faire |
+| L1.5 | 1 | Formulaire de proposition, validation accessible, apparition et persistance | EX-05, RD-01 à RD-05 | À faire |
+| L2.1 | 2 | Responsive 320 à 1440 px, zones tactiles 44 px | EX-06 | À faire |
+| L2.2 | 2 | Audit RGAA, tests Vitest des modules, audit Lighthouse | PRD §6, §7 | À faire |
+| L3.1 | 3 | Workflow GitHub Actions, publication, vérification des URLs sur Pages, README finalisé | EX-07, TRD ADR-004 | À faire |
+
+> Un lot doit tenir en une session de travail. Trop gros ? Découpez-le.
+
+## 3. Definition of Done
+
+Un lot est terminé quand :
+
+- [ ] Tous les critères d'acceptation des exigences liées sont remplis
+- [ ] Les tests passent
+- [ ] Le skill d'audit RGAA ne signale aucune non-conformité bloquante
+- [ ] Aucune valeur en dur : uniquement des tokens
+- [ ] Aucune dépendance ajoutée sans justification
+- [ ] Les docs sont à jour (APP_FLOW, BACKEND_SCHEMA, ADR si nouvelle décision)
+- [ ] Le commit cite l'identifiant de l'exigence
+- [ ] Une relecture humaine a validé le code, y compris les fiches du JSON pour L0.1
