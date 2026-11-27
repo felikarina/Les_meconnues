@@ -37,7 +37,7 @@ Un favori qui pointe vers un identifiant absent de la liste affichée (JSON modi
 | nom | texte | Oui | 80 caractères maximum, unique sans tenir compte des majuscules (RD-01, RD-05) |
 | categorie | texte | Oui | Une des catégories fixes du JSON de référence (RD-02) |
 | portrait | texte | Oui | Description courte, 500 caractères maximum (RD-03) |
-| periode | texte ou `null` | Non | Année ou période, 20 caractères maximum (RD-04) |
+| periode | texte ou `null` | Non | Année ou période, 20 caractères maximum ; enregistrée comme `null` si le champ est vide (RD-04) |
 | creeLe | texte | Oui | Date et heure de création, au format ISO |
 
 Exemple :
@@ -59,7 +59,8 @@ Exemple :
 
 - Toute lecture et toute écriture du `localStorage` passent par un `try/catch` : s'il est indisponible, l'app continue en mémoire et le signale discrètement (EX-04, EX-05, TRD ADR-002).
 - Une valeur illisible ou non conforme au schéma (pas un tableau, champ obligatoire manquant) est ignorée : on repart d'une liste vide pour cette clé, sans planter.
-- Les propositions sont fusionnées avec le JSON de référence à l'affichage : propositions d'abord ou d'abord référence, au choix d'implémentation, mais toujours sans doublon de nom (RM-03, RD-05).
+- Les catégories proposées proviennent des valeurs distinctes de `categorie` présentes dans le JSON de référence (RD-02).
+- À l'affichage, les propositions sont fusionnées avec le JSON de référence : les propositions sont en tête, de la plus récente à la plus ancienne, puis viennent les fiches du JSON de référence dans leur ordre d'origine ; les noms en doublon sont exclus (RM-02, RD-05).
 - Les lectures et écritures passent uniquement par `src/scripts/favoris.js` et `src/scripts/proposition.js` (TRD §3).
 
 ## 3. Données personnelles (RGPD)
@@ -67,6 +68,6 @@ Exemple :
 | Donnée | Pourquoi on la garde | Durée de conservation |
 | --- | --- | --- |
 | Identifiants des femmes mises en favori | Afficher le compteur et retrouver ses portraits préférés | Jusqu'à ce que l'utilisatrice retire le favori ou vide les données de son navigateur |
-| Femmes proposées (nom, catégorie, portrait, période) | Faire apparaître la proposition dans la liste | Jusqu'à ce que l'utilisatrice vide les données de son navigateur |
+| Femmes proposées (nom, catégorie, portrait, période, date de création `creeLe`) | Faire apparaître la proposition dans la liste et enregistrer sa date de création | Jusqu'à ce que l'utilisatrice vide les données de son navigateur |
 
 Aucune donnée ne quitte le navigateur.

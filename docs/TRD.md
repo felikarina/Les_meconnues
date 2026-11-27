@@ -55,7 +55,7 @@ elles-oubliees/
 └── docs/                      PRD, TRD, BACKEND_SCHEMA.md
 ```
 
-- Tout s'exécute côté client : le site est entièrement statique, aucune requête n'est envoyée à un serveur. Astro génère les pages de détail au build depuis `femmes.json` (EX-03) ; le filtrage (EX-02), les favoris (EX-04) et les propositions (EX-05) sont gérés en JS natif au chargement de la page.
+- Le site est généré statiquement par Astro ; les pages de détail sont créées au build depuis `femmes.json` (EX-03). Le filtrage (EX-02), les favoris (EX-04) et les propositions (EX-05) sont gérés dans le navigateur par du JS natif au chargement de la page. Le navigateur charge les ressources statiques hébergées, mais aucune donnée saisie ou stockée localement n'est envoyée à un serveur.
 - Un composant d'affichage n'a pas le droit d'écrire dans le `localStorage` ni de manipuler les données : il reçoit des données en props et délègue aux scripts de `src/scripts/`. Les écritures passent uniquement par `favoris.js` et `proposition.js`.
 
 ## 4. Conventions
@@ -77,7 +77,7 @@ elles-oubliees/
 ### ADR-002 · État utilisateur dans le `localStorage`
 
 - **Contexte** : EX-04 et EX-05 exigent que favoris et propositions survivent à un rechargement, sans backend.
-- **Décision** : deux clés dédiées, `elles-oubliees:favoris` (liste d'identifiants) et `elles-oubliees:propositions` (tableau conforme à RD-06), lues au chargement et écrites à chaque changement ; si le stockage est indisponible, l'app fonctionne et le signale discrètement.
+- **Décision** : deux clés dédiées, `elles-oubliees:favoris:v1` (liste d'identifiants) et `elles-oubliees:propositions:v1` (tableau conforme à RD-06), lues au chargement et écrites à chaque changement ; si le stockage est indisponible, l'app fonctionne et le signale discrètement.
 - **Alternatives écartées** : cookies, inadaptés et envoyés au serveur ; IndexedDB, surdimensionné pour quelques dizaines d'entrées.
 - **Conséquences** : données liées au navigateur, perdues si l'utilisatrice les efface (risque assumé au PRD §9) ; le schéma est décrit dans `docs/BACKEND_SCHEMA.md`.
 
@@ -100,13 +100,14 @@ elles-oubliees/
 - Aucun secret : le projet n'en a pas, tout est statique et côté client.
 - Toute entrée du formulaire (EX-05) est validée côté client (RD-01 à RD-05) ; il n'y a pas de serveur, la validation sert la qualité des données locales.
 - Aucun `innerHTML` avec des données externes : rendu par `textContent` et création de nœuds.
-- Politique de référence stricte : pas de scripts tiers, pas de police distante, pas d'appel réseau.
+- Politique de référence stricte : pas de scripts tiers, pas de police distante, pas d'appel à une API ou à un service tiers. Le navigateur charge uniquement les ressources statiques du site.
 
 ## 7. Tests
 
 - Tests unitaires Vitest sur les modules purs : `filtres.js` (combinaison, accents, casse), `favoris.js` (ajout, retrait, compteur), `proposition.js` (validation RD-01 à RD-05).
 - Tests d'accessibilité avec axe-core lancés sur les pages du build (`npm run build && npm run preview` puis script d'audit) ; objectif Lighthouse accessibilité ≥ 95 (PRD §7).
 - Vérification manuelle à chaque livraison : parcours EX-01 à EX-07 au clavier, à 320 px et à 1440 px de large, et après rechargement.
+- Pour vérifier le seuil de 150 Ko du PRD §6, mesurer, pour chaque page, la somme non compressée de son HTML initial et de toutes les ressources locales nécessaires à son affichage initial (CSS, JS, images, polices et données chargées).
 
 ## 8. Déploiement
 

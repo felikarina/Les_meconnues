@@ -10,7 +10,7 @@
 | `/femme/[id]/` | Détail d'une femme | Public | EX-03, EX-04 |
 | `/proposer/` | Proposer une femme | Public | EX-05 |
 
-> Sur GitHub Pages, les routes sont préfixées par le nom du dépôt (`base` configuré dans `astro.config.mjs`, TRD ADR-004). Les pages de détail sont générées au build depuis `femmes.json` (TRD ADR-001) ; les propositions locales n'ont pas de route dédiée, elles apparaissent dans la liste de l'accueil.
+> Sur GitHub Pages, les routes sont préfixées par le nom du dépôt (`base` configuré dans `astro.config.mjs`, TRD ADR-004). Les pages de détail sont générées au build depuis `femmes.json` (TRD ADR-001) ; les propositions locales n'ont pas de route dédiée et ne sont donc pas des liens vers une page de détail.
 
 ## 2. Parcours principaux
 
@@ -20,7 +20,7 @@
 2. Elle filtre sur la catégorie « Sciences » et tape « marie » dans la recherche : la liste se restreint, le nombre de résultats est annoncé.
 3. Elle ouvre la fiche d'une femme : page de détail avec son portrait, adresse partageable.
 4. Elle ajoute la fiche à ses favoris : le compteur s'incrémente.
-5. Après un rechargement : filtres, favoris et compteur sont inchangés.
+5. Après un rechargement : les filtres sont réinitialisés ; les favoris et leur compteur sont inchangés.
 
 ### 2.2 Proposer une femme
 
@@ -35,14 +35,15 @@
 - **Rôle** : découvrir les femmes recensées et trouver des portraits (EX-01, EX-02).
 - **Zones, dans l'ordre de lecture** :
   1. En-tête : `h1` « Elles, oubliées », sous-titre « Des femmes qu'on a oublié de raconter », compteur de favoris (EX-04).
-  2. Filtres : recherche texte par titre, sélection de catégorie, bouton « Réinitialiser » (EX-02).
-  3. Liste des femmes : cartes cliquables vers le détail, avec catégorie et période ; chaque carte porte son bouton favori (EX-04).
+  2. Filtres : recherche texte par nom (`nom` dans le JSON), sélection d'une catégorie présente dans le JSON de référence, bouton « Réinitialiser » (EX-02).
+  3. Liste des femmes : les fiches du JSON de référence sont des cartes cliquables vers le détail ; les propositions locales sont affichées sans lien de détail. Toutes affichent catégorie et période si elle existe, et portent leur bouton favori (EX-04).
   4. Lien « Proposer une femme oubliée » vers `/proposer/` (EX-05).
   5. Zone de messages `role="status"`, partagée par toutes les actions.
 
 | Action | Résultat |
 | --- | --- |
-| Clic sur une carte | Navigation vers `/femme/[id]/` (EX-03) |
+| Clic sur une fiche du JSON de référence | Navigation vers `/femme/[id]/` (EX-03) |
+| Proposition locale | Affichage dans la liste sans navigation vers une page de détail (EX-05) |
 | Recherche texte ou changement de catégorie | Liste filtrée en combinant les deux critères (RM-04, RM-05), message « X femmes affichées » annoncé aux lecteurs d'écran |
 | Clic sur « Réinitialiser » | Filtres vidés, liste complète réaffichée |
 | Clic sur un bouton favori | Favori ajouté ou retiré, état du bouton annoncé (« Ajoutée aux favoris » / « Retirée des favoris »), compteur mis à jour (EX-04) |

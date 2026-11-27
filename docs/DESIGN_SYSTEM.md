@@ -4,7 +4,7 @@
 
 ## 1. Tokens
 
-Fichier source : `styles/tokens.css`
+Fichier source : `src/styles/tokens.css`
 
 ### 1.1 Couleurs
 
@@ -66,11 +66,11 @@ La police « Atkinson Hyperlegible » est utilisée lorsqu'elle est déjà dispo
 
 ## 2. Composants
 
-| Composant | Fichier | Variantes | Règles d'accessibilité |
+| Composant | Implémentation | Variantes | Règles d'accessibilité |
 | --- | --- | --- | --- |
-| Bouton | `components/button.css` | primaire, secondaire | Focus visible, libellé explicite, taille minimale de 44px |
-| Champ de formulaire | `components/form.css` | texte, email, zone de texte | Label visible, erreur reliée par `aria-describedby` |
-| Carte | `components/card.css` | standard, surélevée, survolée | Contraste suffisant, contenu compréhensible |
+| Bouton | Éléments `<button>` dans `src/components/Favori.astro` et `src/components/FormulaireProposition.astro` | primaire, secondaire selon l'action | Focus visible, libellé explicite, taille minimale de 44px |
+| Champ de formulaire | Éléments natifs dans `src/components/FormulaireProposition.astro` | texte, sélection, zone de texte | Label visible, erreur reliée par `aria-describedby` |
+| Carte | `src/components/CarteFemme.astro` | standard, surélevée, survolée | Contraste suffisant, contenu compréhensible |
 
 ## 3. Règles d'usage
 
