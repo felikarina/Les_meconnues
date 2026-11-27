@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ada-lovelace",
+    "nom": "Ada Lovelace",
+    "categorie": "Sciences",
+    "portrait": "Mathématicienne britannique, elle publie en 1843 des notes sur la machine analytique de Charles Babbage, dont une méthode détaillée pour calculer des nombres de Bernoulli.",
+    "periode": "1815–1852",
+    "sources": [
+      "https://www.computerhistory.org/babbage/adalovelace/"
+    ]
+  },
+  {
+    "id": "lise-meitner",
+    "nom": "Lise Meitner",
+    "categorie": "Sciences",
+    "portrait": "Physicienne austro-suédoise, elle contribue avec Otto Frisch à l'explication théorique de la fission nucléaire, à partir des résultats expérimentaux d'Otto Hahn et Fritz Strassmann.",
+    "periode": "1878–1968",
+    "sources": [
+      "https://www.britannica.com/biography/Lise-Meitner"
+    ]
+  },
+  {
+    "id": "alice-guy-blache",
+    "nom": "Alice Guy-Blaché",
+    "categorie": "Arts",
+    "portrait": "Réalisatrice et productrice pionnière du cinéma, elle tourne son premier film en 1896 et dirige ensuite des centaines de films muets.",
+    "periode": "1873–1968",
+    "sources": [
+      "https://wfpp.columbia.edu/pioneer/ccp-alice-guy-blache/"
+    ]
+  },
+  {
+    "id": "artemisia-gentileschi",
+    "nom": "Artemisia Gentileschi",
+    "categorie": "Arts",
+    "portrait": "Peintre italienne de l'époque baroque, elle réalise des œuvres reconnues pour leurs sujets bibliques et mythologiques, dont plusieurs mettent en scène des héroïnes.",
+    "periode": "1593–vers 1656",
+    "sources": [
+      "https://www.metmuseum.org/toah/hd/arti/hd_arti.htm"
+    ]
+  },
+  {
+    "id": "noor-inayat-khan",
+    "nom": "Noor Inayat Khan",
+    "categorie": "Résistance",
+    "portrait": "Agente britannique du Special Operations Executive, elle sert comme opératrice radio dans la France occupée pendant la Seconde Guerre mondiale. Capturée, elle est exécutée à Dachau en 1944.",
+    "periode": "1914–1944",
+    "sources": [
+      "https://www.britannica.com/biography/Noor-Inayat-Khan"
+    ]
+  },
+  {
+    "id": "andree-de-jongh",
+    "nom": "Andrée de Jongh",
+    "categorie": "Résistance",
+    "portrait": "Résistante belge, elle cofonde la ligne Comète, un réseau qui aide des aviateurs alliés à rejoindre l'Espagne depuis la Belgique et la France occupées.",
+    "periode": "1916–2007",
+    "sources": [
+      "https://www.nationalww2museum.org/war/articles/comet-line-andree-de-jongh"
+    ]
+  },
+  {
+    "id": "jeanne-baret",
+    "nom": "Jeanne Baret",
+    "categorie": "Exploration",
+    "portrait": "Botaniste française, elle participe déguisée en homme à l'expédition de Bougainville et devient la première femme connue à avoir fait le tour du monde.",
+    "periode": "1740–1807",
+    "sources": [
+      "https://www.kew.org/read-and-watch/jeanne-baret-woman-who-went-around-world"
+    ]
+  },
+  {
+    "id": "alexandra-david-neel",
+    "nom": "Alexandra David-Néel",
+    "categorie": "Exploration",
+    "portrait": "Exploratrice et écrivaine française, elle voyage au Tibet et séjourne à Lhassa en 1924, puis relate ses expériences dans plusieurs ouvrages.",
+    "periode": "1868–1969",
+    "sources": [
+      "https://www.britannica.com/biography/Alexandra-David-Neel"
+    ]
+  },
+  {
+    "id": "rebecca-lee-crumpler",
+    "nom": "Rebecca Lee Crumpler",
+    "categorie": "Médecine",
+    "portrait": "Médecin américaine, elle est la première femme noire connue à obtenir un diplôme de médecine aux États-Unis. Après la guerre de Sécession, elle soigne notamment des personnes anciennement réduites en esclavage.",
+    "periode": "1831–1895",
+    "sources": [
+      "https://www.britannica.com/biography/Rebecca-Lee-Crumpler"
+    ]
+  },
+  {
+    "id": "tu-youyou",
+    "nom": "Tu Youyou",
+    "categorie": "Médecine",
+    "portrait": "Pharmacologue chinoise, elle découvre l'artémisinine, un traitement contre le paludisme. Cette découverte lui vaut la moitié du prix Nobel de physiologie ou médecine en 2015.",
+    "periode": "1930–",
+    "sources": [
+      "https://www.nobelprize.org/prizes/medicine/2015/tu/facts/"
+    ]
+  },
+  {
+    "id": "alice-milliat",
+    "nom": "Alice Milliat",
+    "categorie": "Sport",
+    "portrait": "Dirigeante sportive française et défenseuse du sport féminin, elle organise à Paris en 1922 les premiers Jeux mondiaux féminins.",
+    "periode": "1884–1957",
+    "sources": [
+      "https://www.olympics.com/en/athletes/alice-milliat"
+    ]
+  },
+  {
+    "id": "wilma-rudolph",
+    "nom": "Wilma Rudolph",
+    "categorie": "Sport",
+    "portrait": "Sprinteuse américaine, elle remporte trois médailles d'or d'athlétisme aux Jeux olympiques de Rome en 1960, devenant la première Américaine à réaliser cet exploit lors d'une même édition.",
+    "periode": "1940–1994",
+    "sources": [
+      "https://www.womenshistory.org/education-resources/biographies/wilma-rudolph"
+    ]
+  }
+]

@@ -8,8 +8,9 @@
 
 | Couche | Choix | Version |
 | --- | --- | --- |
-| Framework | Astro (génération de site statique) | 5.x |
-| Bundler / dev server | Vite (intégré à Astro) | 6.x |
+| Framework | Astro (génération de site statique) | 7.4.13 |
+| Bundler / dev server | Vite (intégré à Astro) | 8.x |
+| Runtime de développement | Node.js | 22.23.4 ou supérieur |
 | Front | HTML, CSS et JS natifs dans les composants Astro | — |
 | Back | Aucun en V1 : données dans un JSON embarqué, état dans le `localStorage` | — |
 | Hébergement | GitHub Pages (déploiement via GitHub Actions) | — |
@@ -94,6 +95,13 @@ elles-oubliees/
 - **Décision** : workflow GitHub Actions officiel d'Astro (`withastro/action`) qui build et publie `dist/` sur GitHub Pages à chaque push sur `main`. `site` et `base` sont configurés dans `astro.config.mjs`.
 - **Alternatives écartées** : branche `gh-pages` manuelle, source d'oublis ; Netlify, équivalent mais GitHub Pages suffit et reste dans le dépôt.
 - **Conséquences** : déploiement automatique et reproductible ; les URLs doivent respecter `base` (sous-chemin du dépôt).
+
+### ADR-005 · Mise à niveau vers Astro 7
+
+- **Contexte** : l'installation d'Astro 5.18.2 a révélé cinq vulnérabilités via `npm audit`, dont une critique. Le correctif approuvé requiert une version majeure plus récente.
+- **Décision** : utiliser Astro 7.4.13, Vite 8.x et Node.js 22.23.4 ou supérieur.
+- **Alternatives écartées** : conserver Astro 5, qui reste concerné par les avis de sécurité détectés ; retenir Astro 7.3.8, proposé par `npm audit`, qui ne corrige pas toutes les plages de versions vulnérables signalées.
+- **Conséquences** : l'environnement local doit utiliser Node.js 22.23.4 ou supérieur ; les commandes du TRD restent inchangées.
 
 ## 6. Sécurité
 

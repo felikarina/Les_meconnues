@@ -1,0 +1,14 @@
+@import './tokens.css';
+
+:root {
+  color: var(--color-text-default);
+  background-color: var(--color-bg-default);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-body);
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}

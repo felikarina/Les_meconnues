@@ -15,7 +15,7 @@
 
 | Lot | Phase | Contenu | Exigences | Statut |
 | --- | --- | --- | --- | --- |
-| L0.1 | 0 | Initialiser le projet Astro, configurer `site` et `base`, mettre en place `tokens.css` et `global.css`, écrire `femmes.json` (10 à 20 fiches) et le README initial (commandes et présentation, sans adresse publique) | RD-06 | À faire |
+| L0.1 | 0 | Initialiser le projet Astro, configurer `site` et `base`, mettre en place `tokens.css` et `global.css`, écrire `femmes.json` (10 à 20 fiches) et le README initial (commandes et présentation, sans adresse publique) | RD-06 | Terminé |
 | L0.2 | 0 | Créer `BaseLayout.astro` (head commun, skip link, un seul `h1`) et les pages vides | — | À faire |
 | L1.1 | 1 | Accueil : liste des femmes depuis le JSON, message si liste vide | EX-01, RM-01, RD-06 | À faire |
 | L1.2 | 1 | Filtres combinables (recherche + catégorie) et annonce du nombre de résultats | EX-02, RM-04, RM-05 | À faire |
