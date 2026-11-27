@@ -65,6 +65,7 @@ elles-oubliees/
 - Commits : `type(EX-xxx): description`, par exemple `feat(EX-04): persistance des favoris`.
 - Langue du code et des commentaires : français.
 - Chaque composant Astro porte son style dans une balise `<style>` scopée ; `tokens.css` contient les variables partagées.
+- `tokens.css` sépare primitives, tokens sémantiques et tokens de composant. Un composant CSS ne consomme jamais de primitive ; voir `docs/DESIGN_SYSTEM.md`.
 
 ## 5. Décisions techniques (ADR)
 
@@ -102,6 +103,13 @@ elles-oubliees/
 - **Décision** : utiliser Astro 7.4.13, Vite 8.x et Node.js 22.23.4 ou supérieur.
 - **Alternatives écartées** : conserver Astro 5, qui reste concerné par les avis de sécurité détectés ; retenir Astro 7.3.8, proposé par `npm audit`, qui ne corrige pas toutes les plages de versions vulnérables signalées.
 - **Conséquences** : l'environnement local doit utiliser Node.js 22.23.4 ou supérieur ; les commandes du TRD restent inchangées.
+
+### ADR-006 · Hiérarchie des tokens CSS
+
+- **Contexte** : les styles de composants consommaient directement des primitives d'espacement, de rayon et d'ombre, ce qui couplait leur apparence aux valeurs brutes du système.
+- **Décision** : définir dans `src/styles/tokens.css` trois couches — primitives, tokens sémantiques et tokens de composant. Les styles de composants consomment uniquement les deux dernières ; les sémantiques et les composants peuvent référencer les primitives.
+- **Alternatives écartées** : consommer directement les primitives dans chaque composant, ce qui duplique les choix visuels et complique les thèmes et variantes.
+- **Conséquences** : chaque nouveau composant doit exposer ou réutiliser des tokens sémantiques/de composant ; la règle détaillée et les noms actuels sont dans `docs/DESIGN_SYSTEM.md`.
 
 ## 6. Sécurité
 

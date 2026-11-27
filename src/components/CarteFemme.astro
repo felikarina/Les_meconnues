@@ -1,0 +1,58 @@
+---
+interface Props {
+  femme: {
+    id: string;
+    nom: string;
+    categorie: string;
+    portrait: string;
+    periode?: string;
+    sources?: string[];
+  };
+}
+
+const { femme } = Astro.props;
+---
+
+<article class="carte-femme" aria-labelledby={`femme-${femme.id}`}>
+  <h3 class="carte-femme__titre" id={`femme-${femme.id}`}>{femme.nom}</h3>
+  <p class="carte-femme__categorie">{femme.categorie}</p>
+  {femme.periode && <p>{femme.periode}</p>}
+  <p>{femme.portrait}</p>
+  {
+    femme.sources && femme.sources.length > 0 && (
+      <ul class="carte-femme__sources" aria-label={`Sources pour ${femme.nom}`}>
+        {femme.sources.map((source) => (
+          <li>
+            <a href={source}>Source du portrait</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .carte-femme {
+    display: grid;
+    gap: var(--carte-femme-gap);
+    padding: var(--carte-femme-padding);
+    border: var(--carte-femme-border-width) solid var(--carte-femme-border-color);
+    border-radius: var(--carte-femme-radius);
+    background-color: var(--carte-femme-background);
+    box-shadow: var(--carte-femme-shadow);
+  }
+
+  .carte-femme__titre {
+    color: var(--carte-femme-title-color);
+  }
+
+  .carte-femme__categorie {
+    color: var(--carte-femme-category-color);
+    font-weight: var(--carte-femme-category-weight);
+  }
+
+  .carte-femme__sources {
+    display: grid;
+    gap: var(--carte-femme-sources-gap);
+  }
+</style>

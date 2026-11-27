@@ -1,7 +1,40 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CarteFemme from '../components/CarteFemme.astro';
+import femmes from '../data/femmes.json';
 ---
 
 <BaseLayout titre="Elles, oubliées" titrePage="Les méconnues">
   <p>Des femmes qu'on a oublié de raconter.</p>
+  <section class="accueil__liste" aria-labelledby="titre-femmes">
+    <h2 id="titre-femmes">Les femmes</h2>
+    {
+      femmes.length === 0 ? (
+        <p role="status">Aucune femme recensée pour l'instant.</p>
+      ) : (
+        <ul class="liste-femmes">
+          {femmes.map((femme) => (
+            <li>
+              <CarteFemme femme={femme} />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
 </BaseLayout>
+
+<style>
+  .accueil__liste {
+    display: grid;
+    gap: var(--accueil-section-gap);
+  }
+
+  .liste-femmes {
+    display: grid;
+    gap: var(--accueil-list-gap);
+    margin-block: var(--accueil-list-margin-block);
+    padding-inline-start: var(--accueil-list-indent);
+    list-style: none;
+  }
+</style>
