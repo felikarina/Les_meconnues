@@ -6,12 +6,12 @@
 
 Deux clés distinctes, préfixées par le nom de l'app :
 
-- `elles-oubliees:favoris:v1` : les favoris (EX-04)
-- `elles-oubliees:propositions:v1` : les femmes proposées via le formulaire (EX-05)
+- `les-meconnues:favoris:v1` : les favoris (EX-04)
+- `les-meconnues:propositions:v1` : les femmes proposées via le formulaire (EX-05)
 
 La liste de référence des femmes n'est pas stockée : elle vit dans `src/data/femmes.json`, embarquée au build (RM-01).
 
-### 1.1 Clé `elles-oubliees:favoris:v1`
+### 1.1 Clé `les-meconnues:favoris:v1`
 
 - **Valeur** : un tableau JSON d'identifiants de femmes, dans l'ordre d'ajout des favoris.
 
@@ -27,7 +27,7 @@ Exemple :
 
 Un favori qui pointe vers un identifiant absent de la liste affichée (JSON modifié entre-temps) est ignoré à l'affichage, sans être supprimé.
 
-### 1.2 Clé `elles-oubliees:propositions:v1`
+### 1.2 Clé `les-meconnues:propositions:v1`
 
 - **Valeur** : un tableau JSON de femmes proposées, dans l'ordre d'ajout. Chaque entrée respecte la structure RD-06.
 
@@ -54,6 +54,21 @@ Exemple :
   }
 ]
 ```
+
+### 1.3 Images des fiches de référence
+
+Les fiches du JSON peuvent contenir un objet `image` optionnel. Ses images sont des fichiers locaux dans `public/images/femmes/`, référencés sans slash initial afin que le composant puisse appliquer le `base` GitHub Pages.
+
+| Champ | Type | Obligatoire avec `image` | Description |
+| --- | --- | --- | --- |
+| src | texte | Oui | Chemin local sous `public/`, par exemple `images/femmes/ada-lovelace.jpg` |
+| alt | texte | Oui | Description fidèle de l'image ; les portraits non confirmés sont décrits comme tels |
+| credit | texte | Oui | Auteur ou organisme crédité, avec mention du redimensionnement lorsque requis |
+| source | URL | Oui | Page de provenance du fichier, ouverte dans un nouvel onglet |
+| license.name | texte | Oui | Licence ou statut de réutilisation |
+| license.url | URL | Non | Lien vers la licence, notamment pour les licences Creative Commons |
+
+Les images de référence sont optimisées et servies localement ; aucune image distante n'est chargée à l'affichage. Une fiche sans image utilise un état de remplacement explicite. Les propositions locales ne sont pas concernées et conservent le schéma RD-06.
 
 ## 2. Règles d'accès au stockage
 

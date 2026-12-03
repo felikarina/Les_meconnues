@@ -4,6 +4,7 @@ node_modules/
 # Build Astro/Vite
 dist/
 .astro/
+storybook-static/
 
 # Variables d'environnement
 .env

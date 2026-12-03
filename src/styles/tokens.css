@@ -11,6 +11,7 @@
   --primitive-color-green-700: #15803d;
   --primitive-color-red-700: #c62828;
 
+  --primitive-space-0: 0;
   --primitive-space-1: 0.25rem;
   --primitive-space-2: 0.5rem;
   --primitive-space-4: 1rem;
@@ -34,6 +35,8 @@
   --primitive-duration-base: 250ms;
   --primitive-shadow-raised: 0 4px 16px rgb(23 26 33 / 0.12);
   --primitive-size-control-min: 44px;
+  --primitive-size-card-image-inline: 6rem;
+  --primitive-size-card-image-block: 7.5rem;
   --primitive-opacity-disabled: 0.6;
 }
 
@@ -99,5 +102,18 @@
   --carte-femme-title-color: var(--color-text-brand);
   --carte-femme-category-color: var(--color-text-subtle);
   --carte-femme-category-weight: var(--font-weight-emphasis);
+  --carte-femme-period-color: var(--color-text-subtle);
+  --carte-femme-portrait-color: var(--color-text-default);
+  --carte-femme-source-color: var(--color-text-brand);
+  --carte-femme-source-target-size: var(--size-control-min);
   --carte-femme-sources-gap: var(--primitive-space-1);
+  --carte-femme-header-gap: var(--primitive-space-4);
+  --carte-femme-metadata-gap: var(--primitive-space-1);
+  --carte-femme-content-margin: var(--primitive-space-0);
+  --carte-femme-image-inline-size: var(--primitive-size-card-image-inline);
+  --carte-femme-image-block-size: var(--primitive-size-card-image-block);
+  --carte-femme-image-radius: var(--radius-control);
+  --carte-femme-image-placeholder-padding: var(--primitive-space-2);
+  --carte-femme-image-placeholder-background: var(--color-bg-subtle);
+  --carte-femme-image-placeholder-color: var(--color-text-subtle);
 }

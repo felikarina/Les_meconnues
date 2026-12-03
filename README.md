@@ -16,3 +16,11 @@ Le site est servi par Astro et généré statiquement dans `dist/` avec :
 ```sh
 npm run build
 ```
+
+## Storybook
+
+Storybook permet de consulter les composants Astro isolément. Il reste un outil de développement séparé du site publié :
+
+```sh
+npm run storybook
+```

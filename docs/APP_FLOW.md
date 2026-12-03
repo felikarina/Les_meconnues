@@ -34,9 +34,9 @@
 
 - **Rôle** : découvrir les femmes recensées et trouver des portraits (EX-01, EX-02).
 - **Zones, dans l'ordre de lecture** :
-  1. En-tête : `h1` « Elles, oubliées », sous-titre « Des femmes qu'on a oublié de raconter », compteur de favoris (EX-04).
+  1. En-tête : `h1` « Les méconnues », sous-titre « Des femmes qu'on a oublié de raconter », compteur de favoris (EX-04).
   2. Filtres : recherche texte par nom (`nom` dans le JSON), sélection d'une catégorie présente dans le JSON de référence, bouton « Réinitialiser » (EX-02).
-  3. Liste des femmes : les fiches du JSON de référence sont des cartes cliquables vers le détail ; les propositions locales sont affichées sans lien de détail. Toutes affichent catégorie et période si elle existe, et portent leur bouton favori (EX-04).
+  3. Liste des femmes : les fiches du JSON de référence sont des cartes cliquables vers le détail ; les propositions locales sont affichées sans lien de détail. Chaque carte place le nom, la catégorie et la période en haut à gauche, un portrait local en haut à droite, puis le texte du portrait et ses sources. Si aucun portrait libre fiable n'existe, un emplacement indique qu'il est indisponible. Les liens de source et de crédit s'ouvrent dans un nouvel onglet. Toutes les fiches affichent catégorie et période si elle existe, et portent leur bouton favori (EX-04).
   4. Lien « Proposer une femme oubliée » vers `/proposer/` (EX-05).
   5. Zone de messages `role="status"`, partagée par toutes les actions.
 
@@ -47,6 +47,7 @@
 | Recherche texte ou changement de catégorie | Liste filtrée en combinant les deux critères (RM-04, RM-05), message « X femmes affichées » annoncé aux lecteurs d'écran |
 | Clic sur « Réinitialiser » | Filtres vidés, liste complète réaffichée |
 | Clic sur un bouton favori | Favori ajouté ou retiré, état du bouton annoncé (« Ajoutée aux favoris » / « Retirée des favoris »), compteur mis à jour (EX-04) |
+| Clic sur une source ou un crédit | La ressource de référence s'ouvre dans un nouvel onglet |
 | Liste vide au chargement | Message clair affiché (EX-01) |
 | Filtre sans résultat | Message dédié affiché |
 
@@ -75,7 +76,7 @@
 
 | Action | Résultat |
 | --- | --- |
-| Ouverture directe de l'URL | La page existe statiquement, avec un `title` « [Nom] · Elles, oubliées » et une meta description tirée du portrait (EX-03) |
+| Ouverture directe de l'URL | La page existe statiquement, avec un `title` « [Nom] · Les méconnues » et une meta description tirée du portrait (EX-03) |
 | Clic sur le bouton favori | Ajout ou retrait annoncé, compteur cohérent au retour sur l'accueil (EX-04) |
 | Identifiant inconnu (fiche retirée du JSON) | Page 404 du site avec un lien de retour à l'accueil |
 

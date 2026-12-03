@@ -28,6 +28,7 @@ Un composant ne référence jamais directement `--primitive-*`. Pour modifier l'
 | `--primitive-color-neutral-900` | `#171a21` | Texte principal |
 | `--primitive-color-green-700` | `#15803d` | Vert foncé |
 | `--primitive-color-red-700` | `#c62828` | Rouge |
+| `--primitive-space-0` | `0` | Absence d'espacement |
 | `--primitive-space-1` à `--primitive-space-24` | `0.25rem` à `6rem` | Échelle d'espacement (1, 2, 4, 6, 8, 12, 16, 24) |
 | `--primitive-font-family-base` | `"Atkinson Hyperlegible", system-ui, sans-serif` | Famille de police |
 | `--primitive-font-size-100`, `--primitive-font-size-200` | `0.875rem`, `1rem` | Échelle de tailles |
@@ -39,6 +40,7 @@ Un composant ne référence jamais directement `--primitive-*`. Pour modifier l'
 | `--primitive-duration-base` | `250ms` | Durée |
 | `--primitive-shadow-raised` | `0 4px 16px rgb(23 26 33 / 0.12)` | Ombre |
 | `--primitive-size-control-min` | `44px` | Taille minimale |
+| `--primitive-size-card-image-inline`, `--primitive-size-card-image-block` | `6rem`, `7.5rem` | Dimensions du portrait de carte |
 | `--primitive-opacity-disabled` | `0.6` | Opacité |
 
 La police « Atkinson Hyperlegible » n'est utilisée que si elle est disponible sur l'appareil ; aucune police distante n'est téléchargée.
@@ -78,7 +80,7 @@ Les thèmes futurs redéfiniront les tokens sémantiques, sans modifier les comp
 | --- | --- | --- |
 | `--layout-*` | `BaseLayout.astro` | Espacements, bordure d'en-tête et identité du site |
 | `--accueil-*` | `pages/index.astro` | Espacements de section et de liste |
-| `--carte-femme-*` | `CarteFemme.astro` | Espacement, fond, bordure, rayon, ombre et couleurs de contenu |
+| `--carte-femme-*` | `CarteFemme.astro` | Espacement, fond, bordure, rayon, ombre, couleurs et dimensions du portrait |
 
 Les styles de ces composants ne consomment que les tokens sémantiques et de composant ; les primitives ne servent qu'à définir ces API.
 
@@ -88,7 +90,9 @@ Les styles de ces composants ne consomment que les tokens sémantiques et de com
 | --- | --- | --- | --- |
 | Bouton | Éléments `<button>` dans `src/components/Favori.astro` et `src/components/FormulaireProposition.astro` | Primaire, secondaire selon l'action | Focus visible, libellé explicite, taille minimale de 44px |
 | Champ de formulaire | Éléments natifs dans `src/components/FormulaireProposition.astro` | Texte, sélection, zone de texte | Label visible, erreur reliée par `aria-describedby` |
-| Carte | `src/components/CarteFemme.astro` | Standard, surélevée, survolée | Contraste suffisant, contenu compréhensible |
+| Carte | `src/components/CarteFemme.astro` | Avec portrait local ou portrait indisponible | Nom, catégorie et période en tête ; texte en dessous ; image alternative fidèle ; crédits lisibles ; liens de source ouverts dans un nouvel onglet avec une cible tactile minimale de 44px |
+
+Les stories Storybook de `src/components/CarteFemme.stories.js` documentent la carte avec portrait et son état sans image. Storybook est un outil de développement et n'est pas chargé par le site.
 
 ## 3. Règles d'usage
 

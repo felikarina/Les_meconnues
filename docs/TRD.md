@@ -2,7 +2,7 @@
 
 > Technical Requirements Document : le *comment*. **Source de vérité pour les choix techniques.**
 > Une nouvelle décision technique = un nouvel ADR au §5, jamais une modification silencieuse.
-> Se rapporte au PRD « Elles, oubliées » (exigences EX-01 à EX-07).
+> Se rapporte au PRD « Les méconnues » (exigences EX-01 à EX-07).
 
 ## 1. Stack
 
@@ -23,15 +23,17 @@
 | Lancer en local | `npm run dev` |
 | Build de production | `npm run build` (sortie dans `dist/`) |
 | Prévisualiser le build | `npm run preview` |
+| Ouvrir Storybook en local | `npm run storybook` |
 | Tests | `npm test` (Vitest, hors navigateur) |
 | Lint | `npm run lint` (ESLint + Prettier) |
 
 ## 3. Architecture
 
 ```text
-elles-oubliees/
+les-meconnues/
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── images/femmes/         portraits locaux avec crédits dans le JSON
 ├── src/
 │   ├── data/
 │   │   └── femmes.json        liste de référence (RD-06)
@@ -39,9 +41,7 @@ elles-oubliees/
 │   │   └── BaseLayout.astro   head commun, h1 unique, skip link
 │   ├── components/
 │   │   ├── CarteFemme.astro   une fiche dans la liste
-│   │   ├── Filtres.astro      catégorie + recherche (EX-02)
-│   │   ├── Favori.astro       bouton favori + compteur (EX-04)
-│   │   └── FormulaireProposition.astro (EX-05)
+│   │   └── CarteFemme.stories.js
 │   ├── pages/
 │   │   ├── index.astro        liste (EX-01)
 │   │   ├── femme/[id].astro   détail généré statiquement (EX-03)
@@ -51,8 +51,11 @@ elles-oubliees/
 │   │   ├── favoris.js         lecture/écriture localStorage
 │   │   └── proposition.js     validation et stockage local
 │   └── styles/
-│       ├── tokens.css         couleurs, espacements, tailles
+│       ├── tokens.css         primitives, tokens sémantiques et composants
 │       └── global.css         reset et styles communs
+├── .storybook/                configuration Storybook (développement seulement)
+│   ├── main.js
+│   └── preview.js
 └── docs/                      PRD, TRD, BACKEND_SCHEMA.md
 ```
 
@@ -66,6 +69,8 @@ elles-oubliees/
 - Langue du code et des commentaires : français.
 - Chaque composant Astro porte son style dans une balise `<style>` scopée ; `tokens.css` contient les variables partagées.
 - `tokens.css` sépare primitives, tokens sémantiques et tokens de composant. Un composant CSS ne consomme jamais de primitive ; voir `docs/DESIGN_SYSTEM.md`.
+- Storybook utilise `@storybook-astro/framework` en dépendance de développement pour afficher les composants Astro sans ajouter de framework d'interface au site. Les stories chargent les tokens et styles globaux ; Storybook n'est pas inclus dans le build Astro.
+- Les portraits des fiches sont des images locales optimisées. Les crédits et licences sont conservés dans le JSON ; les liens de provenance s'ouvrent dans un nouvel onglet.
 
 ## 5. Décisions techniques (ADR)
 
@@ -79,7 +84,7 @@ elles-oubliees/
 ### ADR-002 · État utilisateur dans le `localStorage`
 
 - **Contexte** : EX-04 et EX-05 exigent que favoris et propositions survivent à un rechargement, sans backend.
-- **Décision** : deux clés dédiées, `elles-oubliees:favoris:v1` (liste d'identifiants) et `elles-oubliees:propositions:v1` (tableau conforme à RD-06), lues au chargement et écrites à chaque changement ; si le stockage est indisponible, l'app fonctionne et le signale discrètement.
+- **Décision** : deux clés dédiées, `les-meconnues:favoris:v1` (liste d'identifiants) et `les-meconnues:propositions:v1` (tableau conforme à RD-06), lues au chargement et écrites à chaque changement ; si le stockage est indisponible, l'app fonctionne et le signale discrètement.
 - **Alternatives écartées** : cookies, inadaptés et envoyés au serveur ; IndexedDB, surdimensionné pour quelques dizaines d'entrées.
 - **Conséquences** : données liées au navigateur, perdues si l'utilisatrice les efface (risque assumé au PRD §9) ; le schéma est décrit dans `docs/BACKEND_SCHEMA.md`.
 
@@ -110,6 +115,20 @@ elles-oubliees/
 - **Décision** : définir dans `src/styles/tokens.css` trois couches — primitives, tokens sémantiques et tokens de composant. Les styles de composants consomment uniquement les deux dernières ; les sémantiques et les composants peuvent référencer les primitives.
 - **Alternatives écartées** : consommer directement les primitives dans chaque composant, ce qui duplique les choix visuels et complique les thèmes et variantes.
 - **Conséquences** : chaque nouveau composant doit exposer ou réutiliser des tokens sémantiques/de composant ; la règle détaillée et les noms actuels sont dans `docs/DESIGN_SYSTEM.md`.
+
+### ADR-007 · Storybook pour les composants Astro
+
+- **Contexte** : les composants visuels doivent pouvoir être consultés et éprouvés indépendamment des pages de l'application.
+- **Décision** : utiliser Storybook 10 avec `@storybook-astro/framework`, un framework communautaire compatible avec Astro 7. Les paquets Storybook restent des dépendances de développement et les stories utilisent directement les composants `.astro`.
+- **Alternatives écartées** : intégrer Storybook dans le build Astro du site, ce qui alourdirait l'application publiée ; réécrire les composants pour React, contraire à la stack native.
+- **Conséquences** : `npm run storybook` ouvre le catalogue local ; il reste un outil de développement non publié. La compatibilité de l'intégration communautaire doit être revérifiée lors d'une mise à niveau majeure.
+
+### ADR-008 · Portraits locaux avec provenance
+
+- **Contexte** : les cartes doivent montrer un portrait sans charger de ressource externe à l'exécution, conformément au périmètre et aux contraintes de performance du projet.
+- **Décision** : intégrer dans `public/images/femmes/` des images de provenance libre vérifiée, redimensionnées localement ; stocker le crédit, la source et la licence dans les fiches du JSON. Une image douteuse ou indisponible n'est pas remplacée par une attribution incertaine.
+- **Alternatives écartées** : charger les images depuis Wikimedia ou d'autres sites au runtime, ce qui ajouterait des requêtes externes et des dépendances réseau ; utiliser un portrait sans licence ou attribution vérifiable.
+- **Conséquences** : les images ne nécessitent aucune API externe. Les cartes sans portrait affichent un état de remplacement accessible et explicite.
 
 ## 6. Sécurité
 

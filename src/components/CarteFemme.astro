@@ -1,5 +1,16 @@
 ---
-interface Props {
+type Image = {
+  src: string;
+  alt: string;
+  credit: string;
+  source: string;
+  license: {
+    name: string;
+    url?: string;
+  };
+};
+
+type Props = {
   femme: {
     id: string;
     nom: string;
@@ -7,23 +18,87 @@ interface Props {
     portrait: string;
     periode?: string;
     sources?: string[];
+    image?: Image;
   };
-}
+};
 
 const { femme } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <article class="carte-femme" aria-labelledby={`femme-${femme.id}`}>
-  <h3 class="carte-femme__titre" id={`femme-${femme.id}`}>{femme.nom}</h3>
-  <p class="carte-femme__categorie">{femme.categorie}</p>
-  {femme.periode && <p>{femme.periode}</p>}
-  <p>{femme.portrait}</p>
+  <header class="carte-femme__entete">
+    <div class="carte-femme__metadonnees">
+      <h3 class="carte-femme__titre" id={`femme-${femme.id}`}>{femme.nom}</h3>
+      <p class="carte-femme__categorie">{femme.categorie}</p>
+      {femme.periode && <p class="carte-femme__periode">{femme.periode}</p>}
+    </div>
+    {
+      femme.image ? (
+        <figure class="carte-femme__figure">
+          <img
+            class="carte-femme__image"
+            src={`${baseUrl}${femme.image.src}`}
+            alt={femme.image.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ) : (
+        <div
+          class="carte-femme__image-indisponible"
+          role="img"
+          aria-label={`Portrait de ${femme.nom} indisponible`}
+        >
+          <span aria-hidden="true">Portrait indisponible</span>
+        </div>
+      )
+    }
+  </header>
+  <p class="carte-femme__portrait">{femme.portrait}</p>
   {
-    femme.sources && femme.sources.length > 0 && (
-      <ul class="carte-femme__sources" aria-label={`Sources pour ${femme.nom}`}>
-        {femme.sources.map((source) => (
+    (femme.image || (femme.sources && femme.sources.length > 0)) && (
+      <ul
+        class="carte-femme__sources"
+        aria-label={`Sources et crédits pour ${femme.nom}`}
+      >
+        {femme.image && (
           <li>
-            <a href={source}>Source du portrait</a>
+            <a
+              href={femme.image.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Crédit de l’image de ${femme.nom} : ${femme.image.credit} (nouvel onglet)`}
+            >
+              Crédit de l’image : {femme.image.credit}
+            </a>
+            {" — "}
+            {femme.image.license.url ? (
+              <a
+                href={femme.image.license.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Licence ${femme.image.license.name} (nouvel onglet)`}
+              >
+                {femme.image.license.name}
+              </a>
+            ) : (
+              femme.image.license.name
+            )}
+          </li>
+        )}
+        {femme.sources?.map((source, index) => (
+          <li>
+            <a
+              href={source}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Source biographique ${index + 1} pour ${femme.nom} (nouvel onglet)`}
+            >
+              Source biographique (nouvel onglet)
+            </a>
           </li>
         ))}
       </ul>
@@ -42,6 +117,26 @@ const { femme } = Astro.props;
     box-shadow: var(--carte-femme-shadow);
   }
 
+  .carte-femme__entete {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--carte-femme-header-gap);
+  }
+
+  .carte-femme__metadonnees {
+    display: grid;
+    align-content: start;
+    gap: var(--carte-femme-metadata-gap);
+  }
+
+  .carte-femme__titre,
+  .carte-femme__categorie,
+  .carte-femme__periode,
+  .carte-femme__portrait {
+    margin: var(--carte-femme-content-margin);
+  }
+
   .carte-femme__titre {
     color: var(--carte-femme-title-color);
   }
@@ -51,8 +146,53 @@ const { femme } = Astro.props;
     font-weight: var(--carte-femme-category-weight);
   }
 
+  .carte-femme__periode {
+    color: var(--carte-femme-period-color);
+    font-size: var(--font-size-small);
+  }
+
+  .carte-femme__figure {
+    margin: var(--carte-femme-content-margin);
+  }
+
+  .carte-femme__image,
+  .carte-femme__image-indisponible {
+    display: block;
+    inline-size: var(--carte-femme-image-inline-size);
+    block-size: var(--carte-femme-image-block-size);
+    border-radius: var(--carte-femme-image-radius);
+    object-fit: cover;
+  }
+
+  .carte-femme__image-indisponible {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    padding: var(--carte-femme-image-placeholder-padding);
+    background-color: var(--carte-femme-image-placeholder-background);
+    color: var(--carte-femme-image-placeholder-color);
+    font-size: var(--font-size-small);
+    text-align: center;
+  }
+
+  .carte-femme__portrait {
+    color: var(--carte-femme-portrait-color);
+  }
+
   .carte-femme__sources {
     display: grid;
     gap: var(--carte-femme-sources-gap);
+    margin: var(--carte-femme-content-margin);
+    padding: var(--carte-femme-content-margin);
+    list-style: none;
+    font-size: var(--font-size-small);
+    overflow-wrap: anywhere;
+  }
+
+  .carte-femme__sources a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--carte-femme-source-target-size);
+    color: var(--carte-femme-source-color);
   }
 </style>
