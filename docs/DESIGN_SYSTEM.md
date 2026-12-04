@@ -91,11 +91,17 @@ Les styles de ces composants ne consomment que les tokens sémantiques et de com
 
 | Composant | Implémentation | Variantes | Règles d'accessibilité |
 | --- | --- | --- | --- |
-| Bouton | Éléments `<button>` dans `src/components/Favori.astro` et `src/components/FormulaireProposition.astro` | Primaire, secondaire selon l'action | Focus visible, libellé explicite, taille minimale de 44px |
-| Champ de formulaire | Éléments natifs dans `src/components/FormulaireProposition.astro` | Texte, sélection, zone de texte | Label visible, erreur reliée par `aria-describedby` |
-| Carte | `src/components/CarteFemme.astro` | Avec portrait local ou portrait indisponible | Nom, catégorie et période en tête ; texte en dessous ; image alternative fidèle ; crédits lisibles ; liens de source ouverts dans un nouvel onglet avec une cible tactile minimale de 44px |
+| Bouton d'action | `src/components/BoutonAction.astro` | Principale, secondaire, texte, favori | Élément natif `<button>` ou `<a>` selon l'action ; nom explicite, focus visible, cible minimale de 44px |
+| Champ de formulaire | `src/components/ChampFormulaire.astro` | Texte, recherche, sélection, zone de texte, erreur | Label visible, indication textuelle obligatoire/facultatif, erreur reliée par `aria-describedby` et `aria-invalid` |
+| Repère éditorial | `src/components/BadgeEditorial.astro` | Catégorie, période | Texte visible, aucune information transmise par la couleur seule |
+| Navigation | `src/components/NavigationSite.astro` | En-tête commun | Navigation nommée, liens explicites, compteur de favoris annoncé |
+| Introduction | `src/components/IntroductionEditoriale.astro` | Avec portrait local ou portrait indisponible | Texte de présentation, image avec alternative et liens de découverte |
+| Filtres | `src/components/PanneauFiltres.astro` | Catégories issues du JSON | Recherche et sélection avec labels, réinitialisation accessible |
+| Carte | `src/components/CarteFemme.astro` | Avec portrait local ou portrait indisponible, lien de détail présent ou absent | Nom, catégorie et période en tête ; texte en dessous ; image alternative fidèle ; crédits lisibles ; liens de source ouverts dans un nouvel onglet avec une cible tactile minimale de 44px |
+| Portrait détaillé | `src/components/PortraitEditorial.astro` | Avec portrait local ou portrait indisponible | Repères, description, favoris, sources et retour à la liste |
+| Formulaire de proposition | `src/components/FormulaireProposition.astro` | Champs vides, erreurs documentées sur les stories de champ | Labels visibles, erreurs associées, compteur annoncé et message de statut |
 
-Les stories Storybook de `src/components/CarteFemme.stories.js` documentent la carte avec portrait et son état sans image. Storybook est un outil de développement et n'est pas chargé par le site.
+Chaque composant visuel possède des stories dans `src/components/*.stories.js`. Les stories présentent les variantes et états utiles sans ajouter de dépendance au site ; Storybook est un outil de développement et n'est pas chargé par le site. Tous les composants consomment les tokens existants, sans redéfinir la palette ni les typographies.
 
 ## 3. Règles d'usage
 

@@ -1,0 +1,38 @@
+---
+type Props = {
+  libelle: string;
+  variante?: 'categorie' | 'periode';
+};
+
+const { libelle, variante = 'categorie' } = Astro.props;
+---
+
+<span class:list={['badge-editorial', `badge-editorial--${variante}`]}>
+  {libelle}
+</span>
+
+<style>
+  .badge-editorial {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control-min);
+    box-sizing: border-box;
+    padding-inline: var(--accueil-filter-gap);
+    border: var(--border-width-default) solid var(--color-border-default);
+    border-radius: var(--radius-control);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-body);
+  }
+
+  .badge-editorial--categorie {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-emphasis);
+  }
+
+  .badge-editorial--periode {
+    background-color: var(--color-bg-default);
+    color: var(--color-text-subtle);
+  }
+</style>

@@ -1,44 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CarteFemme from '../components/CarteFemme.astro';
+import BoutonAction from '../components/BoutonAction.astro';
+import IntroductionEditoriale from '../components/IntroductionEditoriale.astro';
+import PanneauFiltres from '../components/PanneauFiltres.astro';
 import femmes from '../data/femmes.json';
 
+const categories = [...new Set(femmes.map((femme) => femme.categorie))]
+  .sort((a, b) => a.localeCompare(b, 'fr'));
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 ---
 
 <BaseLayout titre="Les méconnues" titrePage="Les méconnues">
-  <p class="accueil__accroche">Des femmes qu'on a oublié de raconter.</p>
   {femmes.length > 0 && (
-    <section class="accueil__filtres" aria-labelledby="titre-filtres">
-      <h2 id="titre-filtres">Filtrer</h2>
-      <form class="accueil__formulaire-filtres" id="filtres-femmes" role="search">
-        <div class="accueil__champ">
-          <label for="recherche-femme">Rechercher par nom</label>
-          <input
-            id="recherche-femme"
-            name="recherche"
-            type="search"
-            autocomplete="off"
-          />
-        </div>
-        <div class="accueil__champ">
-          <label for="categorie-femme">Catégorie</label>
-          <select id="categorie-femme" name="categorie">
-            <option value="">Toutes les catégories</option>
-            {[...new Set(femmes.map((femme) => femme.categorie))]
-              .sort((a, b) => a.localeCompare(b, 'fr'))
-              .map((categorie) => (
-                <option value={categorie}>{categorie}</option>
-              ))}
-          </select>
-        </div>
-        <button class="accueil__reinitialiser" type="reset">
-          Réinitialiser
-        </button>
-      </form>
-    </section>
+    <IntroductionEditoriale femme={femmes[0]} baseUrl={baseUrl} />
+  )}
+  {femmes.length > 0 && (
+    <PanneauFiltres categories={categories} />
   )}
   <p class="accueil__statut" id="statut-resultats" role="status" aria-live="polite">
     {femmes.length > 0
@@ -73,72 +53,23 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     </script>
   )}
   {femmes.length > 0 && (
-    <a class="accueil__proposer" href={`${baseUrl}proposer/`}>
-      Proposer une femme oubliée
-    </a>
+    <BoutonAction
+      href={`${baseUrl}proposer/`}
+      variante="secondaire"
+      libelle="Proposer une femme oubliée"
+    />
   )}
 </BaseLayout>
 
 <style>
-  .accueil__filtres,
-  .accueil__formulaire-filtres,
   .accueil__liste {
     display: grid;
     gap: var(--accueil-section-gap);
   }
 
-  .accueil__accroche {
-    max-inline-size: 32ch;
-    margin: var(--accueil-content-margin);
-    color: var(--color-text-subtle);
-    font-size: var(--font-size-card-title);
-  }
-
-  .accueil__filtres {
-    padding: var(--accueil-list-margin-block);
-    border-block: var(--border-width-default) solid var(--color-border-default);
-  }
-
-  .accueil__liste h2,
-  .accueil__filtres h2 {
+  .accueil__liste h2 {
     margin: var(--accueil-content-margin);
     font-size: var(--layout-section-title-size);
-  }
-
-  .accueil__formulaire-filtres {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr));
-    align-items: end;
-  }
-
-  .accueil__champ {
-    display: grid;
-    gap: var(--accueil-filter-gap);
-  }
-
-  .accueil__champ input,
-  .accueil__champ select,
-  .accueil__reinitialiser {
-    min-block-size: var(--size-control-min);
-    box-sizing: border-box;
-    border: var(--border-width-default) solid var(--color-border-default);
-    border-radius: var(--radius-control);
-    background-color: var(--color-bg-default);
-    color: var(--color-text-default);
-    font: inherit;
-  }
-
-  .accueil__champ input,
-  .accueil__champ select {
-    padding-inline: var(--accueil-filter-control-padding-inline);
-  }
-
-  .accueil__reinitialiser {
-    padding-inline: var(--accueil-filter-control-padding-inline);
-    border-color: var(--color-border-strong);
-    background-color: var(--color-bg-subtle);
-    color: var(--color-text-brand);
-    font-weight: var(--font-weight-emphasis);
-    cursor: pointer;
   }
 
   .accueil__statut,
@@ -154,21 +85,12 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     display: grid;
     grid-template-columns: repeat(
       auto-fit,
-      minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr)
+      minmax(min(100%, calc(var(--accueil-card-min-inline-size) * 1.4)), 1fr)
     );
     gap: var(--accueil-list-gap);
     margin-block: var(--accueil-list-margin-block);
     padding-inline-start: var(--accueil-list-indent);
     list-style: none;
-  }
-
-  .accueil__proposer {
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    min-block-size: var(--size-control-min);
-    color: var(--color-text-brand);
-    font-weight: var(--font-weight-emphasis);
   }
 
   :global(.proposition-locale) {
@@ -177,16 +99,14 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     gap: var(--carte-femme-gap);
     padding: var(--carte-femme-padding);
     border: var(--carte-femme-border-width) solid var(--carte-femme-border-color);
+    border-block-start: var(--focus-ring-width) solid var(--color-border-strong);
     border-radius: var(--carte-femme-radius);
     background-color: var(--carte-femme-background);
-    box-shadow: var(--carte-femme-shadow);
     block-size: 100%;
     box-sizing: border-box;
   }
 
   :global(.proposition-locale__titre),
-  :global(.proposition-locale__categorie),
-  :global(.proposition-locale__periode),
   :global(.proposition-locale__portrait) {
     margin: var(--carte-femme-content-margin);
   }
@@ -196,17 +116,34 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     font-size: var(--carte-femme-title-size);
   }
 
-  :global(.proposition-locale__categorie) {
-    color: var(--carte-femme-category-color);
-    font-weight: var(--carte-femme-category-weight);
+  :global(.proposition-locale__portrait) {
+    color: var(--carte-femme-portrait-color);
+  }
+
+  :global(.proposition-locale__titre) {
+    font-size: var(--carte-femme-title-size);
+  }
+
+  :global(.proposition-locale__categorie),
+  :global(.proposition-locale__periode) {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    padding-inline: var(--accueil-filter-gap);
+    border: var(--border-width-default) solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-brand);
+    font-size: var(--font-size-small);
+    overflow-wrap: anywhere;
   }
 
   :global(.proposition-locale__periode) {
-    color: var(--carte-femme-period-color);
-    font-size: var(--font-size-small);
-  }
-
-  :global(.proposition-locale__portrait) {
-    color: var(--carte-femme-portrait-color);
+    border-color: var(--color-border-default);
+    background-color: var(--color-bg-default);
+    color: var(--color-text-subtle);
   }
 </style>

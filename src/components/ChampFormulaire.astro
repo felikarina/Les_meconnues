@@ -1,0 +1,145 @@
+---
+type Props = {
+  libelle: string;
+  identifiant: string;
+  nom: string;
+  type?: 'text' | 'search' | 'select' | 'textarea';
+  obligatoire?: boolean;
+  facultatif?: boolean;
+  placeholder?: string;
+  autocomplete?: string;
+  maxlength?: number;
+  rows?: number;
+  options?: string[];
+  erreurId?: string;
+  erreur?: string;
+  supplementId?: string;
+  supplement?: string;
+};
+
+const {
+  libelle,
+  identifiant,
+  nom,
+  type = 'text',
+  obligatoire = false,
+  facultatif = false,
+  placeholder = '',
+  autocomplete,
+  maxlength,
+  rows = 5,
+  options = [],
+  erreurId,
+  erreur = '',
+  supplementId,
+  supplement = '',
+} = Astro.props;
+const descriptionIds = [erreurId, supplementId].filter(Boolean).join(' ') || undefined;
+const invalide = Boolean(erreur);
+---
+
+<div class="champ-formulaire">
+  <label for={identifiant}>
+    {libelle}
+    {obligatoire && <span class="champ-formulaire__indication"> (obligatoire)</span>}
+    {facultatif && <span class="champ-formulaire__indication"> (facultatif)</span>}
+  </label>
+  {
+    type === 'select' ? (
+      <select
+        id={identifiant}
+        name={nom}
+        required={obligatoire}
+        aria-describedby={descriptionIds}
+        aria-invalid={invalide ? 'true' : undefined}
+      >
+        <option value="">{placeholder}</option>
+        {options.map((option) => <option value={option}>{option}</option>)}
+      </select>
+    ) : type === 'textarea' ? (
+      <textarea
+        id={identifiant}
+        name={nom}
+        maxlength={maxlength}
+        required={obligatoire}
+        rows={rows}
+        placeholder={placeholder || undefined}
+        aria-describedby={descriptionIds}
+        aria-invalid={invalide ? 'true' : undefined}
+      ></textarea>
+    ) : (
+      <input
+        id={identifiant}
+        name={nom}
+        type={type}
+        maxlength={maxlength}
+        required={obligatoire}
+        autocomplete={autocomplete}
+        placeholder={placeholder || undefined}
+        aria-describedby={descriptionIds}
+        aria-invalid={invalide ? 'true' : undefined}
+      />
+    )
+  }
+  {erreurId && <p class="champ-formulaire__erreur" id={erreurId} hidden={!erreur}>{erreur}</p>}
+  {
+    supplementId && (
+      <p class="champ-formulaire__supplement" id={supplementId} role="status" aria-live="polite">
+        {supplement}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .champ-formulaire {
+    display: grid;
+    align-content: start;
+    gap: var(--accueil-filter-gap);
+  }
+
+  .champ-formulaire label {
+    font-weight: var(--font-weight-emphasis);
+  }
+
+  .champ-formulaire__indication {
+    color: var(--color-text-subtle);
+    font-weight: normal;
+  }
+
+  .champ-formulaire input,
+  .champ-formulaire select,
+  .champ-formulaire textarea {
+    inline-size: 100%;
+    min-block-size: var(--size-control-min);
+    box-sizing: border-box;
+    border: var(--border-width-default) solid var(--color-border-default);
+    border-radius: var(--radius-control);
+    background-color: var(--color-bg-default);
+    color: var(--color-text-default);
+    font: inherit;
+  }
+
+  .champ-formulaire input,
+  .champ-formulaire select {
+    padding-inline: var(--accueil-filter-control-padding-inline);
+  }
+
+  .champ-formulaire textarea {
+    padding: var(--accueil-filter-control-padding-inline);
+  }
+
+  .champ-formulaire__erreur,
+  .champ-formulaire__supplement {
+    margin: var(--accueil-content-margin);
+  }
+
+  .champ-formulaire__erreur {
+    color: var(--color-text-danger);
+  }
+
+  .champ-formulaire__supplement {
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-small);
+  }
+</style>

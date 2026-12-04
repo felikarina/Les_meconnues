@@ -1,0 +1,77 @@
+---
+type Props = {
+  baseUrl?: string;
+};
+
+const { baseUrl = '/' } = Astro.props;
+const urlBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+---
+
+<header class="navigation-site">
+  <a class="navigation-site__marque" href={urlBase}>
+    <span class="navigation-site__rubrique">Archives de l'histoire</span>
+    <span class="navigation-site__nom">Les méconnues</span>
+  </a>
+  <div class="navigation-site__actions">
+    <p class="navigation-site__compteur" id="compteur-favoris" role="status" aria-live="polite">
+      0 favoris
+    </p>
+    <nav aria-label="Navigation principale">
+      <a class="navigation-site__proposer" href={`${urlBase}proposer/`}>
+        Proposer une femme
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .navigation-site {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--layout-main-gap);
+    padding-block: var(--layout-header-padding-block);
+    border-bottom: var(--layout-header-border-width) solid var(--layout-header-border-color);
+  }
+
+  .navigation-site__marque {
+    display: grid;
+    align-content: center;
+    min-block-size: var(--size-control-min);
+    color: var(--layout-brand-color);
+    text-decoration: none;
+  }
+
+  .navigation-site__rubrique {
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-small);
+    text-transform: uppercase;
+  }
+
+  .navigation-site__nom {
+    font-size: var(--font-size-section-title);
+    font-weight: var(--layout-brand-weight);
+    line-height: var(--line-height-body);
+  }
+
+  .navigation-site__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--layout-main-gap);
+  }
+
+  .navigation-site__compteur {
+    margin: var(--layout-title-margin);
+    color: var(--color-text-subtle);
+  }
+
+  .navigation-site__proposer {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control-min);
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-emphasis);
+  }
+</style>

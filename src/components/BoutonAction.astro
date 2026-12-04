@@ -1,0 +1,104 @@
+---
+type Props = {
+  libelle: string;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variante?: 'principale' | 'secondaire' | 'texte' | 'favori';
+  classe?: string;
+  ariaLabel?: string;
+  ariaPressed?: boolean;
+  identifiant?: string;
+  nomFemme?: string;
+};
+
+const {
+  href,
+  type = 'button',
+  variante = 'secondaire',
+  classe = '',
+  ariaLabel,
+  ariaPressed,
+  identifiant,
+  nomFemme,
+  libelle,
+} = Astro.props;
+const classes = `bouton-action bouton-action--${variante} ${classe}`.trim();
+---
+
+{
+  href ? (
+    <a class={classes} href={href} aria-label={ariaLabel}>
+      {libelle}
+    </a>
+  ) : (
+    <button
+      class={classes}
+      type={type}
+      aria-label={ariaLabel}
+      aria-pressed={ariaPressed}
+      data-femme-id={identifiant}
+      data-femme-nom={nomFemme}
+    >
+      {libelle}
+    </button>
+  )
+}
+
+<style>
+  .bouton-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--size-control-min);
+    box-sizing: border-box;
+    padding-inline: var(--accueil-filter-control-padding-inline);
+    border: var(--border-width-default) solid transparent;
+    border-radius: var(--radius-control);
+    font: inherit;
+    font-weight: var(--font-weight-emphasis);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .bouton-action--principale {
+    border-color: var(--color-bg-inverse);
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  .bouton-action--principale:hover {
+    border-color: var(--color-action-primary);
+    background-color: var(--color-action-primary);
+  }
+
+  .bouton-action--secondaire {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-brand);
+  }
+
+  .bouton-action--secondaire:hover {
+    background-color: var(--color-bg-default);
+  }
+
+  .bouton-action--texte {
+    padding-inline: var(--accueil-content-margin);
+    color: var(--color-text-brand);
+  }
+
+  .bouton-action--texte:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--accueil-filter-gap);
+  }
+
+  .bouton-action--favori {
+    border-color: var(--favori-border-color);
+    background-color: var(--favori-background);
+    color: var(--favori-color);
+  }
+
+  .bouton-action--favori[aria-pressed='true'] {
+    background-color: var(--favori-selected-background);
+    color: var(--favori-selected-color);
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
 import Favori from './Favori.astro';
+import BadgeEditorial from './BadgeEditorial.astro';
+import BoutonAction from './BoutonAction.astro';
 
 type Image = {
   src: string;
@@ -35,8 +37,10 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   <header class="carte-femme__entete">
     <div class="carte-femme__metadonnees">
       <h3 class="carte-femme__titre" id={`femme-${femme.id}`}>{femme.nom}</h3>
-      <p class="carte-femme__categorie">{femme.categorie}</p>
-      {femme.periode && <p class="carte-femme__periode">{femme.periode}</p>}
+      <div class="carte-femme__reperes">
+        <BadgeEditorial libelle={femme.categorie} />
+        {femme.periode && <BadgeEditorial libelle={femme.periode} variante="periode" />}
+      </div>
     </div>
     {
       femme.image ? (
@@ -63,13 +67,13 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   <p class="carte-femme__portrait">{femme.portrait}</p>
   <div class="carte-femme__actions">
     {lienDetail && (
-      <a
-        class="carte-femme__lien"
+      <BoutonAction
+        classe="carte-femme__lien"
         href={`${baseUrl}femme/${femme.id}/`}
-        aria-label={`Découvrir le portrait de ${femme.nom}`}
-      >
-        Découvrir le portrait
-      </a>
+        variante="texte"
+        ariaLabel={`Découvrir le portrait de ${femme.nom}`}
+        libelle="Découvrir le portrait"
+      />
     )}
     <Favori identifiant={femme.id} nom={femme.nom} />
   </div>
@@ -124,15 +128,20 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 <style>
   .carte-femme {
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr auto auto;
     gap: var(--carte-femme-gap);
     padding: var(--carte-femme-padding);
     border: var(--carte-femme-border-width) solid var(--carte-femme-border-color);
+    border-block-start: var(--focus-ring-width) solid var(--color-border-strong);
     border-radius: var(--carte-femme-radius);
     background-color: var(--carte-femme-background);
-    box-shadow: var(--carte-femme-shadow);
     block-size: 100%;
     box-sizing: border-box;
+    transition: box-shadow var(--motion-duration-base);
+  }
+
+  .carte-femme:hover {
+    box-shadow: var(--carte-femme-shadow);
   }
 
   .carte-femme__entete {
@@ -149,8 +158,6 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   }
 
   .carte-femme__titre,
-  .carte-femme__categorie,
-  .carte-femme__periode,
   .carte-femme__portrait {
     margin: var(--carte-femme-content-margin);
   }
@@ -160,14 +167,10 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     font-size: var(--carte-femme-title-size);
   }
 
-  .carte-femme__categorie {
-    color: var(--carte-femme-category-color);
-    font-weight: var(--carte-femme-category-weight);
-  }
-
-  .carte-femme__periode {
-    color: var(--carte-femme-period-color);
-    font-size: var(--font-size-small);
+  .carte-femme__reperes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--carte-femme-metadata-gap);
   }
 
   .carte-femme__figure {
@@ -199,12 +202,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   }
 
   .carte-femme__lien {
-    display: inline-flex;
-    align-items: center;
     justify-self: start;
-    min-block-size: var(--size-control-min);
-    color: var(--carte-femme-source-color);
-    font-weight: var(--font-weight-emphasis);
   }
 
   .carte-femme__actions {
@@ -212,6 +210,11 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     flex-wrap: wrap;
     align-items: center;
     gap: var(--accueil-list-gap);
+  }
+
+  .carte-femme__sources {
+    border-top: var(--border-width-default) solid var(--color-border-default);
+    padding-block-start: var(--carte-femme-sources-gap);
   }
 
   .carte-femme__sources {

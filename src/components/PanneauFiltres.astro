@@ -1,0 +1,76 @@
+---
+import BoutonAction from './BoutonAction.astro';
+import ChampFormulaire from './ChampFormulaire.astro';
+
+type Props = {
+  categories: string[];
+};
+
+const { categories } = Astro.props;
+---
+
+<section class="panneau-filtres" aria-labelledby="titre-filtres">
+  <div class="panneau-filtres__entete">
+    <p class="panneau-filtres__rubrique">Parcourir la collection</p>
+    <h2 id="titre-filtres">Filtrer</h2>
+  </div>
+  <form class="panneau-filtres__formulaire" id="filtres-femmes" role="search">
+    <ChampFormulaire
+      libelle="Rechercher par nom"
+      identifiant="recherche-femme"
+      nom="recherche"
+      type="search"
+      autocomplete="off"
+    />
+    <ChampFormulaire
+      libelle="Catégorie"
+      identifiant="categorie-femme"
+      nom="categorie"
+      type="select"
+      placeholder="Toutes les catégories"
+      options={categories}
+    />
+    <BoutonAction type="reset" variante="secondaire" libelle="Réinitialiser" />
+  </form>
+</section>
+
+<style>
+  .panneau-filtres {
+    display: grid;
+    gap: var(--accueil-section-gap);
+    padding: var(--layout-main-gap);
+    border-inline-start: var(--focus-ring-width) solid var(--color-border-strong);
+    background-color: var(--color-bg-subtle);
+  }
+
+  .panneau-filtres__entete {
+    display: grid;
+    gap: var(--accueil-filter-gap);
+  }
+
+  .panneau-filtres__rubrique,
+  .panneau-filtres h2 {
+    margin: var(--accueil-content-margin);
+  }
+
+  .panneau-filtres__rubrique {
+    color: var(--color-text-brand);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-emphasis);
+    text-transform: uppercase;
+  }
+
+  .panneau-filtres h2 {
+    font-size: var(--font-size-section-title);
+  }
+
+  .panneau-filtres__formulaire {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr)
+    );
+    align-items: end;
+    gap: var(--accueil-list-gap);
+  }
+</style>

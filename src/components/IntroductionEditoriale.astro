@@ -1,0 +1,155 @@
+---
+import BadgeEditorial from './BadgeEditorial.astro';
+import BoutonAction from './BoutonAction.astro';
+
+type Props = {
+  femme: {
+    id: string;
+    nom: string;
+    categorie: string;
+    periode?: string;
+    image?: {
+      src: string;
+      alt: string;
+      credit: string;
+    };
+  };
+  baseUrl?: string;
+};
+
+const { femme, baseUrl = '/' } = Astro.props;
+const urlBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+---
+
+<section class="introduction-editoriale" aria-label="Présentation de la collection">
+  <div class="introduction-editoriale__texte">
+    <p class="introduction-editoriale__rubrique">Archives · Histoire · Mémoire</p>
+    <p class="introduction-editoriale__accroche">
+      Des femmes qu'on a oublié de raconter.
+    </p>
+    <p class="introduction-editoriale__description">
+      Des parcours singuliers, des repères pour les retrouver et des histoires à transmettre.
+    </p>
+    <BoutonAction
+      href="#liste-femmes"
+      variante="principale"
+      libelle="Explorer les portraits"
+    />
+  </div>
+  <figure class="introduction-editoriale__figure">
+    {
+      femme.image ? (
+        <img
+          src={`${urlBase}${femme.image.src}`}
+          alt={femme.image.alt}
+          decoding="async"
+          fetchpriority="high"
+        />
+      ) : (
+        <div
+          class="introduction-editoriale__indisponible"
+          role="img"
+          aria-label={`Portrait de ${femme.nom} indisponible`}
+        >
+          Portrait indisponible
+        </div>
+      )
+    }
+    <figcaption class="introduction-editoriale__legende">
+      <span class="introduction-editoriale__nom">{femme.nom}</span>
+      <span class="introduction-editoriale__reperes">
+        <BadgeEditorial libelle={femme.categorie} />
+        {femme.periode && <BadgeEditorial libelle={femme.periode} variante="periode" />}
+      </span>
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .introduction-editoriale {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr)
+    );
+    align-items: center;
+    gap: var(--layout-page-gap);
+    padding-block: var(--layout-main-gap);
+    border-block: var(--border-width-default) solid var(--color-border-default);
+  }
+
+  .introduction-editoriale__texte {
+    display: grid;
+    justify-items: start;
+    gap: var(--accueil-section-gap);
+  }
+
+  .introduction-editoriale__rubrique,
+  .introduction-editoriale__accroche,
+  .introduction-editoriale__description {
+    margin: var(--accueil-content-margin);
+  }
+
+  .introduction-editoriale__rubrique {
+    color: var(--color-text-brand);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-emphasis);
+    text-transform: uppercase;
+  }
+
+  .introduction-editoriale__accroche {
+    max-inline-size: 18ch;
+    color: var(--color-text-default);
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-emphasis);
+  }
+
+  .introduction-editoriale__description {
+    max-inline-size: 44ch;
+    color: var(--color-text-subtle);
+  }
+
+  .introduction-editoriale__figure {
+    display: grid;
+    align-content: end;
+    gap: var(--accueil-filter-gap);
+    min-inline-size: 0;
+    margin: var(--accueil-content-margin);
+    padding: var(--accueil-list-margin-block);
+    background-color: var(--color-bg-subtle);
+  }
+
+  .introduction-editoriale__figure img,
+  .introduction-editoriale__indisponible {
+    display: block;
+    inline-size: 100%;
+    max-block-size: var(--detail-portrait-max-block-size);
+    object-fit: cover;
+  }
+
+  .introduction-editoriale__indisponible {
+    display: grid;
+    place-items: center;
+    background-color: var(--color-bg-default);
+    color: var(--color-text-subtle);
+  }
+
+  .introduction-editoriale__legende {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--accueil-filter-gap);
+  }
+
+  .introduction-editoriale__nom {
+    color: var(--color-text-default);
+    font-weight: var(--font-weight-emphasis);
+  }
+
+  .introduction-editoriale__reperes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--accueil-filter-gap);
+  }
+</style>

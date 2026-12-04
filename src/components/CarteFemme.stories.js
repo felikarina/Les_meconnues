@@ -41,3 +41,10 @@ export const PortraitIndisponible = {
     },
   },
 };
+
+export const DansUneCollectionEditoriale = {
+  args: {
+    ...PortraitAvecImage.args,
+    lienDetail: true,
+  },
+};

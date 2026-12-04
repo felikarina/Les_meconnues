@@ -1,0 +1,175 @@
+---
+import BadgeEditorial from './BadgeEditorial.astro';
+import BoutonAction from './BoutonAction.astro';
+import Favori from './Favori.astro';
+
+type Props = {
+  femme: {
+    id: string;
+    nom: string;
+    categorie: string;
+    portrait: string;
+    periode?: string;
+    sources?: string[];
+    image?: {
+      src: string;
+      alt: string;
+      credit: string;
+      source: string;
+      license: {
+        name: string;
+        url?: string;
+      };
+    };
+  };
+  baseUrl?: string;
+};
+
+const { femme, baseUrl = '/' } = Astro.props;
+const urlBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+---
+
+<article class="portrait-editorial" aria-label={`Portrait de ${femme.nom}`}>
+  <div class="portrait-editorial__reperes">
+    <BadgeEditorial libelle={femme.categorie} />
+    {femme.periode && <BadgeEditorial libelle={femme.periode} variante="periode" />}
+  </div>
+  <div class="portrait-editorial__contenu">
+    <figure class="portrait-editorial__visuel">
+      {
+        femme.image ? (
+          <>
+            <img
+              src={`${urlBase}${femme.image.src}`}
+              alt={femme.image.alt}
+              decoding="async"
+            />
+            <figcaption class="portrait-editorial__credit">
+              <a href={femme.image.source} target="_blank" rel="noopener noreferrer">
+                Crédit de l’image : {femme.image.credit} (nouvel onglet)
+              </a>
+              {' — '}
+              {femme.image.license.url ? (
+                <a href={femme.image.license.url} target="_blank" rel="noopener noreferrer">
+                  {femme.image.license.name} (nouvel onglet)
+                </a>
+              ) : (
+                femme.image.license.name
+              )}
+            </figcaption>
+          </>
+        ) : (
+          <div
+            class="portrait-editorial__indisponible"
+            role="img"
+            aria-label={`Portrait de ${femme.nom} indisponible`}
+          >
+            Portrait indisponible
+          </div>
+        )
+      }
+    </figure>
+
+    <div class="portrait-editorial__texte">
+      <p class="portrait-editorial__description">{femme.portrait}</p>
+      <Favori identifiant={femme.id} nom={femme.nom} />
+      {
+        femme.sources?.length > 0 && (
+          <ul class="portrait-editorial__sources" aria-label={`Sources biographiques pour ${femme.nom}`}>
+            {femme.sources.map((source, index) => (
+              <li>
+                <a href={source} target="_blank" rel="noopener noreferrer">
+                  Source biographique {index + 1} (nouvel onglet)
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <BoutonAction href={urlBase} variante="texte" libelle="Retour à la liste" />
+    </div>
+  </div>
+</article>
+
+<style>
+  .portrait-editorial {
+    display: grid;
+    gap: var(--accueil-section-gap);
+  }
+
+  .portrait-editorial__reperes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--accueil-filter-gap);
+  }
+
+  .portrait-editorial__contenu {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr)
+    );
+    align-items: start;
+    gap: var(--layout-page-gap);
+  }
+
+  .portrait-editorial__visuel {
+    display: grid;
+    align-content: start;
+    gap: var(--accueil-filter-gap);
+    margin: var(--accueil-content-margin);
+    padding: var(--accueil-list-margin-block);
+    background-color: var(--color-bg-subtle);
+  }
+
+  .portrait-editorial__visuel img,
+  .portrait-editorial__indisponible {
+    display: block;
+    inline-size: 100%;
+    max-block-size: var(--detail-portrait-max-block-size);
+    object-fit: contain;
+  }
+
+  .portrait-editorial__indisponible {
+    min-block-size: var(--layout-page-gap);
+    display: grid;
+    place-items: center;
+    background-color: var(--color-bg-default);
+    color: var(--color-text-subtle);
+  }
+
+  .portrait-editorial__credit {
+    font-size: var(--font-size-small);
+    overflow-wrap: anywhere;
+  }
+
+  .portrait-editorial__credit a,
+  .portrait-editorial__sources a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control-min);
+    color: var(--color-text-brand);
+  }
+
+  .portrait-editorial__texte {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--layout-main-gap);
+  }
+
+  .portrait-editorial__description {
+    max-inline-size: 42ch;
+    margin: var(--accueil-content-margin);
+    font-size: var(--font-size-card-title);
+    line-height: var(--line-height-body);
+  }
+
+  .portrait-editorial__sources {
+    display: grid;
+    gap: var(--accueil-filter-gap);
+    margin: var(--accueil-content-margin);
+    padding: var(--accueil-content-margin);
+    list-style: none;
+  }
+</style>
