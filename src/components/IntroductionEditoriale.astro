@@ -119,12 +119,17 @@ const urlBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
     background-color: var(--color-bg-subtle);
   }
 
-  .introduction-editoriale__figure img,
   .introduction-editoriale__indisponible {
     display: block;
     inline-size: 100%;
     max-block-size: var(--detail-portrait-max-block-size);
-    object-fit: cover;
+  }
+
+  .introduction-editoriale__figure img {
+    inline-size: auto;
+    max-inline-size: 100%;
+    justify-self: center;
+    object-fit: contain;
   }
 
   .introduction-editoriale__indisponible {

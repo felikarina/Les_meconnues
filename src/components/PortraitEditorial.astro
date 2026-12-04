@@ -122,11 +122,16 @@ const urlBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
     background-color: var(--color-bg-subtle);
   }
 
-  .portrait-editorial__visuel img,
   .portrait-editorial__indisponible {
     display: block;
     inline-size: 100%;
     max-block-size: var(--detail-portrait-max-block-size);
+  }
+
+  .portrait-editorial__visuel img {
+    inline-size: auto;
+    max-inline-size: 100%;
+    justify-self: center;
     object-fit: contain;
   }
 
