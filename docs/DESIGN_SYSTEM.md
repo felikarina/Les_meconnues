@@ -31,7 +31,7 @@ Un composant ne référence jamais directement `--primitive-*`. Pour modifier l'
 | `--primitive-space-0` | `0` | Absence d'espacement |
 | `--primitive-space-1` à `--primitive-space-24` | `0.25rem` à `6rem` | Échelle d'espacement (1, 2, 4, 6, 8, 12, 16, 24) |
 | `--primitive-font-family-base` | `"Atkinson Hyperlegible", system-ui, sans-serif` | Famille de police |
-| `--primitive-font-size-100`, `--primitive-font-size-200` | `0.875rem`, `1rem` | Échelle de tailles |
+| `--primitive-font-size-100`, `--primitive-font-size-200`, `--primitive-font-size-300` | `0.875rem`, `1rem`, `1.25rem` | Échelle de tailles |
 | `--primitive-line-height-body` | `1.5` | Hauteur de ligne |
 | `--primitive-font-weight-semibold` | `600` | Graisse semi-grasse |
 | `--primitive-radius-md`, `--primitive-radius-lg` | `8px`, `16px` | Échelle de rayons |
@@ -40,7 +40,7 @@ Un composant ne référence jamais directement `--primitive-*`. Pour modifier l'
 | `--primitive-duration-base` | `250ms` | Durée |
 | `--primitive-shadow-raised` | `0 4px 16px rgb(23 26 33 / 0.12)` | Ombre |
 | `--primitive-size-control-min` | `44px` | Taille minimale |
-| `--primitive-size-card-image-inline`, `--primitive-size-card-image-block` | `6rem`, `7.5rem` | Dimensions du portrait de carte |
+| `--primitive-size-card-image-inline`, `--primitive-size-card-image-block`, `--primitive-size-card-min-inline` | `6rem`, `7.5rem`, `18rem` | Dimensions du portrait et largeur minimale de carte |
 | `--primitive-opacity-disabled` | `0.6` | Opacité |
 
 La police « Atkinson Hyperlegible » n'est utilisée que si elle est disponible sur l'appareil ; aucune police distante n'est téléchargée.
@@ -64,6 +64,7 @@ La police « Atkinson Hyperlegible » n'est utilisée que si elle est disponible
 | `--color-border-focus` | `--primitive-color-green-700` | Focus visible (plus de 5:1 sur blanc) |
 | `--color-border-danger` | `--primitive-color-red-700` | Bordure d'erreur |
 | `--font-family-body`, `--font-size-body`, `--line-height-body` | Primitives typographiques correspondantes | Texte courant |
+| `--font-size-card-title` | `--primitive-font-size-300` | Titre éditorial d’une carte |
 | `--font-size-small`, `--font-weight-emphasis` | Primitives typographiques correspondantes | Petit texte et emphase |
 | `--radius-control`, `--radius-card` | Primitives de rayon correspondantes | Contrôles et cartes |
 | `--focus-ring-width`, `--focus-ring-offset` | Primitives de focus correspondantes | Focus clavier |
