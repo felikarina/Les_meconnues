@@ -27,7 +27,6 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     <title>{titrePage}</title>
   </head>
   <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="page">
       <NavigationSite baseUrl={baseUrl} />
       <p class="page__stockage" id="stockage-indisponible" hidden>
@@ -49,17 +48,6 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 </html>
 
 <style>
-  .skip-link {
-    display: inline-block;
-    align-content: center;
-    min-block-size: var(--size-control-min);
-    margin: var(--layout-skip-link-margin);
-    padding: var(--layout-skip-link-padding);
-    box-sizing: border-box;
-    color: var(--color-text-default);
-    background-color: var(--color-bg-subtle);
-  }
-
   .page {
     display: grid;
     gap: var(--layout-page-gap);

@@ -38,7 +38,7 @@ les-meconnues/
 │   ├── data/
 │   │   └── femmes.json        liste de référence (RD-06)
 │   ├── layouts/
-│   │   └── BaseLayout.astro   head commun, h1 unique, skip link
+│   │   └── BaseLayout.astro   head commun, h1 unique
 │   ├── components/
 │   │   ├── CarteFemme.astro   une fiche dans la liste
 │   │   └── CarteFemme.stories.js

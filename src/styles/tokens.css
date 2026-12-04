@@ -87,8 +87,6 @@
 
 :root {
   /* Component tokens: the styling API used by each component. */
-  --layout-skip-link-margin: var(--primitive-space-2) var(--primitive-space-4);
-  --layout-skip-link-padding: var(--primitive-space-2) var(--primitive-space-4);
   --layout-page-gap: var(--primitive-space-8);
   --layout-page-padding: var(--primitive-space-4);
   --layout-body-margin: var(--primitive-space-0);
