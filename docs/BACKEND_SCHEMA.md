@@ -70,9 +70,13 @@ Les fiches du JSON peuvent contenir un objet `image` optionnel. Ses images sont 
 
 Les images de référence sont optimisées et servies localement ; aucune image distante n'est chargée à l'affichage. Une fiche sans image utilise un état de remplacement explicite. Les propositions locales ne sont pas concernées et conservent le schéma RD-06.
 
+### 1.4 Détail d'une proposition locale
+
+La route statique `/proposition/` accepte un identifiant dans le paramètre `id`. Le navigateur cherche une proposition correspondante dans `les-meconnues:propositions:v1` et affiche son détail. Cette page ne copie ni ne transmet les données ; sans la proposition dans le stockage local courant, elle affiche un message d'indisponibilité. Le lien n'est donc pas partageable entre navigateurs.
+
 ## 2. Règles d'accès au stockage
 
-- Toute lecture et toute écriture du `localStorage` passent par un `try/catch` : s'il est indisponible, les favoris fonctionnent en mémoire et le formulaire garde la proposition temporaire dans la page courante, en le signalant (EX-04, EX-05, TRD ADR-002). Cette proposition temporaire ne peut pas survivre à une navigation ou à un rechargement sans moyen de stockage persistant.
+- Toute lecture et toute écriture du `localStorage` passent par un `try/catch` : s'il est indisponible, les favoris fonctionnent en mémoire et le formulaire garde la proposition temporaire dans la page courante, en le signalant (EX-04, EX-05, TRD ADR-002). Cette proposition temporaire ne peut pas survivre à une navigation ou à un rechargement sans moyen de stockage persistant et ne peut pas ouvrir son détail local.
 - Une valeur illisible ou non conforme au schéma (pas un tableau, champ obligatoire manquant) est ignorée : on repart d'une liste vide pour cette clé, sans planter.
 - Les catégories proposées proviennent des valeurs distinctes de `categorie` présentes dans le JSON de référence (RD-02).
 - À l'affichage, les propositions sont fusionnées avec le JSON de référence : les propositions sont en tête, de la plus récente à la plus ancienne, puis viennent les fiches du JSON de référence dans leur ordre d'origine ; les noms en doublon sont exclus (RM-02, RD-05).

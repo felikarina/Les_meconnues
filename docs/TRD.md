@@ -59,7 +59,7 @@ les-meconnues/
 └── docs/                      PRD, TRD, BACKEND_SCHEMA.md
 ```
 
-- Le site est généré statiquement par Astro ; les pages de détail sont créées au build depuis `femmes.json` (EX-03). Le filtrage (EX-02), les favoris (EX-04) et les propositions (EX-05) sont gérés dans le navigateur par du JS natif au chargement de la page. Le navigateur charge les ressources statiques hébergées, mais aucune donnée saisie ou stockée localement n'est envoyée à un serveur.
+- Le site est généré statiquement par Astro ; les pages de détail des fiches de référence sont créées au build depuis `femmes.json` (EX-03). Le détail des propositions locales est rendu côté client depuis le `localStorage` sur une route statique commune (TRD ADR-012). Le filtrage (EX-02), les favoris (EX-04) et les propositions (EX-05) sont gérés dans le navigateur par du JS natif au chargement de la page. Le navigateur charge les ressources statiques hébergées, mais aucune donnée saisie ou stockée localement n'est envoyée à un serveur.
 - Un composant d'affichage n'a pas le droit d'écrire dans le `localStorage` ni de manipuler les données : il reçoit des données en props et délègue aux scripts de `src/scripts/`. Les écritures passent uniquement par `favoris.js` et `proposition.js`.
 
 ## 4. Conventions
@@ -79,7 +79,7 @@ les-meconnues/
 - **Contexte** : EX-03 exige une page de détail par femme, avec une adresse partageable et des métadonnées propres ; la liste de référence est un JSON.
 - **Décision** : utiliser Astro pour générer statiquement `femme/[id].astro` depuis le JSON, avec `getStaticPaths`.
 - **Alternatives écartées** : une seule page avec routage par fragment (`#/femme/x`), plus simple mais des URLs moins propres et un référencement faible ; un SPA (React, Vue), inutilement lourd pour un site de lecture.
-- **Conséquences** : chaque fiche a une vraie URL, un `title` et une meta description au build ; en revanche les propositions locales (EX-05) n'ont pas de page de détail générée, elles restent dans la liste côté client.
+- **Conséquences** : chaque fiche de référence a une vraie URL, un `title` et une meta description au build ; les propositions locales (EX-05) n'ont pas de page individuelle générée et utilisent la route statique commune de l'ADR-012.
 
 ### ADR-002 · État utilisateur dans le `localStorage`
 
@@ -152,6 +152,13 @@ les-meconnues/
 - **Décision** : centraliser les métadonnées communes dans `BaseLayout.astro`, avec titre, description, URL canonique, Open Graph, robots et JSON-LD configurables par page. Les fiches de détail utilisent `Person` et `BreadcrumbList` ; l'accueil utilise `CollectionPage` avec un `ItemList` ; les pages utilitaires utilisent `WebPage`.
 - **Alternatives écartées** : duplications de balises dans chaque page, moins fiables lors des évolutions ; données structurées absentes, moins lisibles pour les moteurs et les systèmes de réponse.
 - **Conséquences** : chaque document statique possède des métadonnées propres au build, sans dépendance externe ni donnée dynamique.
+
+### ADR-012 · Détail client des propositions locales
+
+- **Contexte** : EX-03 et EX-05 demandent que les propositions affichées comme les fiches de référence puissent être découvertes, mais les propositions n'existent que dans le `localStorage` et ne sont pas connues au build Astro.
+- **Décision** : ajouter une page statique commune `/proposition/` qui charge la proposition depuis `les-meconnues:propositions:v1` selon le paramètre `id`. Les cartes ouvrent cette route ; les champs affichés et les métadonnées visibles sont mis à jour avec des API DOM sûres. La page est exclue de l'indexation.
+- **Alternatives écartées** : créer une route Astro par proposition, impossible à partir des données privées au build ; lier vers `/femme/[id]/`, qui ne serait pas générée et aboutirait à une page 404.
+- **Conséquences** : le détail fonctionne dans le navigateur qui possède la proposition et après rechargement ; le lien ne partage pas les données avec d'autres navigateurs. Si la proposition est absente, la page affiche un message explicite. Aucun serveur ni transfert de données n'est ajouté.
 
 ## 6. Sécurité
 

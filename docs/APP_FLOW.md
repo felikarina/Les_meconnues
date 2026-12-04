@@ -8,9 +8,10 @@
 | --- | --- | --- | --- |
 | `/` | Liste des femmes (accueil) | Public | EX-01, EX-02, EX-04, EX-06 |
 | `/femme/[id]/` | Détail d'une femme | Public | EX-03, EX-04 |
+| `/proposition/?id=[id]` | Détail d'une proposition locale | Public, navigateur d'origine | EX-03, EX-04, EX-05 |
 | `/proposer/` | Proposer une femme | Public | EX-05 |
 
-> Sur GitHub Pages, les routes sont préfixées par le nom du dépôt (`base` configuré dans `astro.config.mjs`, TRD ADR-004). Les pages de détail sont générées au build depuis `femmes.json` (TRD ADR-001) ; les propositions locales n'ont pas de route dédiée et ne sont donc pas des liens vers une page de détail.
+> Sur GitHub Pages, les routes sont préfixées par le nom du dépôt (`base` configuré dans `astro.config.mjs`, TRD ADR-004). Les fiches de référence ont une page de détail générée au build depuis `femmes.json` (TRD ADR-001). Les propositions locales utilisent une page statique commune qui retrouve leur contenu dans le `localStorage` à partir de l'identifiant de l'URL ; leur lien ne fonctionne donc que dans le navigateur qui les a enregistrées (TRD ADR-012).
 
 ## 2. Parcours principaux
 
@@ -27,7 +28,8 @@
 1. Elle ouvre « Proposer » depuis l'accueil.
 2. Elle remplit nom, catégorie et portrait, puis valide.
 3. La validation nettoie les espaces du nom et du portrait, vérifie les limites, la catégorie autorisée et l'absence de doublon (RD-01 à RD-05).
-4. La proposition apparaît en tête de la liste de l'accueil sans lien de détail, et reste après un rechargement (RM-02).
+4. La proposition apparaît en tête de la liste de l'accueil, avec une carte et un bouton favori cohérents avec les fiches de référence.
+5. « Découvrir le portrait » ouvre le détail de la proposition ; il reste disponible après rechargement dans le même navigateur (RM-02, EX-03, EX-04).
 
 ## 3. Écrans
 
@@ -37,14 +39,14 @@
 - **Zones, dans l'ordre de lecture** :
   1. En-tête : `h1` « Les méconnues », sous-titre « Des femmes qu'on a oublié de raconter », compteur de favoris (EX-04).
   2. Filtres : recherche texte par nom (`nom` dans le JSON), sélection d'une catégorie présente dans le JSON de référence, case « Afficher uniquement les favoris », bouton « Réinitialiser » (EX-02, EX-04).
-  3. Liste des femmes : les fiches du JSON de référence sont des cartes cliquables vers le détail ; les propositions locales sont affichées sans lien de détail. Chaque carte place le nom, la catégorie et la période en haut à gauche, un portrait local en haut à droite, puis le texte du portrait et ses sources. Si aucun portrait libre fiable n'existe, un emplacement indique qu'il est indisponible. Les liens de source et de crédit s'ouvrent dans un nouvel onglet. Toutes les fiches affichent catégorie et période si elle existe, et portent leur bouton favori (EX-04).
+  3. Liste des femmes : les fiches du JSON de référence sont des cartes cliquables vers le détail ; les propositions locales reprennent la même carte et ouvrent leur détail par le bouton « Découvrir le portrait ». Chaque carte place le nom, la catégorie et la période en haut à gauche, un portrait local en haut à droite, puis le texte du portrait et ses sources. Si aucun portrait libre fiable n'existe, un emplacement indique qu'il est indisponible. Les liens de source et de crédit s'ouvrent dans un nouvel onglet. Toutes les fiches affichent catégorie et période si elle existe, et portent leur bouton favori (EX-04).
   4. Lien « Proposer une femme oubliée » vers `/proposer/` (EX-05).
   5. Zone de messages `role="status"`, partagée par toutes les actions.
 
 | Action | Résultat |
 | --- | --- |
 | Clic sur une fiche du JSON de référence | Navigation vers `/femme/[id]/` (EX-03) |
-| Proposition locale | Affichage dans la liste sans navigation vers une page de détail (EX-05) |
+| Clic sur « Découvrir le portrait » d'une proposition locale | Navigation vers `/proposition/?id=[id]` ; le détail est chargé depuis le stockage local du navigateur (EX-03, EX-05) |
 | Recherche texte ou changement de catégorie | Liste filtrée en combinant les deux critères (RM-04, RM-05), message « X femmes affichées » annoncé aux lecteurs d'écran |
 | Activation de « Afficher uniquement les favoris » | La liste combine ce critère avec la recherche et la catégorie ; les fiches non favorites sont masquées |
 | Retrait du dernier favori pendant le filtre actif | La liste affiche aucune correspondance et le message dédié est annoncé |
@@ -87,6 +89,8 @@
 
 - Le fil d'Ariane est balisé (`aria-label="Fil d'Ariane"`), la page courante en `aria-current="page"`.
 - Un seul `h1` par page, le nom de la femme.
+
+La page `/proposition/?id=[id]` présente les propositions locales avec la même composition. La route est une page statique commune : le navigateur lit la proposition dans son `localStorage`, met à jour le titre et la description de la page, et affiche un message explicite si l'identifiant est absent ou si la donnée n'est plus disponible. Comme la donnée ne quitte pas le navigateur, le lien ne permet pas de partager le contenu avec une autre personne ou un autre navigateur.
 
 ### 3.3 Proposer une femme
 

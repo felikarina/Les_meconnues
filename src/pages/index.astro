@@ -8,6 +8,13 @@ import femmes from '../data/femmes.json';
 
 const categories = [...new Set(femmes.map((femme) => femme.categorie))]
   .sort((a, b) => a.localeCompare(b, 'fr'));
+const femmeModeleProposition = {
+  id: 'proposition-modele',
+  nom: 'Proposition modèle',
+  categorie: categories[0] ?? '',
+  portrait: 'Portrait modèle.',
+  periode: 'Période modèle',
+};
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -69,6 +76,9 @@ const donneesStructurees = {
             </li>
           ))}
         </ul>
+        <template id="modele-carte-proposition" data-base-url={baseUrl}>
+          <CarteFemme femme={femmeModeleProposition} lienDetail />
+        </template>
         </>
       )
     }
@@ -118,62 +128,5 @@ const donneesStructurees = {
     margin-block: var(--accueil-list-margin-block);
     padding-inline-start: var(--accueil-list-indent);
     list-style: none;
-  }
-
-  :global(.proposition-locale) {
-    display: grid;
-    align-content: start;
-    gap: var(--carte-femme-gap);
-    padding: var(--carte-femme-padding);
-    border: var(--carte-femme-border-width) solid var(--carte-femme-border-color);
-    border-radius: var(--carte-femme-radius);
-    background-color: var(--carte-femme-background);
-    block-size: 100%;
-    box-sizing: border-box;
-  }
-
-  :global(.proposition-locale__titre),
-  :global(.proposition-locale__portrait) {
-    margin: var(--carte-femme-content-margin);
-  }
-
-  :global(.proposition-locale__titre) {
-    color: var(--carte-femme-title-color);
-    font-size: var(--carte-femme-title-size);
-  }
-
-  :global(.proposition-locale__portrait) {
-    color: var(--carte-femme-portrait-color);
-  }
-
-  :global(.proposition-locale__titre) {
-    font-size: var(--carte-femme-title-size);
-  }
-
-  :global(.proposition-locale__categorie),
-  :global(.proposition-locale__periode) {
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    inline-size: max-content;
-    max-inline-size: 100%;
-    box-sizing: border-box;
-    padding: var(--carte-femme-metadata-gap) var(--accueil-filter-control-padding-inline);
-    border: var(--border-width-default) solid var(--color-border-default);
-    border-radius: var(--radius-card);
-    background-color: var(--badge-editorial-categorie-background);
-    color: var(--badge-editorial-categorie-color);
-    font-size: var(--font-size-small);
-    overflow-wrap: anywhere;
-  }
-
-  :global(.proposition-locale__categorie) {
-    border-color: var(--badge-editorial-categorie-background);
-    font-weight: var(--font-weight-emphasis);
-  }
-
-  :global(.proposition-locale__periode) {
-    background-color: var(--badge-editorial-periode-background);
-    color: var(--badge-editorial-periode-color);
   }
 </style>

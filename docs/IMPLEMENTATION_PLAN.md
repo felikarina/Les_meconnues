@@ -25,6 +25,7 @@
 | L2.1 | 2 | Responsive 320 à 1440 px, zones tactiles 44 px | EX-06 | Terminé |
 | L2.2 | 2 | Audit RGAA, tests Vitest des modules, audit Lighthouse | PRD §6, §7 | Terminé |
 | L2.3 | 2 | Identité éditoriale des écrans et composants Astro réutilisables documentés dans Storybook | EX-01 à EX-06 | Terminé |
+| L2.4 | 2 | Rendu des propositions avec `CarteFemme` et page statique de détail chargée depuis le stockage local | EX-03, EX-04, EX-05, TRD ADR-012 | Terminé |
 | L3.1 | 3 | Workflow GitHub Actions, publication, vérification des URLs sur Pages, ajout de l'adresse publique au README | EX-07, TRD ADR-004 | Terminé |
 | L3.2 | 3 | SEO et GEO : HTML sémantique, titre et description propres à chaque page, URL canonique, Open Graph et JSON-LD selon le thème biographique | EX-03, RGAA §6 | Terminé |
 

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortraitEditorial from '../../components/PortraitEditorial.astro';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const femmeModeleProposition = {
+  id: 'proposition-modele',
+  nom: 'Proposition modèle',
+  categorie: 'Catégorie modèle',
+  portrait: 'Portrait modèle.',
+  periode: 'Période modèle',
+};
+---
+
+<BaseLayout
+  titre="Portrait proposé"
+  titrePage="Portrait proposé · Les méconnues"
+  description="Consultez le portrait d’une femme proposée dans Les méconnues."
+  robots="noindex, follow"
+  openGraphType="article"
+>
+  <nav class="fil-ariane" slot="avant-titre" aria-label="Fil d'Ariane">
+    <ol class="fil-ariane__liste">
+      <li><a href={baseUrl}>Accueil</a></li>
+      <li id="fil-ariane-proposition" aria-current="page">Portrait proposé</li>
+    </ol>
+  </nav>
+
+  <p id="statut-proposition-detail" role="status" aria-live="polite">
+    Chargement du portrait proposé…
+  </p>
+  <div id="portrait-proposition"></div>
+  <template id="modele-portrait-proposition">
+    <PortraitEditorial femme={femmeModeleProposition} baseUrl={baseUrl} />
+  </template>
+  <script>
+    import '../../scripts/detail-proposition.js';
+  </script>
+</BaseLayout>
+
+<style>
+  .fil-ariane__liste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--accueil-list-gap);
+    margin: var(--accueil-content-margin);
+    padding: var(--accueil-content-margin);
+    list-style: none;
+  }
+
+  .fil-ariane__liste a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control-min);
+    color: var(--color-text-brand);
+  }
+</style>
