@@ -49,7 +49,7 @@ Exemple :
     "nom": "Alice Guy",
     "categorie": "Arts",
     "portrait": "Pionnière du cinéma, première réalisatrice de l'histoire du film narratif.",
-    "periode": "1873-1968",
+    "periode": "1873 - 1968",
     "creeLe": "2026-11-27T14:32:00.000Z"
   }
 ]

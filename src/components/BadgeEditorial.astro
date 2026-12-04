@@ -15,24 +15,23 @@ const { libelle, variante = 'categorie' } = Astro.props;
   .badge-editorial {
     display: inline-flex;
     align-items: center;
-    min-block-size: var(--size-control-min);
     box-sizing: border-box;
-    padding-inline: var(--accueil-filter-gap);
+    padding: var(--carte-femme-metadata-gap) var(--accueil-filter-control-padding-inline);
     border: var(--border-width-default) solid var(--color-border-default);
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-card);
     font-size: var(--font-size-small);
     line-height: var(--line-height-body);
   }
 
   .badge-editorial--categorie {
-    border-color: var(--color-border-strong);
-    background-color: var(--color-bg-subtle);
-    color: var(--color-text-brand);
+    border-color: var(--badge-editorial-categorie-background);
+    background-color: var(--badge-editorial-categorie-background);
+    color: var(--badge-editorial-categorie-color);
     font-weight: var(--font-weight-emphasis);
   }
 
   .badge-editorial--periode {
-    background-color: var(--color-bg-default);
-    color: var(--color-text-subtle);
+    background-color: var(--badge-editorial-periode-background);
+    color: var(--badge-editorial-periode-color);
   }
 </style>

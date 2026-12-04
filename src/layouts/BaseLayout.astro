@@ -27,14 +27,39 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     <title>{titrePage}</title>
   </head>
   <body>
+    <svg
+      class="page__motif"
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 960 840"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <g id="symbole-feminin" fill="none">
+          <circle cx="0" cy="0" r="18" />
+          <path d="M0 18v38m-13-13h26" />
+        </g>
+        <pattern id="page-motif" width="320" height="280" patternUnits="userSpaceOnUse">
+          <g class="page__motif-violet">
+            <use href="#symbole-feminin" transform="translate(60 56) scale(.65)" />
+            <use href="#symbole-feminin" transform="translate(198 210) scale(1.15)" />
+          </g>
+          <g class="page__motif-vert">
+            <use href="#symbole-feminin" transform="translate(238 68) scale(.85)" />
+            <use href="#symbole-feminin" transform="translate(80 208) scale(1.25)" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#page-motif)" />
+    </svg>
     <div class="page">
       <NavigationSite baseUrl={baseUrl} />
-      <p class="page__stockage" id="stockage-indisponible" hidden>
+      <p class="page__stockage surface-lecture" id="stockage-indisponible" hidden>
         Le stockage est indisponible : les favoris et propositions ne seront pas conservés après cette session.
       </p>
-      <p class="page__statut" id="statut-favoris" role="status" aria-live="polite"></p>
+      <p class="page__statut surface-lecture" id="statut-favoris" role="status" aria-live="polite"></p>
       <main class="page__main" id="contenu">
-        <div class="page__titre">
+        <div class="page__titre surface-lecture">
           <slot name="avant-titre" />
           <h1>{titre}</h1>
         </div>
@@ -48,7 +73,35 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 </html>
 
 <style>
+  .page__motif {
+    position: fixed;
+    inset: var(--layout-body-margin);
+    z-index: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+    opacity: var(--layout-background-motif-opacity);
+  }
+
+  .page__motif-violet,
+  .page__motif-vert {
+    fill: none;
+    stroke-width: var(--layout-background-motif-stroke-width);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .page__motif-violet {
+    stroke: var(--color-text-brand);
+  }
+
+  .page__motif-vert {
+    stroke: var(--color-text-success);
+  }
+
   .page {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: var(--layout-page-gap);
     width: 100%;

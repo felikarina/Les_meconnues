@@ -26,6 +26,7 @@ Un composant ne référence jamais directement `--primitive-*`. Pour modifier l'
 | `--primitive-color-neutral-200` | `#e4e4ea` | Bordure claire |
 | `--primitive-color-neutral-700` | `#3f4451` | Texte secondaire |
 | `--primitive-color-neutral-900` | `#171a21` | Texte principal |
+| `--primitive-color-green-50` | `#f1f8f2` | Fond clair des dates |
 | `--primitive-color-green-700` | `#15803d` | Vert foncé |
 | `--primitive-color-red-700` | `#c62828` | Rouge |
 | `--primitive-space-0` | `0` | Absence d'espacement |
@@ -62,7 +63,7 @@ La police « Atkinson Hyperlegible » n'est utilisée que si elle est disponible
 | `--color-bg-danger` | `--primitive-color-red-700` | Fond d'erreur |
 | `--color-border-default` | `--primitive-color-neutral-200` | Bordure courante |
 | `--color-border-strong` | `--primitive-color-brand-600` | Bordure importante |
-| `--color-border-focus` | `--primitive-color-green-700` | Focus visible (plus de 5:1 sur blanc) |
+| `--color-border-focus` | `--primitive-color-brand-600` | Focus visible |
 | `--color-border-danger` | `--primitive-color-red-700` | Bordure d'erreur |
 | `--font-family-body`, `--font-size-body`, `--line-height-body` | Primitives typographiques correspondantes | Texte courant |
 | `--font-size-card-title` | `--primitive-font-size-300` | Titre éditorial d’une carte |
@@ -81,8 +82,9 @@ Les thèmes futurs redéfiniront les tokens sémantiques, sans modifier les comp
 
 | Préfixe | Composant | API de personnalisation |
 | --- | --- | --- |
-| `--layout-*` | `BaseLayout.astro` | Marges, espacements, bordure d'en-tête et identité du site |
+| `--layout-*` | `BaseLayout.astro` | Marges, espacements, motif d'arrière-plan, intensité et épaisseur du trait, bordure d'en-tête et identité du site |
 | `--accueil-*` | `pages/index.astro` | Espacements de section et de liste |
+| `--badge-editorial-*` | `BadgeEditorial.astro` | Fonds et couleurs des variantes catégorie et période |
 | `--carte-femme-*` | `CarteFemme.astro` | Espacement, fond, bordure, rayon, ombre, couleurs et dimensions du portrait |
 
 Les styles de ces composants ne consomment que les tokens sémantiques et de composant ; les primitives ne servent qu'à définir ces API.
@@ -106,6 +108,7 @@ Chaque composant visuel possède des stories dans `src/components/*.stories.js`.
 ## 3. Règles d'usage
 
 - Ne jamais utiliser de valeur visuelle en dur dans un composant.
+- Utiliser `.surface-lecture` pour placer les blocs de texte sur un fond uni opaque et préserver leur lisibilité sur le motif d'arrière-plan.
 - Un composant ne consomme jamais une primitive ; il utilise un token sémantique ou de composant.
 - Les primitives sont référencées uniquement par les définitions de tokens.
 - Réutiliser les composants existants avant d'en créer de nouveaux.

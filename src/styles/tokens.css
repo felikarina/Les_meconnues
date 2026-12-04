@@ -8,7 +8,8 @@
   --primitive-color-neutral-200: #e4e4ea;
   --primitive-color-neutral-700: #3f4451;
   --primitive-color-neutral-900: #171a21;
-  --primitive-color-green-700: #15803d;
+  --primitive-color-green-50: #b4f5be;
+  --primitive-color-green-700: #37a360;
   --primitive-color-red-700: #c62828;
 
   --primitive-space-0: 0;
@@ -62,7 +63,7 @@
   --color-bg-danger: var(--primitive-color-red-700);
   --color-border-default: var(--primitive-color-neutral-200);
   --color-border-strong: var(--primitive-color-brand-600);
-  --color-border-focus: var(--primitive-color-green-700);
+  --color-border-focus: var(--primitive-color-brand-600);
   --color-border-danger: var(--primitive-color-red-700);
 
   --font-family-body: var(--primitive-font-family-base);
@@ -90,6 +91,8 @@
   --layout-page-gap: var(--primitive-space-8);
   --layout-page-padding: var(--primitive-space-4);
   --layout-body-margin: var(--primitive-space-0);
+  --layout-background-motif-opacity: 0.14;
+  --layout-background-motif-stroke-width: calc(var(--border-width-default) * 2);
   --layout-page-max-inline-size: var(--primitive-size-page-max-inline);
   --layout-page-title-size: var(--font-size-page-title);
   --layout-section-title-size: var(--font-size-section-title);
@@ -110,6 +113,11 @@
   --accueil-filter-gap: var(--primitive-space-1);
   --accueil-filter-control-padding-inline: var(--primitive-space-4);
   --accueil-content-margin: var(--primitive-space-0);
+
+  --badge-editorial-categorie-background: var(--primitive-color-green-700);
+  --badge-editorial-categorie-color: var(--color-text-default);
+  --badge-editorial-periode-background: var(--primitive-color-green-50);
+  --badge-editorial-periode-color: var(--color-text-default);
 
   --carte-femme-gap: var(--primitive-space-2);
   --carte-femme-padding: var(--primitive-space-4);

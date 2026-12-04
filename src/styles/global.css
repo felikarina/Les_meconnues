@@ -2,7 +2,7 @@
 
 :root {
   color: var(--color-text-default);
-  background-color: var(--color-bg-default);
+  background-color: var(--color-bg-subtle);
   font-family: var(--font-family-body);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
@@ -10,6 +10,18 @@
 
 body {
   margin: var(--layout-body-margin);
+}
+
+.surface-lecture {
+  box-sizing: border-box;
+  padding: var(--layout-page-padding);
+  border-radius: var(--radius-card);
+  background-color: var(--color-bg-default);
+}
+
+.surface-lecture:empty {
+  padding: 0;
+  border-radius: 0;
 }
 
 img,
