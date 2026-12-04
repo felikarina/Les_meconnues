@@ -81,7 +81,7 @@ Les thèmes futurs redéfiniront les tokens sémantiques, sans modifier les comp
 
 | Préfixe | Composant | API de personnalisation |
 | --- | --- | --- |
-| `--layout-*` | `BaseLayout.astro` | Espacements, bordure d'en-tête et identité du site |
+| `--layout-*` | `BaseLayout.astro` | Marges, espacements, bordure d'en-tête et identité du site |
 | `--accueil-*` | `pages/index.astro` | Espacements de section et de liste |
 | `--carte-femme-*` | `CarteFemme.astro` | Espacement, fond, bordure, rayon, ombre, couleurs et dimensions du portrait |
 

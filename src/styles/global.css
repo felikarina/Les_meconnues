@@ -8,6 +8,15 @@
   line-height: var(--line-height-body);
 }
 
+body {
+  margin: var(--layout-body-margin);
+}
+
+img,
+svg {
+  max-inline-size: 100%;
+}
+
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-border-focus);
   outline-offset: var(--focus-ring-offset);
