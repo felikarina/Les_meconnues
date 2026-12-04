@@ -18,7 +18,7 @@
 | L0.1 | 0 | Initialiser le projet Astro, configurer `site` et `base`, mettre en place `tokens.css` et `global.css`, écrire `femmes.json` (10 à 20 fiches) et le README initial (commandes et présentation, sans adresse publique) | RD-06 | Terminé |
 | L0.2 | 0 | Créer `BaseLayout.astro` (head commun, skip link, un seul `h1`) et les pages vides | — | Terminé |
 | L1.1 | 1 | Accueil : liste des femmes depuis le JSON, message si liste vide | EX-01, RM-01, RD-06 | À faire |
-| L1.2 | 1 | Filtres combinables (recherche + catégorie) et annonce du nombre de résultats | EX-02, RM-04, RM-05 | À faire |
+| L1.2 | 1 | Filtres combinables (recherche + catégorie) selon les stratégies de TRD ADR-009, avec annonce du nombre de résultats | EX-02, RM-04, RM-05, TRD ADR-009 | À faire |
 | L1.3 | 1 | Pages de détail générées au build (`getStaticPaths`), title et meta description | EX-03, TRD ADR-001 | À faire |
 | L1.4 | 1 | Favoris : boutons, compteur, persistance `localStorage` | EX-04, RM-03, TRD ADR-002 | À faire |
 | L1.5 | 1 | Formulaire de proposition, validation accessible, apparition et persistance | EX-05, RD-01 à RD-05 | À faire |
@@ -34,7 +34,7 @@ Un lot est terminé quand :
 
 - [ ] Tous les critères d'acceptation des exigences liées sont remplis
 - [ ] Les tests passent prévus pour le lot
-- [ ] Le skill d'audit RGAA ne signale aucune non-conformité bloquante
+- [ ] Après chaque lot, lancer `/audit-rgaa` sur les pages, composants et parcours concernés ; corriger les non-conformités bloquantes puis relancer le skill. Le skill est défini dans `.github/skills/audit-rgaa/SKILL.md` et ne modifie aucun fichier.
 - [ ] Aucune valeur en dur : uniquement des tokens
 - [ ] Aucune dépendance ajoutée sans justification
 - [ ] Les docs sont à jour (APP_FLOW, BACKEND_SCHEMA, ADR si nouvelle décision)

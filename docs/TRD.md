@@ -130,6 +130,13 @@ les-meconnues/
 - **Alternatives écartées** : charger les images depuis Wikimedia ou d'autres sites au runtime, ce qui ajouterait des requêtes externes et des dépendances réseau ; utiliser un portrait sans licence ou attribution vérifiable.
 - **Conséquences** : les images ne nécessitent aucune API externe. Les cartes sans portrait affichent un état de remplacement accessible et explicite.
 
+### ADR-009 · Pattern Strategy pour les filtres
+
+- **Contexte** : EX-02, RM-04 et RM-05 exigent des filtres combinables par catégorie et par texte, avec une recherche insensible à la casse et aux accents. La logique doit pouvoir accueillir d'autres critères sans devenir un prédicat monolithique.
+- **Décision** : dans `src/scripts/filtres.js`, représenter chaque critère par une fonction stratégie de même interface. Appliquer les stratégies actives en combinaison ET : une fiche est retenue si elle satisfait chaque critère actif. La stratégie de recherche normalise la casse et les accents.
+- **Alternatives écartées** : un prédicat unique rempli de conditions, moins facile à étendre et à tester ; une hiérarchie de classes, inutile pour ces stratégies en JavaScript natif.
+- **Conséquences** : chaque critère peut être testé séparément et la composition doit vérifier la combinaison ET. Ajouter un critère revient à ajouter sa stratégie et à l'activer dans la composition, sans dépendance supplémentaire.
+
 ## 6. Sécurité
 
 - Aucun secret : le projet n'en a pas, tout est statique et côté client.
