@@ -24,6 +24,7 @@
   --primitive-font-family-base: "Atkinson Hyperlegible", system-ui, sans-serif;
   --primitive-font-size-100: 0.875rem;
   --primitive-font-size-200: 1rem;
+  --primitive-font-size-300: 1.25rem;
   --primitive-line-height-body: 1.5;
   --primitive-font-weight-semibold: 600;
 
@@ -37,6 +38,7 @@
   --primitive-size-control-min: 44px;
   --primitive-size-card-image-inline: 6rem;
   --primitive-size-card-image-block: 7.5rem;
+  --primitive-size-card-min-inline: 18rem;
   --primitive-opacity-disabled: 0.6;
 }
 
@@ -60,6 +62,7 @@
   --font-family-body: var(--primitive-font-family-base);
   --font-size-small: var(--primitive-font-size-100);
   --font-size-body: var(--primitive-font-size-200);
+  --font-size-card-title: var(--primitive-font-size-300);
   --line-height-body: var(--primitive-line-height-body);
   --font-weight-emphasis: var(--primitive-font-weight-semibold);
 
@@ -91,6 +94,10 @@
   --accueil-list-gap: var(--primitive-space-4);
   --accueil-list-margin-block: var(--primitive-space-4);
   --accueil-list-indent: var(--primitive-space-4);
+  --accueil-card-min-inline-size: var(--primitive-size-card-min-inline);
+  --accueil-filter-gap: var(--primitive-space-1);
+  --accueil-filter-control-padding-inline: var(--primitive-space-4);
+  --accueil-content-margin: var(--primitive-space-0);
 
   --carte-femme-gap: var(--primitive-space-2);
   --carte-femme-padding: var(--primitive-space-4);
@@ -100,6 +107,7 @@
   --carte-femme-background: var(--color-bg-default);
   --carte-femme-shadow: var(--shadow-card-raised);
   --carte-femme-title-color: var(--color-text-brand);
+  --carte-femme-title-size: var(--font-size-card-title);
   --carte-femme-category-color: var(--color-text-subtle);
   --carte-femme-category-weight: var(--font-weight-emphasis);
   --carte-femme-period-color: var(--color-text-subtle);

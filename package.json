@@ -10,12 +10,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "storybook": "storybook dev -p 6006"
+    "storybook": "storybook dev -p 6006",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@storybook-astro/framework": "^1.18.0",
     "@storybook/builder-vite": "^10.6.9",
     "astro": "7.4.13",
-    "storybook": "^10.6.9"
+    "storybook": "^10.6.9",
+    "vitest": "^4.1.0"
   }
 }

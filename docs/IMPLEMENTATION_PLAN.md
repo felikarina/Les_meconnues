@@ -17,8 +17,8 @@
 | --- | --- | --- | --- | --- |
 | L0.1 | 0 | Initialiser le projet Astro, configurer `site` et `base`, mettre en place `tokens.css` et `global.css`, écrire `femmes.json` (10 à 20 fiches) et le README initial (commandes et présentation, sans adresse publique) | RD-06 | Terminé |
 | L0.2 | 0 | Créer `BaseLayout.astro` (head commun, skip link, un seul `h1`) et les pages vides | — | Terminé |
-| L1.1 | 1 | Accueil : liste des femmes depuis le JSON, message si liste vide | EX-01, RM-01, RD-06 | À faire |
-| L1.2 | 1 | Filtres combinables (recherche + catégorie) selon les stratégies de TRD ADR-009, avec annonce du nombre de résultats | EX-02, RM-04, RM-05, TRD ADR-009 | À faire |
+| L1.1 | 1 | Accueil : liste des femmes depuis le JSON, message si liste vide | EX-01, RM-01, RD-06 | Terminé |
+| L1.2 | 1 | Filtres combinables (recherche + catégorie) selon les stratégies de TRD ADR-009, avec annonce du nombre de résultats | EX-02, RM-04, RM-05, TRD ADR-009 | Terminé |
 | L1.3 | 1 | Pages de détail générées au build (`getStaticPaths`), title et meta description | EX-03, TRD ADR-001 | À faire |
 | L1.4 | 1 | Favoris : boutons, compteur, persistance `localStorage` | EX-04, RM-03, TRD ADR-002 | À faire |
 | L1.5 | 1 | Formulaire de proposition, validation accessible, apparition et persistance | EX-05, RD-01 à RD-05 | À faire |

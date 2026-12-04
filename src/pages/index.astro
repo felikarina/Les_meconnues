@@ -6,32 +6,128 @@ import femmes from '../data/femmes.json';
 
 <BaseLayout titre="Les méconnues" titrePage="Les méconnues">
   <p>Des femmes qu'on a oublié de raconter.</p>
+  {femmes.length > 0 && (
+    <section class="accueil__filtres" aria-labelledby="titre-filtres">
+      <h2 id="titre-filtres">Filtrer</h2>
+      <form class="accueil__formulaire-filtres" id="filtres-femmes" role="search">
+        <div class="accueil__champ">
+          <label for="recherche-femme">Rechercher par nom</label>
+          <input
+            id="recherche-femme"
+            name="recherche"
+            type="search"
+            autocomplete="off"
+          />
+        </div>
+        <div class="accueil__champ">
+          <label for="categorie-femme">Catégorie</label>
+          <select id="categorie-femme" name="categorie">
+            <option value="">Toutes les catégories</option>
+            {[...new Set(femmes.map((femme) => femme.categorie))]
+              .sort((a, b) => a.localeCompare(b, 'fr'))
+              .map((categorie) => (
+                <option value={categorie}>{categorie}</option>
+              ))}
+          </select>
+        </div>
+        <button class="accueil__reinitialiser" type="reset">
+          Réinitialiser
+        </button>
+      </form>
+    </section>
+  )}
+  <p class="accueil__statut" id="statut-resultats" role="status" aria-live="polite">
+    {femmes.length > 0
+      ? `${femmes.length} ${femmes.length === 1 ? 'femme affichée' : 'femmes affichées'}`
+      : ''}
+  </p>
   <section class="accueil__liste" aria-labelledby="titre-femmes">
     <h2 id="titre-femmes">Les femmes</h2>
     {
       femmes.length === 0 ? (
         <p role="status">Aucune femme recensée pour l'instant.</p>
       ) : (
-        <ul class="liste-femmes">
+        <>
+        <p class="accueil__aucun-resultat" id="aucun-resultat" hidden>
+          Aucune femme ne correspond à cette recherche.
+        </p>
+        <ul class="liste-femmes" id="liste-femmes">
           {femmes.map((femme) => (
-            <li>
+            <li data-femme-nom={femme.nom} data-femme-categorie={femme.categorie}>
               <CarteFemme femme={femme} />
             </li>
           ))}
         </ul>
+        </>
       )
     }
   </section>
+  {femmes.length > 0 && (
+    <script>
+      import '../scripts/filtres.js';
+    </script>
+  )}
 </BaseLayout>
 
 <style>
+  .accueil__filtres,
+  .accueil__formulaire-filtres,
   .accueil__liste {
     display: grid;
     gap: var(--accueil-section-gap);
   }
 
+  .accueil__formulaire-filtres {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr));
+    align-items: end;
+  }
+
+  .accueil__champ {
+    display: grid;
+    gap: var(--accueil-filter-gap);
+  }
+
+  .accueil__champ input,
+  .accueil__champ select,
+  .accueil__reinitialiser {
+    min-block-size: var(--size-control-min);
+    box-sizing: border-box;
+    border: var(--border-width-default) solid var(--color-border-default);
+    border-radius: var(--radius-control);
+    background-color: var(--color-bg-default);
+    color: var(--color-text-default);
+    font: inherit;
+  }
+
+  .accueil__champ input,
+  .accueil__champ select {
+    padding-inline: var(--accueil-filter-control-padding-inline);
+  }
+
+  .accueil__reinitialiser {
+    padding-inline: var(--accueil-filter-control-padding-inline);
+    border-color: var(--color-border-strong);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-emphasis);
+    cursor: pointer;
+  }
+
+  .accueil__statut,
+  .accueil__aucun-resultat {
+    margin: var(--accueil-content-margin);
+  }
+
+  .accueil__aucun-resultat {
+    color: var(--color-text-subtle);
+  }
+
   .liste-femmes {
     display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr)
+    );
     gap: var(--accueil-list-gap);
     margin-block: var(--accueil-list-margin-block);
     padding-inline-start: var(--accueil-list-indent);
