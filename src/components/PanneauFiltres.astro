@@ -30,6 +30,15 @@ const { categories } = Astro.props;
       placeholder="Toutes les catégories"
       options={categories}
     />
+    <div class="panneau-filtres__favoris">
+      <input
+        id="favoris-femme"
+        name="favoris"
+        type="checkbox"
+        value="favoris"
+      />
+      <label for="favoris-femme">Afficher uniquement les favoris</label>
+    </div>
     <BoutonAction type="reset" variante="secondaire" libelle="Réinitialiser" />
   </form>
 </section>
@@ -72,5 +81,17 @@ const { categories } = Astro.props;
     );
     align-items: end;
     gap: var(--accueil-list-gap);
+  }
+
+  .panneau-filtres__favoris {
+    display: flex;
+    align-items: center;
+    gap: var(--accueil-filter-gap);
+    min-block-size: var(--size-control-min);
+  }
+
+  .panneau-filtres__favoris input {
+    inline-size: var(--size-control-min);
+    block-size: var(--size-control-min);
   }
 </style>

@@ -1,3 +1,5 @@
+import { lireFavorisNavigateur } from './favoris.js';
+
 export function normaliserTexte(valeur) {
   return String(valeur ?? '')
     .normalize('NFD')
@@ -30,6 +32,18 @@ export function creerStrategieCategorie(categorie) {
   };
 }
 
+export function creerStrategieFavoris(favoris, favorisUniquement = false) {
+  const favorisActifs = new Set(Array.isArray(favoris) ? favoris : []);
+
+  return (femme) => {
+    if (!favorisUniquement) {
+      return true;
+    }
+
+    return favorisActifs.has(femme.id);
+  };
+}
+
 export function filtrerFemmes(femmes, strategies) {
   return femmes.filter((femme) =>
     strategies.every((strategie) => strategie(femme)),
@@ -40,13 +54,16 @@ function initialiserFiltres() {
   const formulaire = document.querySelector('#filtres-femmes');
   const recherche = document.querySelector('#recherche-femme');
   const categorie = document.querySelector('#categorie-femme');
+  const favoris = document.querySelector('#favoris-femme');
   const liste = document.querySelector('#liste-femmes');
   const statut = document.querySelector('#statut-resultats');
   const aucunResultat = document.querySelector('#aucun-resultat');
 
-  if (!formulaire || !recherche || !categorie || !liste || !statut || !aucunResultat) {
+  if (!formulaire || !recherche || !categorie || !favoris || !liste || !statut || !aucunResultat) {
     return;
   }
+
+  let favorisSelectionnes = lireFavorisNavigateur();
 
   const annoncerNombre = (nombre) => {
     statut.textContent = `${nombre} ${nombre === 1 ? 'femme affichée' : 'femmes affichées'}`;
@@ -58,6 +75,7 @@ function initialiserFiltres() {
       .map((element) => ({
       element,
       femme: {
+        id: element.querySelector('[data-femme-id]')?.dataset.femmeId ?? '',
         nom: element.dataset.femmeNom ?? '',
         categorie: element.dataset.femmeCategorie ?? '',
       },
@@ -65,13 +83,15 @@ function initialiserFiltres() {
     const strategies = [
       creerStrategieRecherche(recherche.value),
       creerStrategieCategorie(categorie.value),
+      creerStrategieFavoris(favorisSelectionnes, favoris.checked),
     ];
     const correspondances = new Set(
-      filtrerFemmes(cartes.map(({ femme }) => femme), strategies),
+      filtrerFemmes(cartes.map(({ femme }) => femme), strategies)
+        .map((femme) => femme.id),
     );
 
     cartes.forEach(({ element, femme }) => {
-      element.hidden = !correspondances.has(femme);
+      element.hidden = !correspondances.has(femme.id);
     });
 
     const nombre = correspondances.size;
@@ -82,7 +102,14 @@ function initialiserFiltres() {
 
   recherche.addEventListener('input', appliquerFiltres);
   categorie.addEventListener('change', appliquerFiltres);
+  favoris.addEventListener('change', appliquerFiltres);
   document.addEventListener('femmes:propositions-chargees', appliquerFiltres);
+  document.addEventListener('femmes:favoris-modifies', (evenement) => {
+    favorisSelectionnes = Array.isArray(evenement.detail?.favoris)
+      ? evenement.detail.favoris
+      : [];
+    appliquerFiltres();
+  });
   formulaire.addEventListener('reset', () => {
     requestAnimationFrame(appliquerFiltres);
   });

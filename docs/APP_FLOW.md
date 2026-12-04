@@ -36,7 +36,7 @@
 - **Rôle** : découvrir les femmes recensées et trouver des portraits (EX-01, EX-02).
 - **Zones, dans l'ordre de lecture** :
   1. En-tête : `h1` « Les méconnues », sous-titre « Des femmes qu'on a oublié de raconter », compteur de favoris (EX-04).
-  2. Filtres : recherche texte par nom (`nom` dans le JSON), sélection d'une catégorie présente dans le JSON de référence, bouton « Réinitialiser » (EX-02).
+  2. Filtres : recherche texte par nom (`nom` dans le JSON), sélection d'une catégorie présente dans le JSON de référence, case « Afficher uniquement les favoris », bouton « Réinitialiser » (EX-02, EX-04).
   3. Liste des femmes : les fiches du JSON de référence sont des cartes cliquables vers le détail ; les propositions locales sont affichées sans lien de détail. Chaque carte place le nom, la catégorie et la période en haut à gauche, un portrait local en haut à droite, puis le texte du portrait et ses sources. Si aucun portrait libre fiable n'existe, un emplacement indique qu'il est indisponible. Les liens de source et de crédit s'ouvrent dans un nouvel onglet. Toutes les fiches affichent catégorie et période si elle existe, et portent leur bouton favori (EX-04).
   4. Lien « Proposer une femme oubliée » vers `/proposer/` (EX-05).
   5. Zone de messages `role="status"`, partagée par toutes les actions.
@@ -46,6 +46,8 @@
 | Clic sur une fiche du JSON de référence | Navigation vers `/femme/[id]/` (EX-03) |
 | Proposition locale | Affichage dans la liste sans navigation vers une page de détail (EX-05) |
 | Recherche texte ou changement de catégorie | Liste filtrée en combinant les deux critères (RM-04, RM-05), message « X femmes affichées » annoncé aux lecteurs d'écran |
+| Activation de « Afficher uniquement les favoris » | La liste combine ce critère avec la recherche et la catégorie ; les fiches non favorites sont masquées |
+| Retrait du dernier favori pendant le filtre actif | La liste affiche aucune correspondance et le message dédié est annoncé |
 | Clic sur « Réinitialiser » | Filtres vidés, liste complète réaffichée |
 | Clic sur un bouton favori | Favori ajouté ou retiré, état du bouton annoncé (« Ajoutée aux favoris » / « Retirée des favoris »), compteur mis à jour (EX-04) |
 | Clic sur une source ou un crédit | La ressource de référence s'ouvre dans un nouvel onglet |

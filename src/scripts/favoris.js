@@ -75,6 +75,13 @@ function obtenirStockage() {
   }
 }
 
+export function lireFavorisNavigateur() {
+  const stockage = obtenirStockage();
+  if (!stockage) return [];
+  const favoris = lireFavorisStorage(stockage);
+  return Array.isArray(favoris) ? favoris : [];
+}
+
 function lireFavoris() {
   const favoris = strategieFavoris.lire();
   return Array.isArray(favoris) ? favoris : [];
@@ -90,7 +97,7 @@ function initialiserFavoris() {
   const compteur = document.querySelector('#compteur-favoris');
   const statut = document.querySelector('#statut-favoris');
   const noteStockage = document.querySelector('#stockage-indisponible');
-  if (!document.querySelector('[data-femme-id][data-femme-nom]') && !compteur) return;
+  if (!document.querySelector('button[data-femme-id][data-femme-nom]') && !compteur) return;
 
   const stockage = obtenirStockage();
   let strategieInitiale = creerStrategieFavorisMemoire();
@@ -115,7 +122,7 @@ function initialiserFavoris() {
   }
 
   const mettreAJourInterface = (message = '') => {
-    document.querySelectorAll('[data-femme-id][data-femme-nom]').forEach((bouton) => {
+    document.querySelectorAll('button[data-femme-id][data-femme-nom]').forEach((bouton) => {
       const identifiant = bouton.dataset.femmeId;
       const nom = bouton.dataset.femmeNom;
       const selectionne = estFavori(favoris, identifiant);
@@ -129,7 +136,7 @@ function initialiserFavoris() {
       const identifiantsConnus = [
         ...new Set([
           ...femmesReference.map((femme) => femme.id),
-          ...[...document.querySelectorAll('[data-femme-id]')]
+          ...[...document.querySelectorAll('button[data-femme-id]')]
             .map((bouton) => bouton.dataset.femmeId),
         ]),
       ];
@@ -140,6 +147,10 @@ function initialiserFavoris() {
     if (message && statut) {
       statut.textContent = message;
     }
+
+    document.dispatchEvent(new CustomEvent('femmes:favoris-modifies', {
+      detail: { favoris },
+    }));
   };
 
   document.addEventListener('click', (evenement) => {
