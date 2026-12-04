@@ -1,5 +1,176 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import femmes from '../data/femmes.json';
+
+const categories = [...new Set(femmes.map((femme) => femme.categorie))]
+  .sort((a, b) => a.localeCompare(b, 'fr'));
 ---
 
-<BaseLayout titre="Proposer une femme oubliée" />
+<BaseLayout titre="Proposer une femme oubliée">
+  <section class="proposition" aria-labelledby="titre-proposition">
+    <div class="proposition__intro">
+      <p class="proposition__chapitre">Partager une mémoire</p>
+      <h2 id="titre-proposition">Faites entrer une nouvelle histoire dans l’archive.</h2>
+    </div>
+
+    <form
+      class="proposition__formulaire"
+      id="formulaire-proposition"
+      data-noms={JSON.stringify(femmes.map((femme) => femme.nom))}
+      data-base={import.meta.env.BASE_URL}
+    >
+      <div class="proposition__champ">
+        <label for="nom-proposition">Nom <span aria-hidden="true">*</span></label>
+        <input
+          id="nom-proposition"
+          name="nom"
+          maxlength="80"
+          required
+          aria-describedby="erreur-nom"
+        />
+        <p class="proposition__erreur" id="erreur-nom" hidden></p>
+      </div>
+
+      <div class="proposition__champ">
+        <label for="categorie-proposition">Catégorie <span aria-hidden="true">*</span></label>
+        <select
+          id="categorie-proposition"
+          name="categorie"
+          required
+          aria-describedby="erreur-categorie"
+        >
+          <option value="">Choisir une catégorie</option>
+          {categories.map((categorie) => (
+            <option value={categorie}>{categorie}</option>
+          ))}
+        </select>
+        <p class="proposition__erreur" id="erreur-categorie" hidden></p>
+      </div>
+
+      <div class="proposition__champ proposition__champ--large">
+        <label for="portrait-proposition">Portrait <span aria-hidden="true">*</span></label>
+        <textarea
+          id="portrait-proposition"
+          name="portrait"
+          maxlength="500"
+          required
+          rows="5"
+          aria-describedby="erreur-portrait"
+        ></textarea>
+        <p class="proposition__erreur" id="erreur-portrait" hidden></p>
+      </div>
+
+      <div class="proposition__champ">
+        <label for="periode-proposition">Période</label>
+        <input
+          id="periode-proposition"
+          name="periode"
+          maxlength="20"
+          aria-describedby="erreur-periode"
+        />
+        <p class="proposition__erreur" id="erreur-periode" hidden></p>
+      </div>
+
+      <button class="proposition__envoyer" type="submit">Envoyer la proposition</button>
+    </form>
+    <p class="proposition__statut" id="statut-proposition" role="status" aria-live="polite"></p>
+  </section>
+  <script>
+    import '../scripts/proposition.js';
+  </script>
+</BaseLayout>
+
+<style>
+  .proposition {
+    display: grid;
+    gap: var(--layout-main-gap);
+  }
+
+  .proposition__intro {
+    max-inline-size: 44rem;
+  }
+
+  .proposition__chapitre,
+  .proposition__intro h2 {
+    margin: var(--accueil-content-margin);
+  }
+
+  .proposition__chapitre {
+    color: var(--color-text-subtle);
+  }
+
+  .proposition__intro h2 {
+    font-size: var(--layout-section-title-size);
+  }
+
+  .proposition__formulaire {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr)
+    );
+    gap: var(--accueil-list-gap);
+    padding-block: var(--accueil-list-margin-block);
+  }
+
+  .proposition__champ {
+    display: grid;
+    align-content: start;
+    gap: var(--accueil-filter-gap);
+  }
+
+  .proposition__champ label {
+    font-weight: var(--font-weight-emphasis);
+  }
+
+  .proposition__champ input,
+  .proposition__champ select,
+  .proposition__champ textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-block-size: var(--size-control-min);
+    border: var(--border-width-default) solid var(--color-border-default);
+    border-radius: var(--radius-control);
+    background-color: var(--color-bg-default);
+    color: var(--color-text-default);
+    font: inherit;
+  }
+
+  .proposition__champ input,
+  .proposition__champ select {
+    padding-inline: var(--accueil-filter-control-padding-inline);
+  }
+
+  .proposition__champ textarea {
+    padding: var(--accueil-filter-control-padding-inline);
+  }
+
+  .proposition__champ--large,
+  .proposition__envoyer {
+    grid-column: 1 / -1;
+  }
+
+  .proposition__envoyer {
+    justify-self: start;
+    min-block-size: var(--size-control-min);
+    box-sizing: border-box;
+    border: var(--border-width-default) solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-brand);
+    padding-inline: var(--accueil-filter-control-padding-inline);
+    font: inherit;
+    font-weight: var(--font-weight-emphasis);
+    cursor: pointer;
+  }
+
+  .proposition__erreur,
+  .proposition__statut {
+    margin: var(--accueil-content-margin);
+  }
+
+  .proposition__erreur {
+    color: var(--color-text-danger);
+  }
+</style>
+

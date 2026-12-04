@@ -1,9 +1,195 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import femmes from '../../data/femmes.json';
 
 export function getStaticPaths() {
-  return [];
+  return femmes.map((femme) => ({
+    params: { id: femme.id },
+    props: { femme },
+  }));
 }
+
+const { femme } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
-<BaseLayout titre="Portrait d'une femme" />
+<BaseLayout
+  titre={femme.nom}
+  titrePage={`${femme.nom} · Les méconnues`}
+  description={femme.portrait}
+>
+  <nav class="fil-ariane" slot="avant-titre" aria-label="Fil d'Ariane">
+    <ol class="fil-ariane__liste">
+      <li><a href={import.meta.env.BASE_URL}>Accueil</a></li>
+      <li aria-current="page">{femme.nom}</li>
+    </ol>
+  </nav>
+
+  <section class="portrait" aria-label={`Portrait de ${femme.nom}`}>
+    <div class="portrait__identite">
+      <p class="portrait__categorie">{femme.categorie}</p>
+      {femme.periode && <p class="portrait__periode">{femme.periode}</p>}
+    </div>
+
+    <div class="portrait__contenu">
+    <div class="portrait__visuel">
+    {
+      femme.image ? (
+        <figure>
+          <img
+            src={`${baseUrl}${femme.image.src}`}
+            alt={femme.image.alt}
+            decoding="async"
+          />
+          <figcaption>
+            <a
+              href={femme.image.source}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Crédit de l’image : {femme.image.credit} (nouvel onglet)
+            </a>
+            {' — '}
+            {femme.image.license.url ? (
+              <a
+                href={femme.image.license.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {femme.image.license.name} (nouvel onglet)
+              </a>
+            ) : (
+              femme.image.license.name
+            )}
+          </figcaption>
+        </figure>
+      ) : (
+        <p class="portrait__indisponible" role="img" aria-label={`Portrait de ${femme.nom} indisponible`}>
+          Portrait indisponible
+        </p>
+      )
+    }
+    </div>
+
+    <div class="portrait__texte">
+      <p class="portrait__description">{femme.portrait}</p>
+
+    {femme.sources?.length > 0 && (
+      <ul class="portrait__sources" aria-label={`Sources biographiques pour ${femme.nom}`}>
+        {femme.sources.map((source, index) => (
+          <li>
+            <a href={source} target="_blank" rel="noopener noreferrer">
+              Source biographique {index + 1} (nouvel onglet)
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    </div>
+    </div>
+  </section>
+
+  <a class="portrait__retour" href={import.meta.env.BASE_URL}>Retour à la liste</a>
+</BaseLayout>
+
+<style>
+  .portrait,
+  .portrait__identite,
+  .portrait__contenu,
+  .portrait__texte,
+  .portrait__sources {
+    display: grid;
+  }
+
+  .portrait {
+    gap: var(--accueil-section-gap);
+  }
+
+  .portrait__identite {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: var(--accueil-list-gap);
+  }
+
+  .portrait__categorie,
+  .portrait__periode,
+  .portrait__description {
+    margin: var(--accueil-content-margin);
+  }
+
+  .portrait__categorie,
+  .portrait__periode {
+    color: var(--color-text-subtle);
+  }
+
+  .portrait__categorie {
+    font-weight: var(--font-weight-emphasis);
+  }
+
+  .portrait__contenu {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--accueil-card-min-inline-size)), 1fr)
+    );
+    align-items: start;
+    gap: var(--layout-main-gap);
+  }
+
+  .portrait__visuel figure {
+    margin: var(--accueil-content-margin);
+  }
+
+  .portrait__visuel img {
+    display: block;
+    width: 100%;
+    max-block-size: var(--detail-portrait-max-block-size);
+    object-fit: contain;
+    border-radius: var(--radius-card);
+  }
+
+  .portrait__indisponible {
+    min-block-size: 12rem;
+    margin: var(--accueil-content-margin);
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-card);
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-subtle);
+  }
+
+  .portrait__texte {
+    gap: var(--accueil-section-gap);
+  }
+
+  .portrait__description {
+    max-inline-size: 42ch;
+  }
+
+  .portrait__sources {
+    gap: var(--accueil-filter-gap);
+    margin: var(--accueil-content-margin);
+    padding: var(--accueil-content-margin);
+    list-style: none;
+  }
+
+  .portrait__sources a,
+  .portrait__retour,
+  figcaption a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control-min);
+    color: var(--color-text-brand);
+  }
+
+  .fil-ariane__liste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--accueil-list-gap);
+    margin: var(--accueil-content-margin);
+    padding: var(--accueil-content-margin);
+    list-style: none;
+  }
+</style>

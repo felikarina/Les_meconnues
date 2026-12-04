@@ -27,9 +27,15 @@ const {
     <div class="page">
       <header class="page__header">
         <a class="page__brand" href={import.meta.env.BASE_URL}>Les méconnues</a>
+        <nav class="page__navigation" aria-label="Navigation principale">
+          <a class="page__navigation-link" href={`${import.meta.env.BASE_URL}proposer/`}>Proposer une femme</a>
+        </nav>
       </header>
       <main class="page__main" id="contenu">
-        <h1>{titre}</h1>
+        <div class="page__titre">
+          <slot name="avant-titre" />
+          <h1>{titre}</h1>
+        </div>
         <slot />
       </main>
     </div>
@@ -48,10 +54,19 @@ const {
   .page {
     display: grid;
     gap: var(--layout-page-gap);
+    width: 100%;
+    max-inline-size: var(--layout-page-max-inline-size);
+    margin-inline: auto;
+    box-sizing: border-box;
     padding: var(--layout-page-padding);
   }
 
   .page__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--layout-main-gap);
     padding-block: var(--layout-header-padding-block);
     border-bottom: var(--layout-header-border-width) solid var(--layout-header-border-color);
   }
@@ -59,11 +74,36 @@ const {
   .page__brand {
     color: var(--layout-brand-color);
     font-weight: var(--layout-brand-weight);
+    font-size: var(--layout-section-title-size);
     text-decoration: none;
+  }
+
+  .page__navigation {
+    display: flex;
+  }
+
+  .page__navigation-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control-min);
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-emphasis);
   }
 
   .page__main {
     display: grid;
     gap: var(--layout-main-gap);
+  }
+
+  .page__titre {
+    display: grid;
+    gap: var(--layout-main-gap);
+  }
+
+  .page__titre h1 {
+    margin: var(--layout-title-margin);
+    max-inline-size: 15ch;
+    font-size: var(--layout-section-title-size);
+    line-height: 1.1;
   }
 </style>

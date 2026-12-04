@@ -20,9 +20,10 @@ type Props = {
     sources?: string[];
     image?: Image;
   };
+  lienDetail?: boolean;
 };
 
-const { femme } = Astro.props;
+const { femme, lienDetail = false } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -58,6 +59,15 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     }
   </header>
   <p class="carte-femme__portrait">{femme.portrait}</p>
+  {lienDetail && (
+    <a
+      class="carte-femme__lien"
+      href={`${baseUrl}femme/${femme.id}/`}
+      aria-label={`Découvrir le portrait de ${femme.nom}`}
+    >
+      Découvrir le portrait
+    </a>
+  )}
   {
     (femme.image || (femme.sources && femme.sources.length > 0)) && (
       <ul
@@ -181,6 +191,15 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 
   .carte-femme__portrait {
     color: var(--carte-femme-portrait-color);
+  }
+
+  .carte-femme__lien {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: var(--size-control-min);
+    color: var(--carte-femme-source-color);
+    font-weight: var(--font-weight-emphasis);
   }
 
   .carte-femme__sources {

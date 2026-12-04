@@ -25,6 +25,8 @@
   --primitive-font-size-100: 0.875rem;
   --primitive-font-size-200: 1rem;
   --primitive-font-size-300: 1.25rem;
+  --primitive-font-size-400: 2rem;
+  --primitive-font-size-500: 3rem;
   --primitive-line-height-body: 1.5;
   --primitive-font-weight-semibold: 600;
 
@@ -39,6 +41,9 @@
   --primitive-size-card-image-inline: 6rem;
   --primitive-size-card-image-block: 7.5rem;
   --primitive-size-card-min-inline: 18rem;
+  --primitive-size-page-max-inline: 75rem;
+  --primitive-size-detail-portrait-block: 32rem;
+  --primitive-breakpoint-tablet: 48rem;
   --primitive-opacity-disabled: 0.6;
 }
 
@@ -50,6 +55,7 @@
   --color-text-inverse: var(--primitive-color-neutral-0);
   --color-text-brand: var(--primitive-color-brand-700);
   --color-text-success: var(--primitive-color-green-700);
+  --color-text-danger: var(--primitive-color-red-700);
   --color-bg-default: var(--primitive-color-neutral-0);
   --color-bg-subtle: var(--primitive-color-brand-50);
   --color-bg-inverse: var(--primitive-color-brand-950);
@@ -63,6 +69,8 @@
   --font-size-small: var(--primitive-font-size-100);
   --font-size-body: var(--primitive-font-size-200);
   --font-size-card-title: var(--primitive-font-size-300);
+  --font-size-page-title: var(--primitive-font-size-500);
+  --font-size-section-title: var(--primitive-font-size-400);
   --line-height-body: var(--primitive-line-height-body);
   --font-weight-emphasis: var(--primitive-font-weight-semibold);
 
@@ -83,6 +91,11 @@
   --layout-skip-link-padding: var(--primitive-space-2) var(--primitive-space-4);
   --layout-page-gap: var(--primitive-space-8);
   --layout-page-padding: var(--primitive-space-4);
+  --layout-page-max-inline-size: var(--primitive-size-page-max-inline);
+  --layout-page-title-size: var(--font-size-page-title);
+  --layout-section-title-size: var(--font-size-section-title);
+  --layout-breakpoint-tablet: var(--primitive-breakpoint-tablet);
+  --layout-title-margin: var(--primitive-space-0);
   --layout-header-padding-block: var(--primitive-space-4);
   --layout-header-border-width: var(--border-width-default);
   --layout-header-border-color: var(--color-border-default);
@@ -124,4 +137,5 @@
   --carte-femme-image-placeholder-padding: var(--primitive-space-2);
   --carte-femme-image-placeholder-background: var(--color-bg-subtle);
   --carte-femme-image-placeholder-color: var(--color-text-subtle);
+  --detail-portrait-max-block-size: var(--primitive-size-detail-portrait-block);
 }

@@ -5,7 +5,7 @@ import femmes from '../data/femmes.json';
 ---
 
 <BaseLayout titre="Les méconnues" titrePage="Les méconnues">
-  <p>Des femmes qu'on a oublié de raconter.</p>
+  <p class="accueil__accroche">Des femmes qu'on a oublié de raconter.</p>
   {femmes.length > 0 && (
     <section class="accueil__filtres" aria-labelledby="titre-filtres">
       <h2 id="titre-filtres">Filtrer</h2>
@@ -54,7 +54,7 @@ import femmes from '../data/femmes.json';
         <ul class="liste-femmes" id="liste-femmes">
           {femmes.map((femme) => (
             <li data-femme-nom={femme.nom} data-femme-categorie={femme.categorie}>
-              <CarteFemme femme={femme} />
+              <CarteFemme femme={femme} lienDetail />
             </li>
           ))}
         </ul>
@@ -67,6 +67,11 @@ import femmes from '../data/femmes.json';
       import '../scripts/filtres.js';
     </script>
   )}
+  {femmes.length > 0 && (
+    <a class="accueil__proposer" href={`${import.meta.env.BASE_URL}proposer/`}>
+      Proposer une femme oubliée
+    </a>
+  )}
 </BaseLayout>
 
 <style>
@@ -75,6 +80,24 @@ import femmes from '../data/femmes.json';
   .accueil__liste {
     display: grid;
     gap: var(--accueil-section-gap);
+  }
+
+  .accueil__accroche {
+    max-inline-size: 32ch;
+    margin: var(--accueil-content-margin);
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-card-title);
+  }
+
+  .accueil__filtres {
+    padding: var(--accueil-list-margin-block);
+    border-block: var(--border-width-default) solid var(--color-border-default);
+  }
+
+  .accueil__liste h2,
+  .accueil__filtres h2 {
+    margin: var(--accueil-content-margin);
+    font-size: var(--layout-section-title-size);
   }
 
   .accueil__formulaire-filtres {
@@ -132,5 +155,14 @@ import femmes from '../data/femmes.json';
     margin-block: var(--accueil-list-margin-block);
     padding-inline-start: var(--accueil-list-indent);
     list-style: none;
+  }
+
+  .accueil__proposer {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: var(--size-control-min);
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-emphasis);
   }
 </style>

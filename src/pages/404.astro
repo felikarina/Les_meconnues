@@ -3,6 +3,36 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout titre="Page introuvable">
-  <p>Cette page n'existe pas ou n'est plus disponible.</p>
-  <a href={import.meta.env.BASE_URL}>Retour à l'accueil</a>
+  <section class="introuvable" aria-labelledby="titre-introuvable">
+    <h2 id="titre-introuvable" class="introuvable__titre">Ce portrait reste à découvrir.</h2>
+    <p>Cette page n'existe pas ou n'est plus disponible.</p>
+    <a class="introuvable__retour" href={import.meta.env.BASE_URL}>Retour à l'accueil</a>
+  </section>
 </BaseLayout>
+
+<style>
+  .introuvable {
+    display: grid;
+    gap: var(--accueil-section-gap);
+    max-inline-size: 32rem;
+    padding-block: var(--layout-main-gap);
+  }
+
+  .introuvable__titre,
+  .introuvable p {
+    margin: var(--accueil-content-margin);
+  }
+
+  .introuvable__titre {
+    font-size: var(--layout-section-title-size);
+  }
+
+  .introuvable__retour {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: var(--size-control-min);
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-emphasis);
+  }
+</style>
