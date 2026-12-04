@@ -22,8 +22,8 @@
 | L1.3 | 1 | Pages de détail générées au build (`getStaticPaths`), title et meta description | EX-03, TRD ADR-001 | Terminé |
 | L1.4 | 1 | Favoris : boutons, compteur, persistance `localStorage` | EX-04, RM-03, TRD ADR-002 | Terminé |
 | L1.5 | 1 | Formulaire de proposition, validation accessible, apparition et persistance | EX-05, RD-01 à RD-05 | Terminé |
-| L2.1 | 2 | Responsive 320 à 1440 px, zones tactiles 44 px | EX-06 | À faire |
-| L2.2 | 2 | Audit RGAA, tests Vitest des modules, audit Lighthouse | PRD §6, §7 | À faire |
+| L2.1 | 2 | Responsive 320 à 1440 px, zones tactiles 44 px | EX-06 | Terminé |
+| L2.2 | 2 | Audit RGAA, tests Vitest des modules, audit Lighthouse | PRD §6, §7 | Terminé |
 | L3.1 | 3 | Workflow GitHub Actions, publication, vérification des URLs sur Pages, ajout de l'adresse publique au README | EX-07, TRD ADR-004 | À faire |
 
 > Un lot doit tenir en une session de travail. Trop gros ? Découpez-le.

@@ -85,7 +85,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
               href={femme.image.source}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Crédit de l’image de ${femme.nom} : ${femme.image.credit} (nouvel onglet)`}
+              aria-label={`Crédit de l’image : ${femme.image.credit} (nouvel onglet) — ${femme.nom}`}
             >
               Crédit de l’image : {femme.image.credit}
             </a>
@@ -110,7 +110,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
               href={source}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Source biographique ${index + 1} pour ${femme.nom} (nouvel onglet)`}
+              aria-label={`Source biographique (nouvel onglet) ${index + 1} pour ${femme.nom}`}
             >
               Source biographique (nouvel onglet)
             </a>
