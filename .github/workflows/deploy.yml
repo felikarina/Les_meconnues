@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -29,10 +31,20 @@ jobs:
         run: npm ci
       - name: Run tests
         run: npm test
-      - name: Build and upload
-        uses: withastro/action@v3
+      - name: Build
+        run: npm run build
+      - name: Verify Pages URLs
+        shell: bash
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/proposer/index.html
+          test -n "$(find dist/femme -name index.html -print -quit)"
+          grep -Rq '/Les_meconnues/' dist/index.html dist/proposer/index.html dist/femme/*/index.html
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          node-version: 22.23.4
+          path: dist
 
   deploy:
     needs: build

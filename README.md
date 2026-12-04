@@ -2,6 +2,10 @@
 
 Une application web pour découvrir des femmes méconnues ou oubliées de l'histoire.
 
+## Adresse publique
+
+https://felikarina.github.io/Les_meconnues/
+
 ## Démarrer en local
 
 Prérequis : Node.js 22.23.4 ou supérieur.
