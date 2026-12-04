@@ -72,11 +72,11 @@ Les images de référence sont optimisées et servies localement ; aucune image 
 
 ## 2. Règles d'accès au stockage
 
-- Toute lecture et toute écriture du `localStorage` passent par un `try/catch` : s'il est indisponible, l'app continue en mémoire et le signale discrètement (EX-04, EX-05, TRD ADR-002).
+- Toute lecture et toute écriture du `localStorage` passent par un `try/catch` : s'il est indisponible, les favoris fonctionnent en mémoire et le formulaire garde la proposition temporaire dans la page courante, en le signalant (EX-04, EX-05, TRD ADR-002). Cette proposition temporaire ne peut pas survivre à une navigation ou à un rechargement sans moyen de stockage persistant.
 - Une valeur illisible ou non conforme au schéma (pas un tableau, champ obligatoire manquant) est ignorée : on repart d'une liste vide pour cette clé, sans planter.
 - Les catégories proposées proviennent des valeurs distinctes de `categorie` présentes dans le JSON de référence (RD-02).
 - À l'affichage, les propositions sont fusionnées avec le JSON de référence : les propositions sont en tête, de la plus récente à la plus ancienne, puis viennent les fiches du JSON de référence dans leur ordre d'origine ; les noms en doublon sont exclus (RM-02, RD-05).
-- Les lectures et écritures passent uniquement par `src/scripts/favoris.js` et `src/scripts/proposition.js` (TRD §3).
+- Les accès aux clés de stockage passent par `src/scripts/favoris.js` et `src/scripts/propositions.js` ; le formulaire et le rendu de la liste utilisent ces stratégies et utilitaires (TRD §3).
 
 ## 3. Données personnelles (RGPD)
 

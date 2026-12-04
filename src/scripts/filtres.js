@@ -48,19 +48,20 @@ function initialiserFiltres() {
     return;
   }
 
-  const cartes = [...liste.querySelectorAll('[data-femme-nom]')].map((element) => ({
-    element,
-    femme: {
-      nom: element.dataset.femmeNom ?? '',
-      categorie: element.dataset.femmeCategorie ?? '',
-    },
-  }));
-
   const annoncerNombre = (nombre) => {
     statut.textContent = `${nombre} ${nombre === 1 ? 'femme affichée' : 'femmes affichées'}`;
   };
 
   const appliquerFiltres = () => {
+    const cartes = [...liste.children]
+      .filter((element) => element.matches('li[data-femme-nom]'))
+      .map((element) => ({
+      element,
+      femme: {
+        nom: element.dataset.femmeNom ?? '',
+        categorie: element.dataset.femmeCategorie ?? '',
+      },
+      }));
     const strategies = [
       creerStrategieRecherche(recherche.value),
       creerStrategieCategorie(categorie.value),
@@ -81,9 +82,11 @@ function initialiserFiltres() {
 
   recherche.addEventListener('input', appliquerFiltres);
   categorie.addEventListener('change', appliquerFiltres);
+  document.addEventListener('femmes:propositions-chargees', appliquerFiltres);
   formulaire.addEventListener('reset', () => {
     requestAnimationFrame(appliquerFiltres);
   });
+  requestAnimationFrame(appliquerFiltres);
 }
 
 if (typeof document !== 'undefined') {

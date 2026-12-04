@@ -12,6 +12,9 @@ const {
   description = "Des femmes qu'on a oublié de raconter.",
   titrePage = `${titre} · Les méconnues`,
 } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <!doctype html>
@@ -26,16 +29,16 @@ const {
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="page">
       <header class="page__header">
-        <a class="page__brand" href={import.meta.env.BASE_URL}>Les méconnues</a>
+        <a class="page__brand" href={baseUrl}>Les méconnues</a>
         <div class="page__navigation">
           <p class="page__compteur" id="compteur-favoris" role="status" aria-live="polite">0 favoris</p>
           <nav aria-label="Navigation principale">
-            <a class="page__navigation-link" href={`${import.meta.env.BASE_URL}proposer/`}>Proposer une femme</a>
+            <a class="page__navigation-link" href={`${baseUrl}proposer/`}>Proposer une femme</a>
           </nav>
         </div>
       </header>
       <p class="page__stockage" id="stockage-indisponible" hidden>
-        Le stockage est indisponible : les favoris ne seront pas conservés après cette session.
+        Le stockage est indisponible : les favoris et propositions ne seront pas conservés après cette session.
       </p>
       <p class="page__statut" id="statut-favoris" role="status" aria-live="polite"></p>
       <main class="page__main" id="contenu">

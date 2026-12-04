@@ -4,6 +4,10 @@ import femmes from '../data/femmes.json';
 
 const categories = [...new Set(femmes.map((femme) => femme.categorie))]
   .sort((a, b) => a.localeCompare(b, 'fr'));
+const noms = femmes.map((femme) => femme.nom);
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <BaseLayout titre="Proposer une femme oubliée">
@@ -16,11 +20,13 @@ const categories = [...new Set(femmes.map((femme) => femme.categorie))]
     <form
       class="proposition__formulaire"
       id="formulaire-proposition"
-      data-noms={JSON.stringify(femmes.map((femme) => femme.nom))}
-      data-base={import.meta.env.BASE_URL}
+      data-noms={JSON.stringify(noms)}
+      data-categories={JSON.stringify(categories)}
+      data-base={baseUrl}
+      novalidate
     >
       <div class="proposition__champ">
-        <label for="nom-proposition">Nom <span aria-hidden="true">*</span></label>
+        <label for="nom-proposition">Nom <span>(obligatoire)</span></label>
         <input
           id="nom-proposition"
           name="nom"
@@ -32,7 +38,7 @@ const categories = [...new Set(femmes.map((femme) => femme.categorie))]
       </div>
 
       <div class="proposition__champ">
-        <label for="categorie-proposition">Catégorie <span aria-hidden="true">*</span></label>
+        <label for="categorie-proposition">Catégorie <span>(obligatoire)</span></label>
         <select
           id="categorie-proposition"
           name="categorie"
@@ -48,7 +54,7 @@ const categories = [...new Set(femmes.map((femme) => femme.categorie))]
       </div>
 
       <div class="proposition__champ proposition__champ--large">
-        <label for="portrait-proposition">Portrait <span aria-hidden="true">*</span></label>
+        <label for="portrait-proposition">Portrait <span>(obligatoire)</span></label>
         <textarea
           id="portrait-proposition"
           name="portrait"
@@ -58,6 +64,9 @@ const categories = [...new Set(femmes.map((femme) => femme.categorie))]
           aria-describedby="erreur-portrait"
         ></textarea>
         <p class="proposition__erreur" id="erreur-portrait" hidden></p>
+        <p class="proposition__compteur" id="compteur-portrait" role="status" aria-live="polite">
+          0 / 500 caractères
+        </p>
       </div>
 
       <div class="proposition__champ">
@@ -72,8 +81,13 @@ const categories = [...new Set(femmes.map((femme) => femme.categorie))]
       </div>
 
       <button class="proposition__envoyer" type="submit">Envoyer la proposition</button>
+      <a class="proposition__annuler" href={baseUrl}>Annuler</a>
     </form>
     <p class="proposition__statut" id="statut-proposition" role="status" aria-live="polite"></p>
+  </section>
+  <section class="proposition__temporaire" id="proposition-temporaire" aria-live="polite" hidden>
+    <h2>Proposition temporaire</h2>
+    <p id="proposition-temporaire-contenu"></p>
   </section>
   <script>
     import '../scripts/proposition.js';
@@ -150,6 +164,13 @@ const categories = [...new Set(femmes.map((femme) => femme.categorie))]
     grid-column: 1 / -1;
   }
 
+  .proposition__annuler {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control-min);
+    color: var(--color-text-brand);
+  }
+
   .proposition__envoyer {
     justify-self: start;
     min-block-size: var(--size-control-min);
@@ -165,12 +186,36 @@ const categories = [...new Set(femmes.map((femme) => femme.categorie))]
   }
 
   .proposition__erreur,
-  .proposition__statut {
+  .proposition__statut,
+  .proposition__compteur {
     margin: var(--accueil-content-margin);
   }
 
   .proposition__erreur {
     color: var(--color-text-danger);
+  }
+
+  .proposition__compteur {
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-small);
+  }
+
+  .proposition__temporaire {
+    display: grid;
+    gap: var(--accueil-filter-gap);
+    padding: var(--accueil-list-margin-block);
+    border: var(--border-width-default) solid var(--color-border-default);
+    border-radius: var(--radius-card);
+    background-color: var(--color-bg-subtle);
+  }
+
+  .proposition__temporaire[hidden] {
+    display: none;
+  }
+
+  .proposition__temporaire h2,
+  .proposition__temporaire p {
+    margin: var(--accueil-content-margin);
   }
 </style>
 

@@ -87,11 +87,10 @@ function enregistrerFavoris(favoris) {
 let strategieFavoris = creerStrategieFavorisMemoire();
 
 function initialiserFavoris() {
-  const boutons = [...document.querySelectorAll('[data-femme-id][data-femme-nom]')];
   const compteur = document.querySelector('#compteur-favoris');
   const statut = document.querySelector('#statut-favoris');
   const noteStockage = document.querySelector('#stockage-indisponible');
-  if (!boutons.length && !compteur) return;
+  if (!document.querySelector('[data-femme-id][data-femme-nom]') && !compteur) return;
 
   const stockage = obtenirStockage();
   let strategieInitiale = creerStrategieFavorisMemoire();
@@ -115,27 +114,25 @@ function initialiserFavoris() {
     noteStockage.hidden = false;
   }
 
-  const identifiantsConnus = [
-    ...new Set([
-      ...femmesReference.map((femme) => femme.id),
-      ...boutons.map((bouton) => bouton.dataset.femmeId),
-    ]),
-  ];
-
   const mettreAJourInterface = (message = '') => {
-    boutons.forEach((bouton) => {
+    document.querySelectorAll('[data-femme-id][data-femme-nom]').forEach((bouton) => {
       const identifiant = bouton.dataset.femmeId;
       const nom = bouton.dataset.femmeNom;
       const selectionne = estFavori(favoris, identifiant);
+      const libelle = selectionne ? 'Retirer des favoris' : 'Ajouter aux favoris';
       bouton.setAttribute('aria-pressed', String(selectionne));
-      bouton.setAttribute(
-        'aria-label',
-        `${selectionne ? 'Retirer' : 'Ajouter'} ${nom} ${selectionne ? 'des' : 'aux'} favoris`,
-      );
-      bouton.textContent = selectionne ? 'Retirer des favoris' : 'Ajouter aux favoris';
+      bouton.setAttribute('aria-label', `${libelle} : ${nom}`);
+      bouton.textContent = libelle;
     });
 
     if (compteur) {
+      const identifiantsConnus = [
+        ...new Set([
+          ...femmesReference.map((femme) => femme.id),
+          ...[...document.querySelectorAll('[data-femme-id]')]
+            .map((bouton) => bouton.dataset.femmeId),
+        ]),
+      ];
       const nombre = compterFavoris(favoris, identifiantsConnus);
       compteur.textContent = `${nombre} ${nombre === 1 ? 'favori' : 'favoris'}`;
     }
@@ -145,28 +142,33 @@ function initialiserFavoris() {
     }
   };
 
-  boutons.forEach((bouton) => {
-    bouton.addEventListener('click', () => {
-      const identifiant = bouton.dataset.femmeId;
-      const nom = bouton.dataset.femmeNom;
-      const selectionne = estFavori(favoris, identifiant);
+  document.addEventListener('click', (evenement) => {
+    const cible = evenement.target;
+    if (!(cible instanceof Element)) return;
 
-      favoris = selectionne
-        ? retirerFavori(favoris, identifiant)
-        : ajouterFavori(favoris, identifiant);
+    const bouton = cible.closest('[data-femme-id][data-femme-nom]');
+    if (!bouton) return;
 
-      const conserve = enregistrerFavoris(favoris);
-      if (!conserve && noteStockage) {
-        strategieFavoris = creerStrategieFavorisMemoire(favoris);
-        noteStockage.hidden = false;
-      }
+    const identifiant = bouton.dataset.femmeId;
+    const nom = bouton.dataset.femmeNom;
+    const selectionne = estFavori(favoris, identifiant);
 
-      mettreAJourInterface(
-        `${selectionne ? 'Retirée des favoris' : 'Ajoutée aux favoris'} : ${nom}.`,
-      );
-    });
+    favoris = selectionne
+      ? retirerFavori(favoris, identifiant)
+      : ajouterFavori(favoris, identifiant);
+
+    const conserve = enregistrerFavoris(favoris);
+    if (!conserve && noteStockage) {
+      strategieFavoris = creerStrategieFavorisMemoire(favoris);
+      noteStockage.hidden = false;
+    }
+
+    mettreAJourInterface(
+      `${selectionne ? 'Retirée des favoris' : 'Ajoutée aux favoris'} : ${nom}.`,
+    );
   });
 
+  document.addEventListener('femmes:propositions-chargees', () => mettreAJourInterface());
   mettreAJourInterface();
 }
 

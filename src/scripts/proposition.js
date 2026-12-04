@@ -1,33 +1,26 @@
-const clePropositions = 'les-meconnues:propositions:v1';
+import {
+  creerStrategiePropositionsLocalStorage,
+  creerStrategiePropositionsMemoire,
+  validerProposition,
+} from './propositions.js';
 
-function afficherErreur(champ, erreur, message) {
-  champ.setAttribute('aria-invalid', erreur ? 'true' : 'false');
-  erreur.textContent = erreur ? message : '';
-  erreur.hidden = !erreur;
-}
-
-function lirePropositions() {
+function obtenirStockageDisponible() {
   try {
-    const valeur = window.localStorage.getItem(clePropositions);
-    if (!valeur) return [];
-    const propositions = JSON.parse(valeur);
-    return Array.isArray(propositions) ? propositions : [];
+    const stockage = window.localStorage;
+    const cleTest = 'les-meconnues:test:v1';
+    stockage.setItem(cleTest, '1');
+    stockage.removeItem(cleTest);
+    return stockage;
   } catch {
-    return [];
+    return null;
   }
 }
 
-function enregistrerProposition(proposition) {
-  try {
-    const propositions = lirePropositions();
-    window.localStorage.setItem(
-      clePropositions,
-      JSON.stringify([proposition, ...propositions]),
-    );
-    return true;
-  } catch {
-    return false;
-  }
+function afficherErreur(champ, zoneErreur, message) {
+  const invalide = Boolean(message);
+  champ.setAttribute('aria-invalid', String(invalide));
+  zoneErreur.textContent = message;
+  zoneErreur.hidden = !invalide;
 }
 
 function initialiserProposition() {
@@ -39,63 +32,92 @@ function initialiserProposition() {
   const categorie = formulaire.elements.namedItem('categorie');
   const portrait = formulaire.elements.namedItem('portrait');
   const periode = formulaire.elements.namedItem('periode');
+  const compteurPortrait = document.querySelector('#compteur-portrait');
+  const temporaire = document.querySelector('#proposition-temporaire');
+  const contenuTemporaire = document.querySelector('#proposition-temporaire-contenu');
+  const categoriesAutorisees = JSON.parse(formulaire.dataset.categories ?? '[]');
   const nomsExistants = JSON.parse(formulaire.dataset.noms ?? '[]');
+  const stockage = obtenirStockageDisponible();
+  let strategie = stockage
+    ? creerStrategiePropositionsLocalStorage(stockage, categoriesAutorisees)
+    : creerStrategiePropositionsMemoire();
+  let soumissionTentee = false;
+
+  const zonesErreur = {
+    nom: document.querySelector('#erreur-nom'),
+    categorie: document.querySelector('#erreur-categorie'),
+    portrait: document.querySelector('#erreur-portrait'),
+    periode: document.querySelector('#erreur-periode'),
+  };
+  const champs = { nom, categorie, portrait, periode };
+
+  const lireValeurs = () => ({
+    nom: nom.value,
+    categorie: categorie.value,
+    portrait: portrait.value,
+    periode: periode.value,
+  });
+
+  const validerChamps = () => {
+    const nomsProposes = strategie.lire()?.map((proposition) => proposition.nom) ?? [];
+    const validation = validerProposition(
+      lireValeurs(),
+      categoriesAutorisees,
+      [...nomsExistants, ...nomsProposes],
+    );
+
+    Object.keys(champs).forEach((cle) => {
+      afficherErreur(champs[cle], zonesErreur[cle], validation.erreurs[cle] ?? '');
+    });
+
+    return validation;
+  };
+
+  const mettreAJourCompteur = () => {
+    if (compteurPortrait) {
+      compteurPortrait.textContent = `${portrait.value.length} / 500 caractères`;
+    }
+  };
+
+  mettreAJourCompteur();
+  portrait.addEventListener('input', mettreAJourCompteur);
+
+  formulaire.addEventListener('input', () => {
+    if (soumissionTentee) validerChamps();
+  });
 
   formulaire.addEventListener('submit', (evenement) => {
     evenement.preventDefault();
+    soumissionTentee = true;
 
-    const nomNettoye = String(nom.value ?? '').trim();
-    const portraitNettoye = String(portrait.value ?? '').trim();
-    const periodeNettoyee = String(periode.value ?? '').trim();
-    const categoriesAutorisees = [...categorie.options]
-      .map((option) => option.value)
-      .filter(Boolean);
-
-    const doublon = [...nomsExistants, ...lirePropositions().map((item) => item.nom)]
-      .some((item) => item.localeCompare(nomNettoye, 'fr', { sensitivity: 'base' }) === 0);
-
-    afficherErreur(nom, !nomNettoye || nomNettoye.length > 80 || doublon,
-      doublon
-        ? 'Une fiche porte déjà ce nom.'
-        : 'Saisissez un nom de 80 caractères maximum.');
-    afficherErreur(categorie, !categoriesAutorisees.includes(categorie.value),
-      'Choisissez une catégorie.');
-    afficherErreur(portrait, !portraitNettoye || portraitNettoye.length > 500,
-      'Saisissez un portrait de 500 caractères maximum.');
-    afficherErreur(
-      periode,
-      periodeNettoyee.length > 20,
-      'Saisissez une période de 20 caractères maximum.',
-    );
-
-    if (!nomNettoye || nomNettoye.length > 80 || doublon ||
-      !categoriesAutorisees.includes(categorie.value) ||
-      !portraitNettoye || portraitNettoye.length > 500 ||
-      periodeNettoyee.length > 20) {
-      const premierInvalide = [...formulaire.elements].find(
-        (element) => element.getAttribute('aria-invalid') === 'true',
-      );
-      premierInvalide?.focus();
+    const { valeurs, erreurs } = validerChamps();
+    const premierChampInvalide = Object.keys(champs).find((cle) => erreurs[cle]);
+    if (premierChampInvalide) {
       statut.textContent = 'La proposition n’a pas été enregistrée. Vérifiez les champs indiqués.';
+      champs[premierChampInvalide].focus();
       return;
     }
 
-    const identifiantUnique =
-      typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID().slice(0, 8)
-        : String(Date.now());
-    const identifiant = `prop-${identifiantUnique}`;
     const proposition = {
-      id: identifiant,
-      nom: nomNettoye,
-      categorie: categorie.value,
-      portrait: portraitNettoye,
-      periode: periodeNettoyee || null,
+      id: `prop-${typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`}`,
+      nom: valeurs.nom,
+      categorie: valeurs.categorie,
+      portrait: valeurs.portrait,
+      periode: valeurs.periode || null,
       creeLe: new Date().toISOString(),
     };
 
-    if (!enregistrerProposition(proposition)) {
-      statut.textContent = 'Le stockage est indisponible. Votre proposition reste temporaire pendant cette session.';
+    if (!strategie.ajouter(proposition)) {
+      const propositionsEnMemoire = strategie.lire() ?? [];
+      strategie = creerStrategiePropositionsMemoire(propositionsEnMemoire);
+      strategie.ajouter(proposition);
+      if (temporaire && contenuTemporaire) {
+        contenuTemporaire.textContent = `${proposition.nom} — ${proposition.categorie}. ${proposition.portrait}`;
+        temporaire.hidden = false;
+      }
+      statut.textContent = 'Le stockage est indisponible. La proposition reste affichée ici, mais ne peut pas être conservée après le rechargement ni apparaître sur l’accueil.';
       return;
     }
 

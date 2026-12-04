@@ -26,7 +26,8 @@
 
 1. Elle ouvre « Proposer » depuis l'accueil.
 2. Elle remplit nom, catégorie et portrait, puis valide.
-3. La proposition apparaît dans la liste de l'accueil et reste après un rechargement.
+3. La validation nettoie les espaces du nom et du portrait, vérifie les limites, la catégorie autorisée et l'absence de doublon (RD-01 à RD-05).
+4. La proposition apparaît en tête de la liste de l'accueil sans lien de détail, et reste après un rechargement (RM-02).
 
 ## 3. Écrans
 
@@ -96,13 +97,14 @@
 
 | Action | Résultat |
 | --- | --- |
-| Envoi avec un champ invalide | Erreur sous chaque champ fautif, reliée par `aria-describedby` et `aria-invalid`, focus sur le premier champ en erreur |
-| Envoi valide | Proposition ajoutée en tête de la liste de l'accueil, message « Proposition enregistrée », redirection vers l'accueil |
+| Envoi avec un champ invalide | Erreur sous chaque champ fautif, reliée par `aria-describedby` et `aria-invalid`, focus sur le premier champ en erreur ; les erreurs sont recalculées pendant la correction |
+| Saisie du portrait | Compteur de caractères annoncé, sur 500 maximum |
+| Envoi valide | Proposition ajoutée au stockage local, ajoutée en tête de la liste de l'accueil, message « Proposition enregistrée », redirection vers l'accueil |
 | Lien « Annuler » | Retour à l'accueil sans enregistrer |
 
 **États à prévoir**
 
-- Stockage indisponible : l'app fonctionne, la proposition reste en mémoire pour la session, et une note discrète indique qu'elle ne sera pas conservée.
+- Stockage indisponible : l'app reste utilisable ; la proposition validée est conservée uniquement en mémoire dans la page courante et affichée comme temporaire. Un message précise qu'elle ne peut pas survivre au rechargement ni apparaître sur l'accueil sans stockage.
 - Doublon de nom (RD-05) : erreur sous le champ nom, « Une fiche porte déjà ce nom ».
 
 **Accessibilité**

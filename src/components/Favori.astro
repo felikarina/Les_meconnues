@@ -13,13 +13,13 @@ const { identifiant, nom } = Astro.props;
   data-femme-id={identifiant}
   data-femme-nom={nom}
   aria-pressed="false"
-  aria-label={`Ajouter ${nom} aux favoris`}
+  aria-label={`Ajouter aux favoris : ${nom}`}
 >
   Ajouter aux favoris
 </button>
 
 <style>
-  .favori {
+  :global(.favori) {
     min-block-size: var(--size-control-min);
     box-sizing: border-box;
     padding-inline: var(--favori-padding-inline);
@@ -32,7 +32,7 @@ const { identifiant, nom } = Astro.props;
     cursor: pointer;
   }
 
-  .favori[aria-pressed='true'] {
+  :global(.favori[aria-pressed='true']) {
     background-color: var(--favori-selected-background);
     color: var(--favori-selected-color);
   }
