@@ -139,6 +139,13 @@ les-meconnues/
 - **Alternatives écartées** : un prédicat unique rempli de conditions, moins facile à étendre et à tester ; une hiérarchie de classes, inutile pour ces stratégies en JavaScript natif.
 - **Conséquences** : chaque critère peut être testé séparément et la composition doit vérifier la combinaison ET. Ajouter un critère revient à ajouter sa stratégie et à l'activer dans la composition, sans dépendance supplémentaire.
 
+### ADR-010 · Feuilles de style externes au HTML
+
+- **Contexte** : l'audit RWEB_0042 signale des blocs CSS intégrés au HTML. Astro inline automatiquement les petites feuilles de style du build, ce qui empêche leur mise en cache séparée.
+- **Décision** : désactiver l'inlining automatique avec `build.inlineStylesheets: 'never'` afin de servir les styles générés comme fichiers CSS externes.
+- **Alternatives écartées** : conserver l'inlining automatique, qui maintient les styles dans chaque document HTML et échoue au critère.
+- **Conséquences** : le navigateur fait des requêtes CSS séparées, mais peut mettre ces fichiers en cache entre les pages et les visites.
+
 ## 6. Sécurité
 
 - Aucun secret : le projet n'en a pas, tout est statique et côté client.

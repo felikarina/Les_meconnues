@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './print.css';
 
 :root {
   color: var(--color-text-default);

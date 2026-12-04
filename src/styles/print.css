@@ -1,0 +1,25 @@
+@media print {
+  .page__motif,
+  .navigation-site,
+  .page__stockage,
+  .page__statut,
+  .accueil__statut,
+  .fil-ariane,
+  .panneau-filtres,
+  .formulaire-proposition__formulaire,
+  .carte-femme__actions,
+  .bouton-action,
+  .introuvable__retour {
+    display: none !important;
+  }
+
+  .liste-femmes {
+    grid-template-columns: 1fr;
+    padding-inline-start: 0;
+  }
+
+  .carte-femme {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
