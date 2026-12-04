@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import femmes from '../../data/femmes.json';
+import Favori from '../../components/Favori.astro';
 
 export function getStaticPaths() {
   return femmes.map((femme) => ({
@@ -75,6 +76,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 
     <div class="portrait__texte">
       <p class="portrait__description">{femme.portrait}</p>
+      <Favori identifiant={femme.id} nom={femme.nom} />
 
     {femme.sources?.length > 0 && (
       <ul class="portrait__sources" aria-label={`Sources biographiques pour ${femme.nom}`}>

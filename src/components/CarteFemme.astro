@@ -1,4 +1,6 @@
 ---
+import Favori from './Favori.astro';
+
 type Image = {
   src: string;
   alt: string;
@@ -59,15 +61,18 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     }
   </header>
   <p class="carte-femme__portrait">{femme.portrait}</p>
-  {lienDetail && (
-    <a
-      class="carte-femme__lien"
-      href={`${baseUrl}femme/${femme.id}/`}
-      aria-label={`Découvrir le portrait de ${femme.nom}`}
-    >
-      Découvrir le portrait
-    </a>
-  )}
+  <div class="carte-femme__actions">
+    {lienDetail && (
+      <a
+        class="carte-femme__lien"
+        href={`${baseUrl}femme/${femme.id}/`}
+        aria-label={`Découvrir le portrait de ${femme.nom}`}
+      >
+        Découvrir le portrait
+      </a>
+    )}
+    <Favori identifiant={femme.id} nom={femme.nom} />
+  </div>
   {
     (femme.image || (femme.sources && femme.sources.length > 0)) && (
       <ul
@@ -200,6 +205,13 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
     min-block-size: var(--size-control-min);
     color: var(--carte-femme-source-color);
     font-weight: var(--font-weight-emphasis);
+  }
+
+  .carte-femme__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--accueil-list-gap);
   }
 
   .carte-femme__sources {

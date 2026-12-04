@@ -27,10 +27,17 @@ const {
     <div class="page">
       <header class="page__header">
         <a class="page__brand" href={import.meta.env.BASE_URL}>Les méconnues</a>
-        <nav class="page__navigation" aria-label="Navigation principale">
-          <a class="page__navigation-link" href={`${import.meta.env.BASE_URL}proposer/`}>Proposer une femme</a>
-        </nav>
+        <div class="page__navigation">
+          <p class="page__compteur" id="compteur-favoris" role="status" aria-live="polite">0 favoris</p>
+          <nav aria-label="Navigation principale">
+            <a class="page__navigation-link" href={`${import.meta.env.BASE_URL}proposer/`}>Proposer une femme</a>
+          </nav>
+        </div>
       </header>
+      <p class="page__stockage" id="stockage-indisponible" hidden>
+        Le stockage est indisponible : les favoris ne seront pas conservés après cette session.
+      </p>
+      <p class="page__statut" id="statut-favoris" role="status" aria-live="polite"></p>
       <main class="page__main" id="contenu">
         <div class="page__titre">
           <slot name="avant-titre" />
@@ -39,6 +46,9 @@ const {
         <slot />
       </main>
     </div>
+    <script>
+      import '../scripts/favoris.js';
+    </script>
   </body>
 </html>
 
@@ -80,6 +90,9 @@ const {
 
   .page__navigation {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--layout-main-gap);
   }
 
   .page__navigation-link {
@@ -88,6 +101,20 @@ const {
     min-block-size: var(--size-control-min);
     color: var(--color-text-brand);
     font-weight: var(--font-weight-emphasis);
+  }
+
+  .page__compteur,
+  .page__stockage,
+  .page__statut {
+    margin: var(--layout-title-margin);
+  }
+
+  .page__compteur {
+    color: var(--color-text-subtle);
+  }
+
+  .page__stockage {
+    color: var(--color-text-subtle);
   }
 
   .page__main {

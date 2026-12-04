@@ -1,0 +1,39 @@
+---
+type Props = {
+  identifiant: string;
+  nom: string;
+};
+
+const { identifiant, nom } = Astro.props;
+---
+
+<button
+  class="favori"
+  type="button"
+  data-femme-id={identifiant}
+  data-femme-nom={nom}
+  aria-pressed="false"
+  aria-label={`Ajouter ${nom} aux favoris`}
+>
+  Ajouter aux favoris
+</button>
+
+<style>
+  .favori {
+    min-block-size: var(--size-control-min);
+    box-sizing: border-box;
+    padding-inline: var(--favori-padding-inline);
+    border: var(--favori-border-width) solid var(--favori-border-color);
+    border-radius: var(--favori-radius);
+    background-color: var(--favori-background);
+    color: var(--favori-color);
+    font: inherit;
+    font-weight: var(--favori-font-weight);
+    cursor: pointer;
+  }
+
+  .favori[aria-pressed='true'] {
+    background-color: var(--favori-selected-background);
+    color: var(--favori-selected-color);
+  }
+</style>

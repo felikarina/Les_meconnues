@@ -87,6 +87,7 @@ les-meconnues/
 - **Décision** : deux clés dédiées, `les-meconnues:favoris:v1` (liste d'identifiants) et `les-meconnues:propositions:v1` (tableau conforme à RD-06), lues au chargement et écrites à chaque changement ; si le stockage est indisponible, l'app fonctionne et le signale discrètement.
 - **Alternatives écartées** : cookies, inadaptés et envoyés au serveur ; IndexedDB, surdimensionné pour quelques dizaines d'entrées.
 - **Conséquences** : données liées au navigateur, perdues si l'utilisatrice les efface (risque assumé au PRD §9) ; le schéma est décrit dans `docs/BACKEND_SCHEMA.md`.
+- **Implémentation** : les favoris utilisent deux stratégies échangeables conformes à l’interface `lire()` / `enregistrer(nouveauxFavoris)` : `creerStrategieFavorisLocalStorage(stockage)` pour la persistance et `creerStrategieFavorisMemoire(favorisInitial)` pour le repli session. L’initialisation sélectionne la stratégie applicable et bascule vers la mémoire si une écriture échoue.
 
 ### ADR-003 · Hydratation minimale, JS natif
 
