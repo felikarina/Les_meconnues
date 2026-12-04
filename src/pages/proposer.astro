@@ -9,9 +9,30 @@ const noms = femmes.map((femme) => femme.nom);
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+const adresseProposition = new URL(`${baseUrl}proposer/`, Astro.site).toString();
+const donneesStructurees = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Proposer une femme oubliée',
+  description: "Proposez une femme oubliée de l'Histoire à ajouter à la collection Les méconnues.",
+  url: adresseProposition,
+  inLanguage: 'fr',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Les méconnues',
+    url: new URL(baseUrl, Astro.site).toString(),
+  },
+};
 ---
 
-<BaseLayout titre="Proposer une femme oubliée">
+<BaseLayout
+  titre="Proposer une femme oubliée"
+  titrePage="Proposer une femme oubliée · Les méconnues"
+  description="Proposez une femme oubliée de l'Histoire à ajouter à la collection Les méconnues."
+  canonicalUrl={adresseProposition}
+  openGraphType="website"
+  jsonLd={donneesStructurees}
+>
   <nav class="fil-ariane" slot="avant-titre" aria-label="Fil d'Ariane">
     <ol class="fil-ariane__liste">
       <li><a href={baseUrl}>Accueil</a></li>

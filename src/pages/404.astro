@@ -1,8 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const adresse404 = new URL(`${baseUrl}404.html`, Astro.site).toString();
+const donneesStructurees = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Page introuvable · Les méconnues',
+  description: "La page demandée n'existe pas ou n'est plus disponible.",
+  url: adresse404,
+  inLanguage: 'fr',
+};
 ---
 
-<BaseLayout titre="Page introuvable">
+<BaseLayout
+  titre="Page introuvable"
+  titrePage="Page introuvable · Les méconnues"
+  description="La page demandée n'existe pas ou n'est plus disponible."
+  canonicalUrl={adresse404}
+  robots="noindex, follow"
+  openGraphType="website"
+  jsonLd={donneesStructurees}
+>
   <section class="introuvable surface-lecture" aria-labelledby="titre-introuvable">
     <h2 id="titre-introuvable" class="introuvable__titre">Ce portrait reste à découvrir.</h2>
     <p>Cette page n'existe pas ou n'est plus disponible.</p>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://felikarina.github.io/Les_meconnues/sitemap.xml

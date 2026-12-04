@@ -146,6 +146,13 @@ les-meconnues/
 - **Alternatives écartées** : conserver l'inlining automatique, qui maintient les styles dans chaque document HTML et échoue au critère.
 - **Conséquences** : le navigateur fait des requêtes CSS séparées, mais peut mettre ces fichiers en cache entre les pages et les visites.
 
+### ADR-011 · Métadonnées SEO/GEO et données structurées
+
+- **Contexte** : EX-03 exige des pages partageables avec des métadonnées propres ; le thème éditorial présente des biographies historiques pouvant être comprises comme des entités.
+- **Décision** : centraliser les métadonnées communes dans `BaseLayout.astro`, avec titre, description, URL canonique, Open Graph, robots et JSON-LD configurables par page. Les fiches de détail utilisent `Person` et `BreadcrumbList` ; l'accueil utilise `CollectionPage` avec un `ItemList` ; les pages utilitaires utilisent `WebPage`.
+- **Alternatives écartées** : duplications de balises dans chaque page, moins fiables lors des évolutions ; données structurées absentes, moins lisibles pour les moteurs et les systèmes de réponse.
+- **Conséquences** : chaque document statique possède des métadonnées propres au build, sans dépendance externe ni donnée dynamique.
+
 ## 6. Sécurité
 
 - Aucun secret : le projet n'en a pas, tout est statique et côté client.

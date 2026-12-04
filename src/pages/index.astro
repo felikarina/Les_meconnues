@@ -11,11 +11,34 @@ const categories = [...new Set(femmes.map((femme) => femme.categorie))]
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+const adresseAccueil = new URL(baseUrl, Astro.site).toString();
+const donneesStructurees = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Les méconnues',
+  description: "Découvrez les femmes oubliées ou méconnues de l'Histoire.",
+  url: adresseAccueil,
+  inLanguage: 'fr',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: femmes.length,
+    itemListElement: femmes.map((femme, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: femme.nom,
+      url: new URL(`${baseUrl}femme/${femme.id}/`, Astro.site).toString(),
+    })),
+  },
+};
 ---
 
 <BaseLayout
   titre="Les méconnues"
   titrePage="Les méconnues"
+  description="Découvrez les femmes oubliées ou méconnues de l'Histoire à travers leurs portraits et leurs sources."
+  canonicalUrl={adresseAccueil}
+  openGraphType="website"
+  jsonLd={donneesStructurees}
   favorisInitialisesParPage={femmes.length > 0}
 >
   {femmes.length > 0 && (

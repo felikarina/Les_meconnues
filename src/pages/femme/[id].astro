@@ -14,12 +14,57 @@ const { femme } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+const adresseAccueil = new URL(baseUrl, Astro.site).toString();
+const adressePortrait = new URL(`${baseUrl}femme/${femme.id}/`, Astro.site).toString();
+const imagePortrait = femme.image
+  ? new URL(`${baseUrl}${femme.image.src}`, Astro.site).toString()
+  : undefined;
+const donneesStructurees = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: femme.nom,
+    description: femme.portrait,
+    url: adressePortrait,
+    inLanguage: 'fr',
+    ...(imagePortrait ? { image: imagePortrait } : {}),
+    ...(femme.periode ? { description: `${femme.portrait} Période : ${femme.periode}.` } : {}),
+    ...(femme.categorie ? { knowsAbout: femme.categorie } : {}),
+    ...(femme.sources?.length ? { sameAs: femme.sources } : {}),
+    mainEntityOfPage: {
+      '@type': 'ProfilePage',
+      '@id': adressePortrait,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Accueil',
+        item: adresseAccueil,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: femme.nom,
+        item: adressePortrait,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   titre={femme.nom}
   titrePage={`${femme.nom} · Les méconnues`}
   description={femme.portrait}
+  canonicalUrl={adressePortrait}
+  openGraphImage={imagePortrait}
+  openGraphType="article"
+  jsonLd={donneesStructurees}
 >
   <nav class="fil-ariane" slot="avant-titre" aria-label="Fil d'Ariane">
     <ol class="fil-ariane__liste">

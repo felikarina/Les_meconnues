@@ -7,6 +7,11 @@ interface Props {
   description?: string;
   titrePage?: string;
   favorisInitialisesParPage?: boolean;
+  canonicalUrl?: string;
+  openGraphImage?: string;
+  openGraphType?: 'website' | 'article';
+  robots?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -14,10 +19,24 @@ const {
   description = "Des femmes qu'on a oublié de raconter.",
   titrePage = `${titre} · Les méconnues`,
   favorisInitialisesParPage = false,
+  canonicalUrl,
+  openGraphImage,
+  openGraphType = 'website',
+  robots = 'index, follow',
+  jsonLd,
 } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+const adresseCanonique =
+  canonicalUrl ??
+  new URL(Astro.url.pathname, Astro.site).toString();
+const jsonLdScript = jsonLd
+  ? JSON.stringify(jsonLd)
+      .replaceAll('<', '\\u003C')
+      .replaceAll('>', '\\u003E')
+      .replaceAll('&', '\\u0026')
+  : null;
 ---
 
 <!doctype html>
@@ -25,8 +44,24 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content={robots} />
     <meta name="description" content={description} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Les méconnues" />
+    <meta property="og:type" content={openGraphType} />
+    <meta property="og:title" content={titrePage} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresseCanonique} />
+    {openGraphImage && <meta property="og:image" content={openGraphImage} />}
+    <meta name="twitter:card" content={openGraphImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={titrePage} />
+    <meta name="twitter:description" content={description} />
+    {openGraphImage && <meta name="twitter:image" content={openGraphImage} />}
+    <link rel="canonical" href={adresseCanonique} />
     <title>{titrePage}</title>
+    {jsonLdScript && (
+      <script type="application/ld+json" set:html={jsonLdScript}></script>
+    )}
   </head>
   <body>
     <svg
