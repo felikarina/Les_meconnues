@@ -113,6 +113,7 @@
   --accueil-filter-gap: var(--primitive-space-1);
   --accueil-filter-control-padding-inline: var(--primitive-space-4);
   --accueil-content-margin: var(--primitive-space-0);
+  --panneau-filtres-favoris-input-size: 32px;
 
   --badge-editorial-categorie-background: var(--primitive-color-green-700);
   --badge-editorial-categorie-color: var(--color-text-default);

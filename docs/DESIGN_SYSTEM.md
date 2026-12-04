@@ -84,6 +84,7 @@ Les thèmes futurs redéfiniront les tokens sémantiques, sans modifier les comp
 | --- | --- | --- |
 | `--layout-*` | `BaseLayout.astro` | Marges, espacements, motif d'arrière-plan, intensité et épaisseur du trait, bordure d'en-tête et identité du site |
 | `--accueil-*` | `pages/index.astro` | Espacements de section et de liste |
+| `--panneau-filtres-*` | `PanneauFiltres.astro` | Dimensions des contrôles spécifiques du panneau de filtres |
 | `--badge-editorial-*` | `BadgeEditorial.astro` | Fonds et couleurs des variantes catégorie et période |
 | `--carte-femme-*` | `CarteFemme.astro` | Espacement, fond, bordure, rayon, ombre, couleurs et dimensions du portrait |
 

@@ -90,8 +90,14 @@ const { categories } = Astro.props;
     min-block-size: var(--size-control-min);
   }
 
+  .panneau-filtres__favoris label {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--size-control-min);
+  }
+
   .panneau-filtres__favoris input {
-    inline-size: var(--size-control-min);
-    block-size: var(--size-control-min);
+    inline-size: var(--panneau-filtres-favoris-input-size);
+    block-size: var(--panneau-filtres-favoris-input-size);
   }
 </style>
