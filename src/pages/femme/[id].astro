@@ -26,7 +26,6 @@ const donneesStructurees = [
     name: femme.nom,
     description: femme.portrait,
     url: adressePortrait,
-    inLanguage: 'fr',
     ...(imagePortrait ? { image: imagePortrait } : {}),
     ...(femme.periode ? { description: `${femme.portrait} Période : ${femme.periode}.` } : {}),
     ...(femme.categorie ? { knowsAbout: femme.categorie } : {}),
@@ -34,6 +33,7 @@ const donneesStructurees = [
     mainEntityOfPage: {
       '@type': 'ProfilePage',
       '@id': adressePortrait,
+      inLanguage: 'fr',
     },
   },
   {
