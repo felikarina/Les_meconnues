@@ -3,7 +3,7 @@
     "id": "ada-lovelace",
     "nom": "Ada Lovelace",
     "categorie": "Sciences",
-    "portrait": "Mathématicienne britannique, elle publie en 1843 des notes sur la machine analytique de Charles Babbage, dont une méthode détaillée pour calculer des nombres de Bernoulli.",
+    "portrait": "Mathématicienne britannique, Ada Lovelace publie en 1843 des notes sur la machine analytique conçue par Charles Babbage. Elle y décrit une suite d'opérations permettant de calculer les nombres de Bernoulli, considérée comme le premier programme destiné à une machine. Ses écrits imaginent aussi que ces machines pourraient traiter autre chose que des nombres, une intuition qui dépasse les capacités techniques de son époque.",
     "periode": "1815 - 1852",
     "image": {
       "src": "images/femmes/ada-lovelace.webp",
@@ -22,7 +22,7 @@
     "id": "lise-meitner",
     "nom": "Lise Meitner",
     "categorie": "Sciences",
-    "portrait": "Physicienne austro-suédoise, elle contribue avec Otto Frisch à l'explication théorique de la fission nucléaire, à partir des résultats expérimentaux d'Otto Hahn et Fritz Strassmann.",
+    "portrait": "Physicienne née à Vienne et devenue suédoise, Lise Meitner étudie la radioactivité et travaille pendant des décennies avec le chimiste Otto Hahn. Réfugiée en Suède après avoir fui l'Allemagne nazie, elle interprète avec son neveu Otto Frisch les résultats de Hahn et Fritz Strassmann : leur explication théorique décrit la fission d'un noyau d'uranium. Le prix Nobel de chimie récompense Hahn seul en 1944, alors que la contribution de Meitner reste essentielle à cette découverte.",
     "periode": "1878 - 1968",
     "image": {
       "src": "images/femmes/lise-meitner.webp",
@@ -41,7 +41,7 @@
     "id": "alice-guy-blache",
     "nom": "Alice Guy-Blaché",
     "categorie": "Arts",
-    "portrait": "Réalisatrice et productrice pionnière du cinéma, elle tourne son premier film en 1896 et dirige ensuite des centaines de films muets.",
+    "portrait": "Réalisatrice, scénariste et productrice française, Alice Guy-Blaché tourne La Fée aux choux en 1896, au début de l'histoire du cinéma. Elle travaille ensuite pour la société Gaumont, où elle développe des films de fiction et dirige des équipes de tournage. Installée aux États-Unis, elle fonde son propre studio et réalise des centaines de films muets. Son rôle de pionnière a longtemps été minimisé dans les récits consacrés aux débuts du cinéma.",
     "periode": "1873 - 1968",
     "image": {
       "src": "images/femmes/alice-guy-blache.webp",
@@ -60,7 +60,7 @@
     "id": "artemisia-gentileschi",
     "nom": "Artemisia Gentileschi",
     "categorie": "Arts",
-    "portrait": "Peintre italienne de l'époque baroque, elle réalise des œuvres reconnues pour leurs sujets bibliques et mythologiques, dont plusieurs mettent en scène des héroïnes.",
+    "portrait": "Peintre italienne de l'époque baroque, Artemisia Gentileschi se forme à Rome avant de travailler dans plusieurs villes d'Italie et à Londres. Elle peint des sujets bibliques et mythologiques, notamment Judith et Holopherne, et donne une place marquante à des héroïnes confrontées à la violence ou à l'épreuve. Première femme admise à l'Académie des beaux-arts de Florence, elle mène une carrière reconnue à une époque où les femmes ont rarement accès aux ateliers professionnels.",
     "periode": "1593 - vers 1656",
     "image": {
       "src": "images/femmes/artemisia-gentileschi.webp",
@@ -79,7 +79,7 @@
     "id": "noor-inayat-khan",
     "nom": "Noor Inayat Khan",
     "categorie": "Résistance",
-    "portrait": "Agente britannique du Special Operations Executive, elle sert comme opératrice radio dans la France occupée pendant la Seconde Guerre mondiale. Capturée, elle est exécutée à Dachau en 1944.",
+    "portrait": "Noor Inayat Khan, écrivaine d'origine indienne, devient opératrice radio du Special Operations Executive britannique. Envoyée en France occupée en 1943, elle maintient les liaisons clandestines après l'arrestation de nombreux agents de son réseau. Dénoncée et capturée, elle refuse de livrer des renseignements malgré les interrogatoires et la torture. Elle est exécutée à Dachau en 1944 et reçoit à titre posthume des distinctions britanniques et françaises.",
     "periode": "1914 - 1944",
     "image": {
       "src": "images/femmes/noor-inayat-khan.webp",
@@ -99,7 +99,7 @@
     "id": "andree-de-jongh",
     "nom": "Andrée de Jongh",
     "categorie": "Résistance",
-    "portrait": "Résistante belge, elle cofonde la ligne Comète, un réseau qui aide des aviateurs alliés à rejoindre l'Espagne depuis la Belgique et la France occupées.",
+    "portrait": "Infirmière belge, Andrée de Jongh fonde avec son père et d'autres résistants la ligne Comète pendant l'occupation allemande. Le réseau organise le passage d'aviateurs alliés abattus vers l'Espagne, puis leur retour en Grande-Bretagne, en leur fournissant des guides et de faux papiers. Elle accompagne elle-même plusieurs fugitifs à travers la France et les Pyrénées. Arrêtée en 1943, elle survit à la déportation et reçoit après la guerre des décorations de plusieurs pays alliés.",
     "periode": "1916 - 2007",
     "image": {
       "src": "images/femmes/andree-de-jongh.webp",
@@ -118,7 +118,7 @@
     "id": "jeanne-baret",
     "nom": "Jeanne Baret",
     "categorie": "Exploration",
-    "portrait": "Botaniste française, elle participe déguisée en homme à l'expédition de Bougainville et devient la première femme connue à avoir fait le tour du monde.",
+    "portrait": "Botaniste française, Jeanne Baret embarque en 1766 sur l'expédition de Louis-Antoine de Bougainville, vêtue en homme sous le nom de Jean Baret. Assistante du botaniste Philibert Commerson, elle contribue à la collecte de plantes durant le voyage. Son identité est révélée à Tahiti et elle quitte ensuite l'expédition à l'île Maurice. Elle est reconnue comme la première femme connue à avoir accompli un tour du monde.",
     "periode": "1740 - 1807",
     "image": {
       "src": "images/femmes/jeanne-baret.webp",
@@ -137,10 +137,10 @@
     "id": "alexandra-david-neel",
     "nom": "Alexandra David-Néel",
     "categorie": "Exploration",
-    "portrait": "Exploratrice et écrivaine française, elle voyage au Tibet et séjourne à Lhassa en 1924, puis relate ses expériences dans plusieurs ouvrages.",
+    "portrait": "Exploratrice et écrivaine française, Alexandra David-Néel apprend plusieurs langues et étudie les traditions bouddhistes avant de voyager en Asie. En 1924, après un long séjour dans la région himalayenne, elle atteint Lhassa à une époque où l'accès des étrangers y est interdit. Elle raconte ses déplacements, ses rencontres et ses études dans des récits de voyage qui connaissent un large public. De retour en France, elle poursuit ses recherches et son activité d'écrivaine jusqu'à un âge avancé.",
     "periode": "1868 - 1969",
     "image": {
-      "src": "images/femmes/alexandra-david-neel.jpg",
+      "src": "images/femmes/alexandra-david-neel.webp",
       "alt": "Photographie d’Alexandra David-Néel lorsqu’elle était jeune.",
       "credit": "Auteur inconnu",
       "source": "https://commons.wikimedia.org/wiki/File:Alexandra_David-N%C3%A9el%2C_also_know_as_Louise_Eugenie_Alexandrine_Marie_David_19th_century_%28cropped%29.gif",
@@ -156,8 +156,18 @@
     "id": "rebecca-lee-crumpler",
     "nom": "Rebecca Lee Crumpler",
     "categorie": "Médecine",
-    "portrait": "Médecin américaine, elle est la première femme noire connue à obtenir un diplôme de médecine aux États-Unis. Après la guerre de Sécession, elle soigne notamment des personnes anciennement réduites en esclavage.",
+    "portrait": "Médecin américaine, Rebecca Lee Crumpler est la première femme noire connue à obtenir un diplôme de médecine aux États-Unis, en 1864. Après la guerre de Sécession, elle soigne en Virginie des personnes récemment libérées de l'esclavage, puis exerce à Boston. En 1883, elle publie A Book of Medical Discourses, un ouvrage destiné aux femmes et aux familles, où elle rassemble aussi des conseils de santé issus de sa pratique.",
     "periode": "1831 - 1895",
+    "image": {
+      "src": "images/femmes/rebecca-lee-crumpler.webp",
+      "alt": "Illustration contemporaine inspirée de Rebecca Lee Crumpler, sans ressemblance historique vérifiée.",
+      "credit": "Mgaraizabal, illustration contemporaine",
+      "source": "https://commons.wikimedia.org/wiki/File:Rebecca_Lee_Crumpler_20260215.jpg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
     "sources": [
       "https://www.britannica.com/biography/Rebecca-Lee-Crumpler"
     ]
@@ -166,7 +176,7 @@
     "id": "tu-youyou",
     "nom": "Tu Youyou",
     "categorie": "Médecine",
-    "portrait": "Pharmacologue chinoise, elle découvre l'artémisinine, un traitement contre le paludisme. Cette découverte lui vaut la moitié du prix Nobel de physiologie ou médecine en 2015.",
+    "portrait": "Pharmacologue chinoise, Tu Youyou dirige une équipe qui étudie des remèdes traditionnels pour trouver de nouveaux traitements contre le paludisme. En revenant à un texte ancien décrivant l'armoise annuelle, elle adapte une méthode d'extraction à basse température et obtient l'artémisinine, un composé efficace contre le parasite. Le médicament contribue depuis à sauver des millions de vies. Elle partage le prix Nobel de physiologie ou médecine 2015 avec William C. Campbell et Satoshi Ōmura.",
     "periode": "1930 -",
     "image": {
       "src": "images/femmes/tu-youyou.webp",
@@ -186,7 +196,7 @@
     "id": "alice-milliat",
     "nom": "Alice Milliat",
     "categorie": "Sport",
-    "portrait": "Dirigeante sportive française et défenseuse du sport féminin, elle organise à Paris en 1922 les premiers Jeux mondiaux féminins.",
+    "portrait": "Dirigeante sportive française et ancienne rameuse, Alice Milliat défend l'accès des femmes aux compétitions d'athlétisme, alors que le programme olympique les exclut largement. Elle préside la Fédération des sociétés féminines sportives de France et organise à Paris, en 1922, les premiers Jeux mondiaux féminins. Cette rencontre internationale pousse les instances sportives à ouvrir davantage d'épreuves aux femmes et contribue à structurer le sport féminin.",
     "periode": "1884 - 1957",
     "image": {
       "src": "images/femmes/alice-milliat.webp",
@@ -205,7 +215,7 @@
     "id": "wilma-rudolph",
     "nom": "Wilma Rudolph",
     "categorie": "Sport",
-    "portrait": "Sprinteuse américaine, elle remporte trois médailles d'or d'athlétisme aux Jeux olympiques de Rome en 1960, devenant la première Américaine à réaliser cet exploit lors d'une même édition.",
+    "portrait": "Sprinteuse américaine du Tennessee, Wilma Rudolph surmonte plusieurs maladies et une paralysie temporaire de la jambe dans son enfance. Elle retrouve la marche, découvre l'athlétisme et intègre l'équipe olympique. Aux Jeux de Rome en 1960, elle remporte trois médailles d'or sur 100 mètres, 200 mètres et relais 4 × 100 mètres, devenant la première Américaine à gagner trois titres d'athlétisme lors d'une même édition. Après sa carrière, elle encourage les jeunes à pratiquer le sport.",
     "periode": "1940 - 1994",
     "image": {
       "src": "images/femmes/wilma-rudolph.webp",
@@ -218,6 +228,314 @@
     },
     "sources": [
       "https://www.womenshistory.org/education-resources/biographies/wilma-rudolph"
+    ]
+  },
+  {
+    "id": "katherine-johnson",
+    "nom": "Katherine Johnson",
+    "categorie": "Sciences",
+    "portrait": "Mathématicienne afro-américaine, Katherine Johnson calcule les trajectoires de plusieurs vols spatiaux au centre Langley de la NASA. Ses calculs vérifiés à la main contribuent au vol orbital de John Glenn en 1962, puis aux missions Apollo. Elle travaille dans une équipe de calculatrices noires soumise à la ségrégation; sa précision lui vaut la confiance des astronautes. Son parcours est raconté dans le livre et le film Les Figures de l'ombre.",
+    "periode": "1918 - 2020",
+    "image": {
+      "src": "images/femmes/katherine-johnson.webp",
+      "alt": "Photographie d'archive de Katherine Johnson à la NASA en 1983.",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_1983.jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.nasa.gov/history/katherine-johnson-the-girl-who-loved-to-count/"
+    ]
+  },
+  {
+    "id": "grace-hopper",
+    "nom": "Grace Hopper",
+    "categorie": "Sciences",
+    "portrait": "Informaticienne et officière de la marine américaine, Grace Hopper participe à la programmation du calculateur Harvard Mark I pendant la Seconde Guerre mondiale. Elle contribue au développement de compilateurs et défend des instructions proches du langage courant. Son travail aide à la création de COBOL, utilisé pour les applications commerciales. Elle poursuit sa carrière dans la marine jusqu'à 79 ans et popularise le terme « déboguer » après la découverte d'un insecte dans un ordinateur.",
+    "periode": "1906 - 1992",
+    "image": {
+      "src": "images/femmes/grace-hopper.webp",
+      "alt": "Photographie officielle de la commodore Grace M. Hopper de la marine américaine.",
+      "credit": "James S. Davis, U.S. Navy",
+      "source": "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.britannica.com/biography/Grace-Hopper"
+    ]
+  },
+  {
+    "id": "sophie-scholl",
+    "nom": "Sophie Scholl",
+    "categorie": "Résistance",
+    "portrait": "Étudiante allemande, Sophie Scholl rejoint avec son frère Hans et d'autres jeunes le groupe de résistance non violente La Rose blanche. À Munich, ils rédigent et distribuent des tracts qui dénoncent les crimes du régime nazi et appellent la population à résister. Arrêtés en février 1943 après avoir diffusé des tracts dans leur université, Sophie, Hans et Christoph Probst sont condamnés à mort par un tribunal populaire. Ils sont exécutés quelques heures plus tard.",
+    "periode": "1921 - 1943",
+    "image": {
+      "src": "images/femmes/sophie-scholl.webp",
+      "alt": "Photographie policière de Sophie Scholl prise après son arrestation en 1943.",
+      "credit": "Policier allemand inconnu",
+      "source": "https://commons.wikimedia.org/wiki/File:Gestapo_photo_of_Sophie_Scholl_taken_after_her_capture_on_February_18,_1943-2.jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://encyclopedia.ushmm.org/content/en/article/white-rose"
+    ]
+  },
+  {
+    "id": "harriet-tubman",
+    "nom": "Harriet Tubman",
+    "categorie": "Résistance",
+    "portrait": "Née en esclavage dans le Maryland, Harriet Tubman s'enfuit vers le Nord en 1849, puis retourne guider d'autres personnes vers la liberté par le chemin de fer clandestin. Pendant la guerre de Sécession, elle travaille comme infirmière, éclaireuse et espionne pour l'Union. Après l'abolition, elle défend aussi le droit de vote des femmes.",
+    "periode": "vers 1822 - 1913",
+    "image": {
+      "src": "images/femmes/harriet-tubman.webp",
+      "alt": "Photographie d'Harriet Tubman prise vers 1885.",
+      "credit": "Horatio Seymour Squyer",
+      "source": "https://commons.wikimedia.org/wiki/File:Harriet_Tubman_(circa_1885).jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.nps.gov/people/harriet-tubman.htm"
+    ]
+  },
+  {
+    "id": "josephine-baker",
+    "nom": "Joséphine Baker",
+    "categorie": "Arts",
+    "portrait": "Danseuse et chanteuse née aux États-Unis, Joséphine Baker devient une vedette à Paris dans les années 1920, puis obtient la nationalité française. Pendant la Seconde Guerre mondiale, elle met sa célébrité au service de la Résistance : elle recueille des informations lors de ses tournées et les transmet à des agents alliés. Après la guerre, elle s'engage contre la ségrégation raciale et adopte avec son mari douze enfants de différentes origines, qu'elle présente comme une « tribu arc-en-ciel ».",
+    "periode": "1906 - 1975",
+    "image": {
+      "src": "images/femmes/josephine-baker.webp",
+      "alt": "Photographie de studio de Joséphine Baker réalisée par le Studio Harcourt.",
+      "credit": "Studio Harcourt",
+      "source": "https://commons.wikimedia.org/wiki/File:Baker_Harcourt_1940_2.jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.britannica.com/biography/Josephine-Baker"
+    ]
+  },
+  {
+    "id": "berthe-morisot",
+    "nom": "Berthe Morisot",
+    "categorie": "Arts",
+    "portrait": "Peintre française, Berthe Morisot participe à la première exposition impressionniste de 1874. Elle peint des scènes quotidiennes, des jardins et des portraits avec une touche rapide et lumineuse. Sa carrière se développe dans un milieu artistique où les femmes sont rarement admises dans les institutions. Son ami et beau-frère Édouard Manet réalise plusieurs portraits d'elle; Morisot est elle-même une artiste reconnue et influente.",
+    "periode": "1841 - 1895",
+    "image": {
+      "src": "images/femmes/berthe-morisot.webp",
+      "alt": "Portrait de Berthe Morisot peint par Édouard Manet en 1869.",
+      "credit": "Édouard Manet",
+      "source": "https://commons.wikimedia.org/wiki/File:Berthe_Morisot_(1869)_-_Edouard_Manet_(Cleveland_Museum_of_Art,1958.34).jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.metmuseum.org/toah/hd/mori/hd_mori.htm"
+    ]
+  },
+  {
+    "id": "hedy-lamarr",
+    "nom": "Hedy Lamarr",
+    "categorie": "Arts",
+    "portrait": "Actrice née à Vienne, Hedy Lamarr devient une vedette à Hollywood après avoir quitté l'Europe avant la Seconde Guerre mondiale. Avec le compositeur George Antheil, elle imagine un système de saut de fréquence pour rendre les torpilles radioguidées plus difficiles à brouiller. Leur brevet est déposé en 1942. La marine américaine ne l'utilise pas alors, mais le principe inspirera plus tard des technologies de communication sans fil. Elle est longtemps connue surtout pour ses rôles au cinéma.",
+    "periode": "1914 - 2000",
+    "image": {
+      "src": "images/femmes/hedy-lamarr.webp",
+      "alt": "Photographie de Hedy Lamarr dans le film The Heavenly Body, sorti en 1944.",
+      "credit": "Metro-Goldwyn-Mayer",
+      "source": "https://commons.wikimedia.org/wiki/File:Hedy_Lamarr_in_The_Heavenly_Body_1944.jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.britannica.com/biography/Hedy-Lamarr"
+    ]
+  },
+  {
+    "id": "bessie-coleman",
+    "nom": "Bessie Coleman",
+    "categorie": "Exploration",
+    "portrait": "Aviatrice américaine, Bessie Coleman part en France pour apprendre à piloter après que les écoles américaines lui ont refusé l'accès en raison de son origine et de son sexe. En 1921, elle obtient une licence internationale de pilote, première femme noire américaine à y parvenir. De retour au pays, elle se produit dans des spectacles aériens et veut ouvrir une école de pilotage accessible aux personnes noires. Elle meurt dans un accident avant de réaliser ce projet.",
+    "periode": "1892 - 1926",
+    "image": {
+      "src": "images/femmes/bessie-coleman.webp",
+      "alt": "Photographie d'archive de l'aviatrice Bessie Coleman conservée par le National Air and Space Museum.",
+      "credit": "National Air and Space Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Bessie_Coleman,_First_African_American_Pilot_-_GPN-2004-00027.jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://airandspace.si.edu/stories/editorial/bessie-coleman"
+    ]
+  },
+  {
+    "id": "sacagawea",
+    "nom": "Sacagawea",
+    "categorie": "Exploration",
+    "portrait": "Femme shoshone, Sacagawea accompagne l'expédition de Lewis et Clark à partir de 1804 avec son jeune fils. Interprète et guide, elle aide l'équipe à communiquer avec des communautés et à traverser les Rocheuses. Les récits de l'expédition documentent certaines de ses interventions, mais les détails de sa vie et de sa mort restent discutés. L'image montre une sculpture, pas un portrait authentifié.",
+    "periode": "vers 1788 - après 1812",
+    "image": {
+      "src": "images/femmes/sacagawea.webp",
+      "alt": "Illustration ancienne d'une statue représentant Sacagawea; aucun portrait authentifié d'elle n'est connu.",
+      "credit": "Auteur inconnu",
+      "source": "https://commons.wikimedia.org/wiki/File:Sacagawea_statue_from_Gaston%27s_Centennial_History_of_Oregon.png",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.nps.gov/people/sacagawea.htm"
+    ]
+  },
+  {
+    "id": "mary-seacole",
+    "nom": "Mary Seacole",
+    "categorie": "Médecine",
+    "portrait": "Soignante jamaïcaine d'origine écossaise, Mary Seacole apprend les soins auprès de sa mère et se forme en voyageant. Pendant la guerre de Crimée, elle se rend près du front après le refus de sa demande pour rejoindre les infirmières britanniques. Elle y ouvre le British Hotel, où elle vend des provisions et soigne des soldats. Revenue en Angleterre, elle publie ses mémoires, l'une des premières autobiographies d'une femme noire britannique.",
+    "periode": "1805 - 1881",
+    "image": {
+      "src": "images/femmes/mary-seacole.webp",
+      "alt": "Portrait peint de Mary Seacole réalisé par Albert Charles Challen.",
+      "credit": "Albert Charles Challen",
+      "source": "https://commons.wikimedia.org/wiki/File:Seacole_-_Challen.jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.britannica.com/biography/Mary-Seacole"
+    ]
+  },
+  {
+    "id": "florence-nightingale",
+    "nom": "Florence Nightingale",
+    "categorie": "Médecine",
+    "portrait": "Infirmière et statisticienne britannique, Florence Nightingale organise les soins aux soldats pendant la guerre de Crimée. Elle constate que l'hygiène et la ventilation des hôpitaux influencent la mortalité, puis rassemble des données pour convaincre les autorités de réformer les soins. De retour au Royaume-Uni, elle contribue à la formation des infirmières et utilise des graphiques pour rendre ses résultats compréhensibles.",
+    "periode": "1820 - 1910",
+    "image": {
+      "src": "images/femmes/florence-nightingale.webp",
+      "alt": "Portrait photographique de Florence Nightingale par Henry Hering.",
+      "credit": "Henry Hering",
+      "source": "https://commons.wikimedia.org/wiki/File:Florence_Nightingale_(H_Hering_NPG_x82368).jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.britannica.com/biography/Florence-Nightingale"
+    ]
+  },
+  {
+    "id": "alice-coachman",
+    "nom": "Alice Coachman",
+    "categorie": "Sport",
+    "portrait": "Athlète américaine du saut en hauteur, Alice Coachman s'entraîne dans un sud des États-Unis marqué par la ségrégation. Elle remporte le titre olympique à Londres en 1948 avec un saut de 1,68 mètre et devient la première femme noire américaine médaillée d'or aux Jeux. Après sa carrière sportive, elle se consacre à l'éducation et encourage les jeunes athlètes.",
+    "periode": "1923 - 2014",
+    "image": {
+      "src": "images/femmes/alice-coachman.webp",
+      "alt": "Photographie d'Alice Coachman, championne olympique du saut en hauteur en 1948.",
+      "credit": "berria.eus",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_Coachman._1948_urtea.jpg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sources": [
+      "https://www.olympics.com/en/athletes/alice-coachman"
+    ]
+  },
+  {
+    "id": "billie-jean-king",
+    "nom": "Billie Jean King",
+    "categorie": "Sport",
+    "portrait": "Joueuse de tennis américaine, Billie Jean King remporte 39 titres du Grand Chelem en simple et en double. En 1973, sa victoire contre Bobby Riggs lors du match surnommé « la bataille des sexes » attire l'attention sur les inégalités dans le sport. Elle milite pour l'égalité des primes, contribue à la création du circuit professionnel féminin et fonde la Women's Tennis Association. Sa carrière associe haut niveau sportif et engagement durable pour les droits des femmes et des personnes LGBTQ+.",
+    "periode": "1943 -",
+    "image": {
+      "src": "images/femmes/billie-jean-king.webp",
+      "alt": "Photographie de Billie Jean King au festival de Sundance en 2026.",
+      "credit": "Claire Fridkin",
+      "source": "https://commons.wikimedia.org/wiki/File:Billie_Jean_King_at_the_2026_Sundance_Film_Festival_02_(cropped).jpg",
+      "license": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    "sources": [
+      "https://www.britannica.com/biography/Billie-Jean-King"
+    ]
+  },
+  {
+    "id": "toni-morrison",
+    "nom": "Toni Morrison",
+    "categorie": "Littérature",
+    "portrait": "Romancière et éditrice américaine, Toni Morrison explore la mémoire, l'identité et les conséquences de l'esclavage et du racisme. Son roman Beloved reçoit le prix Pulitzer en 1988. En 1993, elle devient la première femme noire à recevoir le prix Nobel de littérature. Elle enseigne aussi et accompagne d'autres écrivains comme éditrice, contribuant à élargir la place des voix afro-américaines dans l'édition.",
+    "periode": "1931 - 2019",
+    "image": {
+      "src": "images/femmes/toni-morrison.webp",
+      "alt": "Photographie de l'écrivaine Toni Morrison.",
+      "credit": "John Mathew Smith",
+      "source": "https://commons.wikimedia.org/wiki/File:Toni_Morrison.jpg",
+      "license": {
+        "name": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    },
+    "sources": [
+      "https://www.nobelprize.org/prizes/literature/1993/morrison/biographical/"
+    ]
+  },
+  {
+    "id": "olympe-de-gouges",
+    "nom": "Olympe de Gouges",
+    "categorie": "Droits des femmes",
+    "portrait": "Autrice et militante française, Olympe de Gouges écrit des pièces de théâtre et des textes politiques pendant la Révolution. En 1791, elle publie la Déclaration des droits de la femme et de la citoyenne, qui reprend les principes de la Déclaration de 1789 et réclame pour les femmes les mêmes droits civils et politiques. Elle défend aussi l'abolition de l'esclavage et critique la violence politique. Condamnée par le Tribunal révolutionnaire, elle est guillotinée en 1793.",
+    "periode": "1748 - 1793",
+    "image": {
+      "src": "images/femmes/olympe-de-gouges.webp",
+      "alt": "Portrait peint d'Olympe de Gouges attribué à Alexander Kucharsky.",
+      "credit": "Alexander Kucharsky",
+      "source": "https://commons.wikimedia.org/wiki/File:Marie-Olympe-de-Gouges.jpg",
+      "license": {
+        "name": "Domaine public"
+      }
+    },
+    "sources": [
+      "https://www.britannica.com/biography/Olympe-de-Gouges"
+    ]
+  },
+  {
+    "id": "wangari-maathai",
+    "nom": "Wangari Maathai",
+    "categorie": "Environnement",
+    "portrait": "Biologiste et militante kényane, Wangari Maathai fonde en 1977 le mouvement Ceinture verte, qui mobilise des femmes pour planter des arbres et lutter contre l'érosion. Le programme soutient aussi l'emploi local et la participation citoyenne. Malgré les menaces liées à son engagement pour l'environnement et la démocratie, elle poursuit son action. En 2004, elle devient la première femme africaine à recevoir le prix Nobel de la paix.",
+    "periode": "1940 - 2011",
+    "image": {
+      "src": "images/femmes/wangari-maathai.webp",
+      "alt": "Photographie de Wangari Maathai à Nairobi.",
+      "credit": "Fredrick Onyango",
+      "source": "https://commons.wikimedia.org/wiki/File:Wangari_Maathai_in_Nairobi.jpg",
+      "license": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    "sources": [
+      "https://www.nobelprize.org/prizes/peace/2004/maathai/biographical/"
     ]
   }
 ]
