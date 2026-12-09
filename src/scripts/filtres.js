@@ -1,5 +1,7 @@
 import { lireFavorisNavigateur } from './favoris.js';
 
+const TAILLE_PAGE = 8;
+
 export function normaliserTexte(valeur) {
   return String(valeur ?? '')
     .normalize('NFD')
@@ -50,6 +52,11 @@ export function filtrerFemmes(femmes, strategies) {
   );
 }
 
+export function paginerFemmes(femmes, page, taillePage = TAILLE_PAGE) {
+  const debut = Math.max(0, page - 1) * taillePage;
+  return femmes.slice(debut, debut + taillePage);
+}
+
 function initialiserFiltres() {
   const formulaire = document.querySelector('#filtres-femmes');
   const recherche = document.querySelector('#recherche-femme');
@@ -58,60 +65,93 @@ function initialiserFiltres() {
   const liste = document.querySelector('#liste-femmes');
   const statut = document.querySelector('#statut-resultats');
   const aucunResultat = document.querySelector('#aucun-resultat');
+  const pagination = document.querySelector('#pagination-femmes');
+  const boutonPrecedent = pagination?.querySelector('.pagination__precedente');
+  const boutonSuivant = pagination?.querySelector('.pagination__suivante');
 
-  if (!formulaire || !recherche || !categorie || !favoris || !liste || !statut || !aucunResultat) {
+  if (
+    !formulaire || !recherche || !categorie || !favoris || !liste
+    || !statut || !aucunResultat || !pagination
+    || !boutonPrecedent || !boutonSuivant
+  ) {
     return;
   }
 
   let favorisSelectionnes = lireFavorisNavigateur();
+  let pageCourante = 1;
+  let cartes = [...liste.children]
+    .filter((element) => element.matches('li[data-femme-nom]'));
 
-  const annoncerNombre = (nombre) => {
-    statut.textContent = `${nombre} ${nombre === 1 ? 'femme affichée' : 'femmes affichées'}`;
+  const synchroniserCartes = () => {
+    const nouvellesCartes = [...liste.children]
+      .filter((element) => element.matches('li[data-femme-nom]'))
+      .filter((element) => !cartes.includes(element));
+    cartes.unshift(...nouvellesCartes);
   };
 
-  const appliquerFiltres = () => {
-    const cartes = [...liste.children]
-      .filter((element) => element.matches('li[data-femme-nom]'))
-      .map((element) => ({
+  const afficherPage = (femmesFiltrees) => {
+    const nombre = femmesFiltrees.length;
+    const nombrePages = Math.max(1, Math.ceil(nombre / TAILLE_PAGE));
+    pageCourante = Math.min(pageCourante, nombrePages);
+
+    liste.replaceChildren(...paginerFemmes(femmesFiltrees, pageCourante));
+    pagination.hidden = nombre <= TAILLE_PAGE;
+    boutonPrecedent.disabled = pageCourante === 1;
+    boutonSuivant.disabled = pageCourante === nombrePages;
+    statut.textContent = nombre === 0
+      ? 'Aucune femme affichée.'
+      : `${nombre} ${nombre === 1 ? 'femme affichée' : 'femmes affichées'}. Page ${pageCourante} sur ${nombrePages}.`;
+    aucunResultat.hidden = nombre !== 0;
+    liste.hidden = nombre === 0;
+
+    document.dispatchEvent(new Event('femmes:pagination-modifiee'));
+  };
+
+  const appliquerFiltres = (reinitialiserPage = true) => {
+    synchroniserCartes();
+    if (reinitialiserPage) pageCourante = 1;
+
+    const femmes = cartes.map((element) => ({
       element,
       femme: {
         id: element.querySelector('[data-femme-id]')?.dataset.femmeId ?? '',
         nom: element.dataset.femmeNom ?? '',
         categorie: element.dataset.femmeCategorie ?? '',
       },
-      }));
+    }));
     const strategies = [
       creerStrategieRecherche(recherche.value),
       creerStrategieCategorie(categorie.value),
       creerStrategieFavoris(favorisSelectionnes, favoris.checked),
     ];
-    const correspondances = new Set(
-      filtrerFemmes(cartes.map(({ femme }) => femme), strategies)
-        .map((femme) => femme.id),
+    const femmesFiltrees = filtrerFemmes(
+      femmes,
+      strategies.map((strategie) => (carte) => strategie(carte.femme)),
     );
 
-    cartes.forEach(({ element, femme }) => {
-      element.hidden = !correspondances.has(femme.id);
-    });
-
-    const nombre = correspondances.size;
-    annoncerNombre(nombre);
-    aucunResultat.hidden = nombre !== 0;
-    liste.hidden = nombre === 0;
+    afficherPage(femmesFiltrees.map((carte) => carte.element));
   };
 
-  recherche.addEventListener('input', appliquerFiltres);
-  categorie.addEventListener('change', appliquerFiltres);
-  favoris.addEventListener('change', appliquerFiltres);
+  recherche.addEventListener('input', () => appliquerFiltres());
+  categorie.addEventListener('change', () => appliquerFiltres());
+  favoris.addEventListener('change', () => appliquerFiltres());
+  boutonPrecedent.addEventListener('click', () => {
+    pageCourante -= 1;
+    appliquerFiltres(false);
+  });
+  boutonSuivant.addEventListener('click', () => {
+    pageCourante += 1;
+    appliquerFiltres(false);
+  });
   document.addEventListener('femmes:propositions-chargees', appliquerFiltres);
   document.addEventListener('femmes:favoris-modifies', (evenement) => {
     favorisSelectionnes = Array.isArray(evenement.detail?.favoris)
       ? evenement.detail.favoris
       : [];
-    appliquerFiltres();
+    appliquerFiltres(false);
   });
   formulaire.addEventListener('reset', () => {
-    requestAnimationFrame(appliquerFiltres);
+    requestAnimationFrame(() => appliquerFiltres());
   });
   requestAnimationFrame(appliquerFiltres);
 }

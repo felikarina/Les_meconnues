@@ -76,6 +76,21 @@ const donneesStructurees = {
             </li>
           ))}
         </ul>
+        <nav class="accueil__pagination" id="pagination-femmes" aria-label="Pagination des femmes" hidden>
+          <BoutonAction
+            classe="pagination__precedente"
+            type="button"
+            variante="secondaire"
+            libelle="Précédente"
+            disabled
+          />
+          <BoutonAction
+            classe="pagination__suivante"
+            type="button"
+            variante="secondaire"
+            libelle="Suivante"
+          />
+        </nav>
         <template id="modele-carte-proposition" data-base-url={baseUrl}>
           <CarteFemme femme={femmeModeleProposition} lienDetail />
         </template>
@@ -116,6 +131,21 @@ const donneesStructurees = {
 
   .accueil__aucun-resultat {
     color: var(--color-text-subtle);
+  }
+
+  .accueil__pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--accueil-list-gap);
+    inline-size: 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
+  }
+
+  .accueil__pagination[hidden] {
+    display: none;
   }
 
   .liste-femmes {

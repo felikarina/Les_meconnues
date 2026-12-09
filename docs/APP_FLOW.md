@@ -39,16 +39,18 @@
 - **Zones, dans l'ordre de lecture** :
   1. En-tête : `h1` « Les méconnues », sous-titre « Des femmes qu'on a oublié de raconter », compteur de favoris (EX-04).
   2. Filtres : recherche texte par nom (`nom` dans le JSON), sélection d'une catégorie présente dans le JSON de référence, case « Afficher uniquement les favoris », bouton « Réinitialiser » (EX-02, EX-04).
-  3. Liste des femmes : les fiches du JSON de référence sont des cartes cliquables vers le détail ; les propositions locales reprennent la même carte et ouvrent leur détail par le bouton « Découvrir le portrait ». Chaque carte place le nom, la catégorie et la période en haut à gauche, un portrait local en haut à droite, puis le texte du portrait et ses sources. Si aucun portrait libre fiable n'existe, un emplacement indique qu'il est indisponible. Les liens de source et de crédit s'ouvrent dans un nouvel onglet. Toutes les fiches affichent catégorie et période si elle existe, et portent leur bouton favori (EX-04).
-  4. Lien « Proposer une femme oubliée » vers `/proposer/` (EX-05).
-  5. Zone de messages `role="status"`, partagée par toutes les actions.
+  3. Liste paginée des femmes : avec JavaScript actif, huit fiches au maximum sont présentes dans la liste à la fois; sans JavaScript, toutes les fiches statiques restent visibles. Les fiches du JSON de référence sont des cartes cliquables vers le détail ; les propositions locales reprennent la même carte et ouvrent leur détail par le bouton « Découvrir le portrait ». Chaque carte place le nom, la catégorie et la période en haut à gauche, un portrait local en haut à droite, puis le texte du portrait et ses sources. Si aucun portrait libre fiable n'existe, un emplacement indique qu'il est indisponible. Les liens de source et de crédit s'ouvrent dans un nouvel onglet. Toutes les fiches affichent catégorie et période si elle existe, et portent leur bouton favori (EX-04).
+  4. Pagination nommée « Pagination des femmes », avec boutons « Précédente » et « Suivante » et le numéro de page courant. Elle apparaît lorsqu'il y a plus de huit résultats.
+  5. Lien « Proposer une femme oubliée » vers `/proposer/` (EX-05).
+  6. Zone de messages `role="status"`, partagée par toutes les actions et annonçant le nombre de correspondances et la page courante.
 
 | Action | Résultat |
 | --- | --- |
 | Clic sur une fiche du JSON de référence | Navigation vers `/femme/[id]/` (EX-03) |
 | Clic sur « Découvrir le portrait » d'une proposition locale | Navigation vers `/proposition/?id=[id]` ; le détail est chargé depuis le stockage local du navigateur (EX-03, EX-05) |
-| Recherche texte ou changement de catégorie | Liste filtrée en combinant les deux critères (RM-04, RM-05), message « X femmes affichées » annoncé aux lecteurs d'écran |
-| Activation de « Afficher uniquement les favoris » | La liste combine ce critère avec la recherche et la catégorie ; les fiches non favorites sont masquées |
+| Recherche texte ou changement de catégorie | Tous les portraits sont filtrés en combinant les critères (RM-04, RM-05), puis les correspondances sont paginées par huit ; la recherche repart sur la première page et le nombre total de résultats est annoncé |
+| Activation de « Afficher uniquement les favoris » | Le critère est combiné à la recherche et à la catégorie sur l'ensemble des portraits ; les fiches non favorites sont exclues et la pagination revient à la première page |
+| Clic sur « Précédente » ou « Suivante » | Affiche la page précédente ou suivante sans perdre les filtres ; le numéro de page est annoncé dans la région de statut ; le bouton indisponible est désactivé |
 | Retrait du dernier favori pendant le filtre actif | La liste affiche aucune correspondance et le message dédié est annoncé |
 | Clic sur « Réinitialiser » | Filtres vidés, liste complète réaffichée |
 | Clic sur un bouton favori | Favori ajouté ou retiré, état du bouton annoncé (« Ajoutée aux favoris » / « Retirée des favoris »), compteur mis à jour (EX-04) |
@@ -68,6 +70,7 @@
 - Ordre de tabulation : filtres, liste, lien « Proposer ».
 - Chaque bouton favori a un nom accessible contenant le nom de la femme : « Ajouter Alice Guy aux favoris ».
 - Le nombre de résultats est annoncé dans une région `role="status"` (EX-02).
+- La pagination utilise des boutons natifs nommés, accessibles au clavier, de taille minimale 44 px ; ses boutons précédent/suivant sont désactivés aux limites. Le changement de page est annoncé dans la région de statut existante.
 
 ### 3.2 Détail d'une femme
 

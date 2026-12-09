@@ -9,6 +9,7 @@ type Props = {
   ariaPressed?: boolean;
   identifiant?: string;
   nomFemme?: string;
+  disabled?: boolean;
 };
 
 const {
@@ -20,6 +21,7 @@ const {
   ariaPressed,
   identifiant,
   nomFemme,
+  disabled = false,
   libelle,
 } = Astro.props;
 const classes = `bouton-action bouton-action--${variante} ${classe}`.trim();
@@ -38,6 +40,7 @@ const classes = `bouton-action bouton-action--${variante} ${classe}`.trim();
       aria-pressed={ariaPressed}
       data-femme-id={identifiant}
       data-femme-nom={nomFemme}
+      disabled={disabled}
     >
       {libelle}
     </button>
@@ -100,5 +103,10 @@ const classes = `bouton-action bouton-action--${variante} ${classe}`.trim();
   .bouton-action--favori[aria-pressed='true'] {
     background-color: var(--favori-selected-background);
     color: var(--favori-selected-color);
+  }
+
+  .bouton-action:disabled {
+    cursor: not-allowed;
+    opacity: var(--state-opacity-disabled);
   }
 </style>

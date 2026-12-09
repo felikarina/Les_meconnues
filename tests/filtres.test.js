@@ -5,6 +5,7 @@ import {
   creerStrategieRecherche,
   filtrerFemmes,
   normaliserTexte,
+  paginerFemmes,
 } from '../src/scripts/filtres.js';
 
 const femmes = [
@@ -49,6 +50,15 @@ describe('filtrage des femmes', () => {
     ];
     expect(filtrerFemmes(femmesAvecIdentifiants, strategies))
       .toEqual([femmesAvecIdentifiants[0]]);
+  });
+
+  it('retourne uniquement les éléments de la page demandée', () => {
+    const liste = Array.from({ length: 10 }, (_, index) => ({ id: index + 1 }));
+
+    expect(paginerFemmes(liste, 2, 4).map((femme) => femme.id))
+      .toEqual([5, 6, 7, 8]);
+    expect(paginerFemmes(liste, 3, 4).map((femme) => femme.id))
+      .toEqual([9, 10]);
   });
 
   it('combine le filtre favoris avec la catégorie', () => {

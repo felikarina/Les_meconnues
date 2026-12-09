@@ -117,11 +117,12 @@ function initialiserFavoris() {
 
   strategieFavoris = strategieInitiale;
   let favoris = lireFavoris();
+  const identifiantsConnus = new Set(femmesReference.map((femme) => femme.id));
   if (!stockageDisponible && noteStockage) {
     noteStockage.hidden = false;
   }
 
-  const mettreAJourInterface = (message = '') => {
+  const actualiserBoutons = () => {
     document.querySelectorAll('button[data-femme-id][data-femme-nom]').forEach((bouton) => {
       const identifiant = bouton.dataset.femmeId;
       const nom = bouton.dataset.femmeNom;
@@ -130,19 +131,20 @@ function initialiserFavoris() {
       bouton.setAttribute('aria-pressed', String(selectionne));
       bouton.setAttribute('aria-label', `${libelle} : ${nom}`);
       bouton.textContent = libelle;
+      identifiantsConnus.add(identifiant);
     });
+  };
 
+  const actualiserCompteur = () => {
     if (compteur) {
-      const identifiantsConnus = [
-        ...new Set([
-          ...femmesReference.map((femme) => femme.id),
-          ...[...document.querySelectorAll('button[data-femme-id]')]
-            .map((bouton) => bouton.dataset.femmeId),
-        ]),
-      ];
       const nombre = compterFavoris(favoris, identifiantsConnus);
       compteur.textContent = `${nombre} ${nombre === 1 ? 'favori' : 'favoris'}`;
     }
+  };
+
+  const mettreAJourInterface = (message = '') => {
+    actualiserBoutons();
+    actualiserCompteur();
 
     if (message && statut) {
       statut.textContent = message;
@@ -180,6 +182,10 @@ function initialiserFavoris() {
   });
 
   document.addEventListener('femmes:propositions-chargees', () => mettreAJourInterface());
+  document.addEventListener('femmes:pagination-modifiee', () => {
+    actualiserBoutons();
+    actualiserCompteur();
+  });
   mettreAJourInterface();
 }
 

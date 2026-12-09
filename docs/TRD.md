@@ -160,6 +160,13 @@ les-meconnues/
 - **Alternatives écartées** : créer une route Astro par proposition, impossible à partir des données privées au build ; lier vers `/femme/[id]/`, qui ne serait pas générée et aboutirait à une page 404.
 - **Conséquences** : le détail fonctionne dans le navigateur qui possède la proposition et après rechargement ; le lien ne partage pas les données avec d'autres navigateurs. Si la proposition est absente, la page affiche un message explicite. Aucun serveur ni transfert de données n'est ajouté.
 
+### ADR-013 · Pagination client de la liste de référence
+
+- **Contexte** : l'accueil affiche toutes les cartes simultanément, ce qui alourdit le DOM et la complexité mesurée par EcoIndex, même si les images des cartes sont différées.
+- **Décision** : conserver le rendu statique de toutes les fiches pour le fonctionnement sans JavaScript, puis n'attacher au `<ul>` que huit cartes à la fois. Le script de filtres garde les éléments de toutes les fiches en mémoire, applique d'abord les stratégies de recherche, catégorie et favoris à l'ensemble, puis rend la page correspondante. Les propositions locales sont ajoutées à cette collection avant filtrage. Les changements de page ne rechargent pas le document et annoncent le total filtré et la page courante dans la région `role="status"` existante.
+- **Alternatives écartées** : cacher les cartes hors page avec CSS ou l'attribut `hidden`, car elles resteraient dans le DOM mesuré ; tronquer la liste, car cela ferait perdre des fiches ; charger les cartes depuis une API ou ajouter une dépendance, contraires au périmètre statique et sans serveur.
+- **Conséquences** : au plus huit cartes sont attachées à la liste à la fois lorsque JavaScript est actif. Sans JavaScript, les fiches statiques restent toutes visibles. Les filtres continuent de porter sur l'ensemble des fiches, et aucune requête réseau ni dépendance n'est ajoutée.
+
 ## 6. Sécurité
 
 - Aucun secret : le projet n'en a pas, tout est statique et côté client.
