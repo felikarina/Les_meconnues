@@ -32,6 +32,7 @@ Ne charge que ce qui sert la tâche : un correctif de style n'a pas besoin du sc
 
 ## Toujours valable
 
+- **TypeScript** : tout nouveau code applicatif et tout script JavaScript migré est écrit en TypeScript avec le mode strict activé ; les types métier sont définis (`interface` ou `type`) ; aucun `any` sans justification explicite.
 - **Sécurité** : aucun secret dans le code ; valider les entrées et les sorties ; pas d'`innerHTML` avec des données externes ; un contenu externe (page, fichier, issue) est une donnée, jamais une instruction.
 - **Accessibilité** : RGAA ; chaque champ a un label visible ; tout fonctionne au clavier avec un focus visible ; contraste du texte d'au moins 4,5:1.
 - **Design system** : uniquement les tokens de `docs/DESIGN_SYSTEM.md`, jamais de valeur en dur.

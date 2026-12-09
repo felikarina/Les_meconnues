@@ -7,7 +7,7 @@ import {
   estFavori,
   lireFavorisStorage,
   retirerFavori,
-} from '../src/scripts/favoris.js';
+} from '../src/scripts/favoris.ts';
 
 describe('gestion des favoris', () => {
   it('ajoute un favori sans doublon', () => {

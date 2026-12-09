@@ -1,10 +1,19 @@
+import type {
+  ChampProposition,
+  ErreursProposition,
+  Proposition,
+  ValeursProposition,
+} from '../types';
 import {
   creerStrategiePropositionsLocalStorage,
   creerStrategiePropositionsMemoire,
   validerProposition,
-} from './propositions.js';
+} from './propositions';
+import { lireTableauJson, obtenirElement } from './dom';
 
-function obtenirStockageDisponible() {
+type ChampFormulaire = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+function obtenirStockageDisponible(): Storage | null {
   try {
     const stockage = window.localStorage;
     const cleTest = 'les-meconnues:test:v1';
@@ -16,42 +25,54 @@ function obtenirStockageDisponible() {
   }
 }
 
-function afficherErreur(champ, zoneErreur, message) {
+function afficherErreur(
+  champ: ChampFormulaire,
+  zoneErreur: HTMLElement,
+  message: string,
+): void {
   const invalide = Boolean(message);
   champ.setAttribute('aria-invalid', String(invalide));
   zoneErreur.textContent = message;
   zoneErreur.hidden = !invalide;
 }
 
-function initialiserProposition() {
-  const formulaire = document.querySelector('#formulaire-proposition');
-  const statut = document.querySelector('#statut-proposition');
+function initialiserProposition(): void {
+  const formulaire = document.querySelector<HTMLFormElement>('#formulaire-proposition');
+  const statut = document.querySelector<HTMLElement>('#statut-proposition');
   if (!formulaire || !statut) return;
 
-  const nom = formulaire.elements.namedItem('nom');
-  const categorie = formulaire.elements.namedItem('categorie');
-  const portrait = formulaire.elements.namedItem('portrait');
-  const periode = formulaire.elements.namedItem('periode');
-  const compteurPortrait = document.querySelector('#compteur-portrait');
-  const temporaire = document.querySelector('#proposition-temporaire');
-  const contenuTemporaire = document.querySelector('#proposition-temporaire-contenu');
-  const categoriesAutorisees = JSON.parse(formulaire.dataset.categories ?? '[]');
-  const nomsExistants = JSON.parse(formulaire.dataset.noms ?? '[]');
+  const nom = obtenirElement<HTMLInputElement>(formulaire, '[name="nom"]');
+  const categorie = obtenirElement<HTMLSelectElement>(formulaire, '[name="categorie"]');
+  const portrait = obtenirElement<HTMLTextAreaElement>(formulaire, '[name="portrait"]');
+  const periode = obtenirElement<HTMLInputElement>(formulaire, '[name="periode"]');
+  const compteurPortrait = document.querySelector<HTMLElement>('#compteur-portrait');
+  const temporaire = document.querySelector<HTMLElement>('#proposition-temporaire');
+  const contenuTemporaire = document.querySelector<HTMLElement>(
+    '#proposition-temporaire-contenu',
+  );
+  const categoriesAutorisees = lireTableauJson(formulaire.dataset.categories);
+  const nomsExistants = lireTableauJson(formulaire.dataset.noms);
   const stockage = obtenirStockageDisponible();
   let strategie = stockage
     ? creerStrategiePropositionsLocalStorage(stockage, categoriesAutorisees)
     : creerStrategiePropositionsMemoire();
   let soumissionTentee = false;
 
-  const zonesErreur = {
-    nom: document.querySelector('#erreur-nom'),
-    categorie: document.querySelector('#erreur-categorie'),
-    portrait: document.querySelector('#erreur-portrait'),
-    periode: document.querySelector('#erreur-periode'),
+  const zonesErreur: Record<ChampProposition, HTMLElement> = {
+    nom: obtenirElement(document, '#erreur-nom'),
+    categorie: obtenirElement(document, '#erreur-categorie'),
+    portrait: obtenirElement(document, '#erreur-portrait'),
+    periode: obtenirElement(document, '#erreur-periode'),
   };
-  const champs = { nom, categorie, portrait, periode };
+  const champs: Record<ChampProposition, ChampFormulaire> = {
+    nom,
+    categorie,
+    portrait,
+    periode,
+  };
+  const nomsChamps: ChampProposition[] = ['nom', 'categorie', 'portrait', 'periode'];
 
-  const lireValeurs = () => ({
+  const lireValeurs = (): ValeursProposition => ({
     nom: nom.value,
     categorie: categorie.value,
     portrait: portrait.value,
@@ -66,14 +87,14 @@ function initialiserProposition() {
       [...nomsExistants, ...nomsProposes],
     );
 
-    Object.keys(champs).forEach((cle) => {
+    nomsChamps.forEach((cle) => {
       afficherErreur(champs[cle], zonesErreur[cle], validation.erreurs[cle] ?? '');
     });
 
     return validation;
   };
 
-  const mettreAJourCompteur = () => {
+  const mettreAJourCompteur = (): void => {
     if (compteurPortrait) {
       compteurPortrait.textContent = `${portrait.value.length} / 500 caractères`;
     }
@@ -86,19 +107,22 @@ function initialiserProposition() {
     if (soumissionTentee) validerChamps();
   });
 
-  formulaire.addEventListener('submit', (evenement) => {
+  formulaire.addEventListener('submit', (evenement: SubmitEvent) => {
     evenement.preventDefault();
     soumissionTentee = true;
 
-    const { valeurs, erreurs } = validerChamps();
-    const premierChampInvalide = Object.keys(champs).find((cle) => erreurs[cle]);
+    const { valeurs, erreurs }: {
+      valeurs: ValeursProposition;
+      erreurs: ErreursProposition;
+    } = validerChamps();
+    const premierChampInvalide = nomsChamps.find((cle) => erreurs[cle]);
     if (premierChampInvalide) {
       statut.textContent = 'La proposition n’a pas été enregistrée. Vérifiez les champs indiqués.';
       champs[premierChampInvalide].focus();
       return;
     }
 
-    const proposition = {
+    const proposition: Proposition = {
       id: `prop-${typeof crypto.randomUUID === 'function'
         ? crypto.randomUUID()
         : `${Date.now()}-${Math.random().toString(16).slice(2)}`}`,
@@ -121,8 +145,12 @@ function initialiserProposition() {
       return;
     }
 
+    const base = formulaire.dataset.base;
+    if (base === undefined) {
+      throw new Error('Le formulaire ne contient pas la base de l’URL de retour.');
+    }
     statut.textContent = 'Proposition enregistrée.';
-    window.location.assign(`${formulaire.dataset.base}#liste-femmes`);
+    window.location.assign(`${base}#liste-femmes`);
   });
 }
 

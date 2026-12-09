@@ -6,7 +6,7 @@ import {
   filtrerFemmes,
   normaliserTexte,
   paginerFemmes,
-} from '../src/scripts/filtres.js';
+} from '../src/scripts/filtres.ts';
 
 const femmes = [
   { nom: 'Marie Curie', categorie: 'Sciences' },

@@ -11,7 +11,7 @@
 | Framework | Astro (génération de site statique) | 7.4.13 |
 | Bundler / dev server | Vite (intégré à Astro) | 8.x |
 | Runtime de développement | Node.js | 22.23.4 ou supérieur |
-| Front | HTML, CSS et JS natifs dans les composants Astro | — |
+| Front | HTML, CSS et TypeScript compilé en JavaScript natif par Astro | — |
 | Back | Aucun en V1 : données dans un JSON embarqué, état dans le `localStorage` | — |
 | Hébergement | GitHub Pages (déploiement via GitHub Actions) | — |
 
@@ -47,9 +47,9 @@ les-meconnues/
 │   │   ├── femme/[id].astro   détail généré statiquement (EX-03)
 │   │   └── proposer.astro     formulaire (EX-05)
 │   ├── scripts/
-│   │   ├── filtres.js         filtrage combiné côté client
-│   │   ├── favoris.js         lecture/écriture localStorage
-│   │   └── proposition.js     validation et stockage local
+│   │   ├── filtres.ts         filtrage combiné côté client
+│   │   ├── favoris.ts         lecture/écriture localStorage
+│   │   └── proposition.ts     validation et stockage local
 │   └── styles/
 │       ├── tokens.css         primitives, tokens sémantiques et composants
 │       └── global.css         reset et styles communs
@@ -59,12 +59,12 @@ les-meconnues/
 └── docs/                      PRD, TRD, BACKEND_SCHEMA.md
 ```
 
-- Le site est généré statiquement par Astro ; les pages de détail des fiches de référence sont créées au build depuis `femmes.json` (EX-03). Le détail des propositions locales est rendu côté client depuis le `localStorage` sur une route statique commune (TRD ADR-012). Le filtrage (EX-02), les favoris (EX-04) et les propositions (EX-05) sont gérés dans le navigateur par du JS natif au chargement de la page. Le navigateur charge les ressources statiques hébergées, mais aucune donnée saisie ou stockée localement n'est envoyée à un serveur.
-- Un composant d'affichage n'a pas le droit d'écrire dans le `localStorage` ni de manipuler les données : il reçoit des données en props et délègue aux scripts de `src/scripts/`. Les écritures passent uniquement par `favoris.js` et `proposition.js`.
+- Le site est généré statiquement par Astro ; les pages de détail des fiches de référence sont créées au build depuis `femmes.json` (EX-03). Le détail des propositions locales est rendu côté client depuis le `localStorage` sur une route statique commune (TRD ADR-012). Le filtrage (EX-02), les favoris (EX-04) et les propositions (EX-05) sont gérés dans le navigateur par du TypeScript compilé en JavaScript natif au chargement de la page. Le navigateur charge les ressources statiques hébergées, mais aucune donnée saisie ou stockée localement n'est envoyée à un serveur.
+- Un composant d'affichage n'a pas le droit d'écrire dans le `localStorage` ni de manipuler les données : il reçoit des données en props et délègue aux scripts de `src/scripts/`. Les écritures passent uniquement par `favoris.ts` et `proposition.ts`.
 
 ## 4. Conventions
 
-- Nommage : fichiers en kebab-case, classes CSS en BEM (`.carte-femme__titre`), fonctions JS en camelCase.
+- Nommage : fichiers en kebab-case, classes CSS en BEM (`.carte-femme__titre`), fonctions JavaScript/TypeScript en camelCase.
 - Commits : `type(EX-xxx): description`, par exemple `feat(EX-04): persistance des favoris`.
 - Langue du code et des commentaires : français.
 - Chaque composant Astro porte son style dans une balise `<style>` scopée ; `tokens.css` contient les variables partagées.
@@ -88,14 +88,14 @@ les-meconnues/
 - **Alternatives écartées** : cookies, inadaptés et envoyés au serveur ; IndexedDB, surdimensionné pour quelques dizaines d'entrées.
 - **Conséquences** : données liées au navigateur, perdues si l'utilisatrice les efface (risque assumé au PRD §9) ; le schéma est décrit dans `docs/BACKEND_SCHEMA.md`.
 - **Implémentation** : les favoris utilisent deux stratégies échangeables conformes à l’interface `lire()` / `enregistrer(nouveauxFavoris)` : `creerStrategieFavorisLocalStorage(stockage)` pour la persistance et `creerStrategieFavorisMemoire(favorisInitial)` pour le repli session. L’initialisation sélectionne la stratégie applicable et bascule vers la mémoire si une écriture échoue.
-- Les propositions réutilisent le pattern Strategy dans `src/scripts/propositions.js`, avec les stratégies localStorage et mémoire exposant `lire()` / `ajouter(proposition)`. La mémoire ne peut garder une proposition que tant que la page reste active ; la liste d'accueil ne se base que sur le stockage local.
+- Les propositions réutilisent le pattern Strategy dans `src/scripts/propositions.ts`, avec les stratégies localStorage et mémoire exposant `lire()` / `ajouter(proposition)`. La mémoire ne peut garder une proposition que tant que la page reste active ; la liste d'accueil ne se base que sur le stockage local.
 
 ### ADR-003 · Hydratation minimale, JS natif
 
 - **Contexte** : éco-conception (page sous 150 Ko) et accessibilité RGAA.
 - **Décision** : aucun framework d'interface ; scripts vanilla modulaires chargés avec `defer` seulement sur les pages qui en ont besoin. Les annonces aux lecteurs d'écran passent par des régions `role="status"`.
 - **Alternatives écartées** : intégrer React ou Preact dans Astro via des îlots, inutile sans état complexe partagé.
-- **Conséquences** : bundle très léger et sans dépendance à l'exécution ; plus de code manuel pour la gestion du focus et des attributs ARIA.
+- **Conséquences** : bundle très léger et sans dépendance à l'exécution ; plus de code manuel pour la gestion du focus et des attributs ARIA. Les modules applicatifs sont écrits en TypeScript strict puis compilés en JavaScript natif par Astro (ADR-014).
 
 ### ADR-004 · Déploiement GitHub Pages par GitHub Actions
 
@@ -135,7 +135,7 @@ les-meconnues/
 ### ADR-009 · Pattern Strategy pour les filtres
 
 - **Contexte** : EX-02, RM-04 et RM-05 exigent des filtres combinables par catégorie et par texte, avec une recherche insensible à la casse et aux accents. La logique doit pouvoir accueillir d'autres critères sans devenir un prédicat monolithique.
-- **Décision** : dans `src/scripts/filtres.js`, représenter chaque critère par une fonction stratégie de même interface. Appliquer les stratégies actives en combinaison ET : une fiche est retenue si elle satisfait chaque critère actif. La stratégie de recherche normalise la casse et les accents.
+- **Décision** : dans `src/scripts/filtres.ts`, représenter chaque critère par une fonction stratégie de même interface. Appliquer les stratégies actives en combinaison ET : une fiche est retenue si elle satisfait chaque critère actif. La stratégie de recherche normalise la casse et les accents.
 - **Alternatives écartées** : un prédicat unique rempli de conditions, moins facile à étendre et à tester ; une hiérarchie de classes, inutile pour ces stratégies en JavaScript natif.
 - **Conséquences** : chaque critère peut être testé séparément et la composition doit vérifier la combinaison ET. Ajouter un critère revient à ajouter sa stratégie et à l'activer dans la composition, sans dépendance supplémentaire.
 
@@ -167,6 +167,13 @@ les-meconnues/
 - **Alternatives écartées** : cacher les cartes hors page avec CSS ou l'attribut `hidden`, car elles resteraient dans le DOM mesuré ; tronquer la liste, car cela ferait perdre des fiches ; charger les cartes depuis une API ou ajouter une dépendance, contraires au périmètre statique et sans serveur.
 - **Conséquences** : au plus huit cartes sont attachées à la liste à la fois lorsque JavaScript est actif. Sans JavaScript, les fiches statiques restent toutes visibles. Les filtres continuent de porter sur l'ensemble des fiches, et aucune requête réseau ni dépendance n'est ajoutée.
 
+### ADR-014 · TypeScript strict pour les modules applicatifs
+
+- **Contexte** : les scripts de filtrage, de favoris, de propositions et le générateur du sitemap sont du code applicatif maintenu sans types de domaine explicites ; les évolutions de données et de DOM doivent rester vérifiables.
+- **Décision** : écrire ces modules en TypeScript, avec `strict: true`, des types de domaine partagés dans `src/types.ts` et aucun `any` non justifié. Astro compile ces modules en JavaScript natif. Le compilateur TypeScript est une dépendance de développement et `npm run check` valide le code.
+- **Alternatives écartées** : conserver du JavaScript avec des annotations opportunistes, qui ne garantit pas les contrats métier à la compilation.
+- **Conséquences** : les modules `src/scripts/*.ts` et `src/pages/sitemap.xml.ts` sont contrôlés par `tsc --noEmit` ; les tests Vitest JavaScript importent directement les modules TypeScript.
+
 ## 6. Sécurité
 
 - Aucun secret : le projet n'en a pas, tout est statique et côté client.
@@ -176,7 +183,7 @@ les-meconnues/
 
 ## 7. Tests
 
-- Tests unitaires Vitest sur les modules purs : `filtres.js` (combinaison, accents, casse), `favoris.js` (ajout, retrait, compteur), `proposition.js` (validation RD-01 à RD-05).
+- Tests unitaires Vitest sur les modules purs : `filtres.ts` (combinaison, accents, casse), `favoris.ts` (ajout, retrait, compteur), `propositions.ts` (validation RD-01 à RD-05).
 - Tests d'accessibilité avec axe-core lancés sur les pages du build (`npm run build && npm run preview` puis script d'audit) ; objectif Lighthouse accessibilité ≥ 95 (PRD §7).
 - Vérification manuelle à chaque livraison : parcours EX-01 à EX-07 au clavier, à 320 px et à 1440 px de large, et après rechargement.
 - Pour vérifier le seuil de 150 Ko du PRD §6, mesurer, pour chaque page, la somme non compressée de son HTML initial et de toutes les ressources locales nécessaires à son affichage initial (CSS, JS, images, polices et données chargées).

@@ -1,20 +1,43 @@
+import type {
+  ErreursProposition,
+  Proposition,
+  ValeursProposition,
+} from '../types';
+
 export const clePropositions = 'les-meconnues:propositions:v1';
 
-export function nomsEgaux(nomA, nomB) {
-  return String(nomA ?? '').localeCompare(String(nomB ?? ''), 'fr', {
+interface ResultatValidationProposition {
+  valeurs: ValeursProposition;
+  erreurs: ErreursProposition;
+}
+
+interface StrategiePropositions {
+  lire(): Proposition[] | null;
+  ajouter(proposition: Proposition): boolean;
+}
+
+type StockagePropositions = Pick<Storage, 'getItem' | 'setItem'>;
+
+export function nomsEgaux(nomA: string, nomB: string): boolean {
+  return nomA.localeCompare(nomB, 'fr', {
     sensitivity: 'base',
   }) === 0;
 }
 
-export function validerProposition(proposition, categoriesAutorisees, nomsExistants = []) {
-  const valeurs = {
-    nom: String(proposition.nom ?? '').trim(),
-    categorie: String(proposition.categorie ?? ''),
-    portrait: String(proposition.portrait ?? '').trim(),
-    periode: String(proposition.periode ?? '').trim(),
+export function validerProposition(
+  proposition: ValeursProposition,
+  categoriesAutorisees: string[],
+  nomsExistants: string[] = [],
+): ResultatValidationProposition {
+  const valeurs: ValeursProposition = {
+    nom: proposition.nom.trim(),
+    categorie: proposition.categorie,
+    portrait: proposition.portrait.trim(),
+    periode: proposition.periode.trim(),
   };
-  const erreurs = {};
-  const doublon = valeurs.nom && nomsExistants.some((nom) => nomsEgaux(nom, valeurs.nom));
+  const erreurs: ErreursProposition = {};
+  const doublon = valeurs.nom
+    && nomsExistants.some((nom) => nomsEgaux(nom, valeurs.nom));
 
   if (!valeurs.nom || valeurs.nom.length > 80 || doublon) {
     erreurs.nom = doublon
@@ -34,10 +57,18 @@ export function validerProposition(proposition, categoriesAutorisees, nomsExista
   return { valeurs, erreurs };
 }
 
-export function estPropositionValide(proposition, categoriesAutorisees = null) {
-  return Boolean(
-    proposition
-    && typeof proposition.id === 'string'
+function estObjetEnregistre(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export function estPropositionValide(
+  proposition: unknown,
+  categoriesAutorisees: string[] | null = null,
+): proposition is Proposition {
+  if (!estObjetEnregistre(proposition)) return false;
+
+  return (
+    typeof proposition.id === 'string'
     && proposition.id.startsWith('prop-')
     && typeof proposition.nom === 'string'
     && proposition.nom.trim().length > 0
@@ -49,12 +80,15 @@ export function estPropositionValide(proposition, categoriesAutorisees = null) {
     && proposition.portrait.trim().length <= 500
     && (typeof proposition.periode === 'string' || proposition.periode === null)
     && (!proposition.periode || proposition.periode.trim().length <= 20)
-    && typeof proposition.creeLe === 'string',
+    && typeof proposition.creeLe === 'string'
   );
 }
 
-export function lirePropositionsStorage(stockage, categoriesAutorisees = null) {
-  let valeur;
+export function lirePropositionsStorage(
+  stockage: Pick<Storage, 'getItem'>,
+  categoriesAutorisees: string[] | null = null,
+): Proposition[] | null {
+  let valeur: string | null;
   try {
     valeur = stockage.getItem(clePropositions);
   } catch {
@@ -64,17 +98,20 @@ export function lirePropositionsStorage(stockage, categoriesAutorisees = null) {
   if (!valeur) return [];
 
   try {
-    const propositions = JSON.parse(valeur);
+    const propositions: unknown = JSON.parse(valeur);
     if (!Array.isArray(propositions)) return [];
-    return propositions.filter((proposition) =>
-      estPropositionValide(proposition, categoriesAutorisees),
+    return propositions.filter(
+      (proposition: unknown): proposition is Proposition =>
+        estPropositionValide(proposition, categoriesAutorisees),
     );
   } catch {
     return [];
   }
 }
 
-export function creerStrategiePropositionsMemoire(propositionsInitiales = []) {
+export function creerStrategiePropositionsMemoire(
+  propositionsInitiales: Proposition[] = [],
+): StrategiePropositions {
   let propositions = [...propositionsInitiales];
 
   return {
@@ -88,7 +125,10 @@ export function creerStrategiePropositionsMemoire(propositionsInitiales = []) {
   };
 }
 
-export function creerStrategiePropositionsLocalStorage(stockage, categoriesAutorisees = null) {
+export function creerStrategiePropositionsLocalStorage(
+  stockage: StockagePropositions,
+  categoriesAutorisees: string[] | null = null,
+): StrategiePropositions {
   return {
     lire() {
       return lirePropositionsStorage(stockage, categoriesAutorisees);

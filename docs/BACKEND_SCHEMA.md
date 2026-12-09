@@ -80,7 +80,7 @@ La route statique `/proposition/` accepte un identifiant dans le paramètre `id`
 - Une valeur illisible ou non conforme au schéma (pas un tableau, champ obligatoire manquant) est ignorée : on repart d'une liste vide pour cette clé, sans planter.
 - Les catégories proposées proviennent des valeurs distinctes de `categorie` présentes dans le JSON de référence (RD-02).
 - À l'affichage, les propositions sont fusionnées avec le JSON de référence : les propositions sont en tête, de la plus récente à la plus ancienne, puis viennent les fiches du JSON de référence dans leur ordre d'origine ; les noms en doublon sont exclus (RM-02, RD-05).
-- Les accès aux clés de stockage passent par `src/scripts/favoris.js` et `src/scripts/propositions.js` ; le formulaire et le rendu de la liste utilisent ces stratégies et utilitaires (TRD §3).
+- Les accès aux clés de stockage passent par `src/scripts/favoris.ts` et `src/scripts/propositions.ts` ; le formulaire et le rendu de la liste utilisent ces stratégies et utilitaires (TRD §3).
 
 ## 3. Données personnelles (RGPD)
 

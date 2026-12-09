@@ -5,7 +5,7 @@ import {
   creerStrategiePropositionsMemoire,
   lirePropositionsStorage,
   validerProposition,
-} from '../src/scripts/propositions.js';
+} from '../src/scripts/propositions.ts';
 
 const categories = ['Arts', 'Sciences'];
 const propositionValide = {

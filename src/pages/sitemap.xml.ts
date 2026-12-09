@@ -1,6 +1,11 @@
+import type { APIRoute } from 'astro';
 import femmes from '../data/femmes.json';
 
-export function GET({ site }) {
+export const GET: APIRoute = ({ site }) => {
+  if (!site) {
+    throw new Error('La propriété site doit être configurée pour générer le sitemap.');
+  }
+
   const baseUrl = new URL(import.meta.env.BASE_URL, site).toString().replace(/\/$/, '');
   const urls = [
     baseUrl,
@@ -18,4 +23,4 @@ ${urls.map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
       'Content-Type': 'application/xml; charset=utf-8',
     },
   });
-}
+};
