@@ -88,3 +88,7 @@ npm run storybook
 ```
 
 Storybook s'ouvre sur le port 6006.
+
+Diagramme 11/12/26
+<img width="1623" height="738" alt="Capture d&#39;écran 2026-12-11 143840" src="https://github.com/user-attachments/assets/9e826dee-eb01-4818-8646-0053d47e7d1b" />
+
